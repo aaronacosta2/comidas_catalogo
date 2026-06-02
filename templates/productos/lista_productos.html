@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forrajería el lucero</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#333;
+}
+
+/* ─── HEADER ─── */
+
+header{
+    background:white;
+    padding:12px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    flex-wrap:wrap;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:black;
+    flex-shrink:0;
+}
+
+.logo img{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+.logo h2{
+    color:#3483fa;
+    margin:0;
+    font-size:18px;
+}
+
+.logo p{
+    margin:0;
+    font-size:12px;
+    color:#777;
+}
+
+/* ─── BUSCADOR ─── */
+
+.buscador-container{
+    position:relative;
+    flex:1;
+    min-width:0;
+    max-width:480px;
+}
+
+@media(max-width:600px){
+    .buscador-container{
+        order:3;
+        max-width:100%;
+        width:100%;
+        flex-basis:100%;
+    }
+}
+
+#buscador{
+    width:100%;
+    padding:12px 14px;
+    border-radius:14px;
+    border:1px solid #ddd;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+#buscador:focus{
+    border-color:#3483fa;
+    box-shadow:0 0 0 4px rgba(52,131,250,0.12);
+}
+
+#resultados{
+    position:absolute;
+    background:white;
+    width:100%;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    border-radius:14px;
+    margin-top:5px;
+    z-index:999;
+    overflow:hidden;
+    max-height:60vh;
+    overflow-y:auto;
+}
+
+/* ─── BOTÓN CARRITO ─── */
+
+.carrito-btn{
+    text-decoration:none;
+    background:#25D366;
+    color:white;
+    padding:11px 16px;
+    border-radius:14px;
+    font-weight:bold;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+/* ─── SLIDER ─── */
+
+.slider{
+    width:95%;
+    height:300px;
+    margin:16px auto;
+    overflow:hidden;
+    border-radius:22px;
+    position:relative;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.slides{
+    display:flex;
+    width:300%;
+    height:100%;
+    animation:slide 12s infinite;
+}
+
+.slides img{
+    width:calc(100% / 3);
+    height:100%;
+    object-fit:cover;
+    flex-shrink:0;
+}
+
+@keyframes slide{
+    0%   { transform:translateX(0); }
+    30%  { transform:translateX(0); }
+    35%  { transform:translateX(-33.333%); }
+    65%  { transform:translateX(-33.333%); }
+    70%  { transform:translateX(-66.666%); }
+    95%  { transform:translateX(-66.666%); }
+    100% { transform:translateX(0); }
+}
+
+/* ─── TÍTULOS ─── */
+
+.titulo{
+    padding:22px 16px 10px;
+    font-size:24px;
+    color:#222;
+}
+
+/* ─── DESTACADOS ─── */
+
+.destacados{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding:10px 16px 20px;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+}
+
+.destacados::-webkit-scrollbar{ display:none; }
+
+/* ─── CONTENIDO PRINCIPAL ─── */
+
+.contenedor-principal{
+    display:flex;
+    gap:22px;
+    padding:16px;
+}
+
+/* ─── SIDEBAR ─── */
+
+.sidebar{
+    width:240px;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    height:fit-content;
+    flex-shrink:0;
+}
+
+.sidebar h3{
+    margin-bottom:16px;
+    color:#3483fa;
+    font-size:16px;
+}
+
+/* ─── ACORDEÓN DE CATEGORÍAS ─── */
+
+.cat-item{
+    margin-bottom:6px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #eee;
+}
+
+.cat-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:11px 14px;
+    cursor:pointer;
+    background:#f8faff;
+    font-weight:bold;
+    font-size:14px;
+    color:#333;
+    transition:0.2s;
+    user-select:none;
+}
+
+.cat-header:hover{
+    background:#e8f0fe;
+    color:#3483fa;
+}
+
+.cat-header.activo{
+    background:#3483fa;
+    color:white;
+}
+
+.cat-arrow{
+    font-size:11px;
+    transition:transform 0.3s;
+}
+
+.cat-header.activo .cat-arrow{
+    transform:rotate(180deg);
+}
+
+.cat-body{
+    display:none;
+    background:white;
+    padding:6px 8px;
+}
+
+.cat-body.abierto{
+    display:block;
+}
+
+.cat-body a{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 10px;
+    text-decoration:none;
+    color:#555;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:2px;
+    transition:0.2s;
+}
+
+.cat-body a:hover{
+    background:#f0f6ff;
+    color:#3483fa;
+}
+
+.cat-body a::before{
+    content:'';
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#3483fa;
+    flex-shrink:0;
+}
+
+/* ─── GRID DE PRODUCTOS ─── */
+
+.contenedor{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+/* ─── CARD ─── */
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:14px;
+    text-align:center;
+    box-shadow:0 8px 22px rgba(0,0,0,0.08);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 14px 30px rgba(0,0,0,0.13);
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:16px;
+}
+
+.oferta{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:#ff4d4d;
+    color:white;
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.card h3{
+    margin-top:12px;
+    font-size:17px;
+}
+
+.card p{ margin-top:7px; }
+
+.precio{
+    font-size:26px;
+    font-weight:bold;
+    color:#16a34a;
+}
+
+.btn{
+    display:block;
+    margin-top:10px;
+    padding:13px;
+    border-radius:13px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.btn:hover{ transform:scale(1.02); }
+
+.btn-carrito{ background:#3483fa; }
+.btn-whatsapp{ background:#25D366; }
+
+/* ─── FLOTANTE WHATSAPP ─── */
+
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:28px;
+    text-decoration:none;
+    box-shadow:0 5px 18px rgba(0,0,0,0.25);
+    z-index:999;
+}
+
+/* ─── FOOTER ─── */
+
+footer{
+    margin-top:60px;
+    background:#222;
+    color:white;
+    padding:36px 20px;
+    text-align:center;
+}
+
+/* ════════════════════════════════
+   TABLET (≤900px)
+   ════════════════════════════════ */
+
+@media(max-width:900px){
+
+    .contenedor-principal{
+        flex-direction:column;
+        padding:12px;
+    }
+
+    .sidebar{
+        width:100%;
+        padding:14px;
+    }
+
+    /* En tablet el acordeón funciona igual pero horizontal */
+    .sidebar h3{ margin-bottom:10px; }
+
+    .contenedor{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .card img{ height:140px; }
+    .precio{ font-size:22px; }
+    .slider{ height:200px; }
+    .titulo{ font-size:20px; }
+
+}
+
+/* ════════════════════════════════
+   MOBILE (≤600px)
+   ════════════════════════════════ */
+
+@media(max-width:600px){
+
+    header{
+        padding:10px 12px;
+        gap:8px;
+    }
+
+    .logo img{ width:42px; height:42px; }
+    .logo h2{ font-size:16px; }
+    .logo p{ font-size:11px; }
+
+    .carrito-btn{
+        padding:10px 14px;
+        font-size:15px;
+    }
+
+    .slider{
+        height:160px;
+        border-radius:16px;
+        width:calc(100% - 24px);
+    }
+
+    .destacados .card{
+        min-width:150px !important;
+    }
+
+    .contenedor{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .card{
+        padding:10px;
+        border-radius:16px;
+    }
+
+    .card img{
+        height:120px;
+        border-radius:12px;
+    }
+
+    .card h3{ font-size:14px; margin-top:8px; }
+    .precio{ font-size:18px; }
+
+    .btn{
+        padding:11px 8px;
+        font-size:13px;
+        border-radius:10px;
+    }
+
+    .titulo{
+        font-size:18px;
+        padding:16px 12px 8px;
+    }
+
+    .whatsapp-float{
+        width:52px;
+        height:52px;
+        font-size:24px;
+        bottom:16px;
+        right:14px;
+    }
+
+}
+
+/* ════════════════════════════════
+   MOBILE MUY CHICO (≤380px)
+   ════════════════════════════════ */
+
+@media(max-width:380px){
+
+    .contenedor{
+        grid-template-columns:1fr;
+    }
+
+    .card img{ height:180px; }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="/productos/" class="logo">
+        <img src="{% static 'img/logo.png' %}" alt="Logo">
+        <div>
+            <h2>Forrajería el lucero</h2>
+            <p>Todo para tus mascotas</p>
+        </div>
+    </a>
+
+    <a href="/carrito/" class="carrito-btn">
+        🛒 {{ carrito_count|default:0 }}
+    </a>
+
+    <div class="buscador-container">
+        <input type="text" id="buscador" placeholder="Buscar productos...">
+        <div id="resultados"></div>
+    </div>
+
+</header>
+
+<!-- SLIDER -->
+
+<div class="slider">
+    <div class="slides">
+        <img src="{% static 'img/banner1.jpg' %}" alt="Banner 1">
+        <img src="{% static 'img/banner2.jpg' %}" alt="Banner 2">
+        <img src="{% static 'img/banner3.jpg' %}" alt="Banner 3">
+    </div>
+</div>
+
+<!-- DESTACADOS -->
+
+<h2 class="titulo">⭐ Productos destacados</h2>
+
+<div class="destacados">
+{% for producto in destacados %}
+<a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;color:inherit;">
+    <div class="card" style="min-width:180px;">
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+        {% else %}
+            <img src="{% static 'img/sin-imagen.png' %}" alt="Sin imagen">
+        {% endif %}
+        <h3>{{ producto.nombre }}</h3>
+        <p class="precio">${{ producto.precio }}</p>
+    </div>
+</a>
+{% endfor %}
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+
+<div class="contenedor-principal">
+
+    <!-- SIDEBAR CON ACORDEÓN -->
+    <div class="sidebar">
+        <h3>📂 Categorías</h3>
+
+        {% for categoria in categorias %}
+        <div class="cat-item">
+
+            <div class="cat-header" onclick="toggleCategoria(this)">
+                {{ categoria.nombre }}
+                <span class="cat-arrow">▼</span>
+            </div>
+
+            <div class="cat-body">
+                {% for sub in categoria.subcategoria_set.all %}
+                    <a href="{% url 'filtrar_subcategoria' sub.id %}">
+                        {{ sub.nombre }}
+                    </a>
+                {% endfor %}
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- PRODUCTOS -->
+    <div class="contenedor">
+
+    {% for producto in productos %}
+    <div class="card">
+
+        <div class="oferta">🔥 OFERTA</div>
+
+        <a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;color:inherit;">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+            {% else %}
+                <img src="{% static 'img/sin-imagen.png' %}" alt="Sin imagen">
+            {% endif %}
+            <h3>{{ producto.nombre }}</h3>
+        </a>
+
+        <p style="color:#777;font-size:13px;margin-top:6px;">
+            {{ producto.descripcion|truncatechars:45 }}
+        </p>
+
+        <p class="precio">${{ producto.precio }}</p>
+
+        {% if producto.stock > 0 %}
+            <p style="color:green;font-weight:bold;font-size:13px;">✅ Stock disponible</p>
+        {% else %}
+            <p style="color:red;font-weight:bold;font-size:13px;">❌ Sin stock</p>
+        {% endif %}
+
+        <a class="btn btn-carrito" href="{% url 'agregar_carrito' producto.id %}">
+            🛒 Agregar al carrito
+        </a>
+
+        <a class="btn btn-whatsapp"
+           href="https://wa.me/5493541620247?text=Hola, quiero comprar {{ producto.nombre }}"
+           target="_blank">
+           📲 Comprar
+        </a>
+
+    </div>
+    {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- FLOTANTE WHATSAPP -->
+
+<a href="https://wa.me/5493541620247?text=Hola, quiero consultar por productos"
+   target="_blank"
+   class="whatsapp-float">📲</a>
+
+<!-- JS -->
+
+<script>
+
+/* ── Acordeón de categorías ── */
+function toggleCategoria(header){
+    const body = header.nextElementSibling;
+    const estaAbierto = body.classList.contains('abierto');
+
+    /* Cerrar todos */
+    document.querySelectorAll('.cat-body').forEach(b => b.classList.remove('abierto'));
+    document.querySelectorAll('.cat-header').forEach(h => h.classList.remove('activo'));
+
+    /* Si no estaba abierto, abrir este */
+    if(!estaAbierto){
+        body.classList.add('abierto');
+        header.classList.add('activo');
+    }
+}
+
+/* ── Buscador ── */
+document.getElementById('buscador').addEventListener('keyup', function(){
+
+    let query = this.value;
+    let resultados = document.getElementById('resultados');
+
+    if(query.length < 1){
+        resultados.innerHTML = '';
+        return;
+    }
+
+    fetch(`/productos/buscar-ajax/?term=${encodeURIComponent(query)}`)
+    .then(response => response.json())
+    .then(data => {
+
+        resultados.innerHTML = '';
+
+        data.forEach(producto => {
+            resultados.innerHTML += `
+            <a href="/productos/producto/${producto.id}"
+               style="display:flex;align-items:center;gap:10px;padding:12px;
+                      text-decoration:none;color:black;border-bottom:1px solid #eee;">
+                <img src="${producto.imagen || '/static/img/sin-imagen.png'}"
+                     width="50" height="50"
+                     style="border-radius:10px;object-fit:cover;flex-shrink:0;">
+                <div>
+                    <div style="font-weight:bold;font-size:14px;">${producto.nombre}</div>
+                    <div style="color:green;font-weight:bold;">$${producto.precio}</div>
+                </div>
+            </a>`;
+        });
+
+    });
+});
+
+/* Cerrar resultados al tocar fuera */
+document.addEventListener('click', function(e){
+    if(!e.target.closest('.buscador-container')){
+        document.getElementById('resultados').innerHTML = '';
+    }
+});
+
+</script>
+
+<footer>
+    <h3>🐾 Forrajería el lucero</h3>
+    <p style="margin-top:10px;">Todo para tus mascotas al mejor precio</p>
+    <p style="margin-top:10px;">📍 Mayu Sumaj / Icho Cruz - Córdoba - Argentina</p>
+    <p style="margin-top:10px;">📲 WhatsApp: 3541 620247</p>
+</footer>
+
+</body>
+</html>

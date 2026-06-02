@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegir forma de pago</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:Arial,sans-serif; background:#f4f7fb; color:#333; }
+
+        header {
+            background:white;
+            padding:14px 20px;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+        }
+        header img {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .volver {
+            text-decoration:none;
+            background:#3483fa;
+            color:white;
+            padding:10px 16px;
+            border-radius:12px;
+            font-weight:bold;
+            font-size:14px;
+        }
+
+        .contenedor {
+            max-width:600px;
+            margin:30px auto;
+            padding:16px;
+        }
+
+        h2 {
+            font-size:22px;
+            margin-bottom:8px;
+            color:#222;
+        }
+
+        .subtitulo {
+            color:#777;
+            font-size:14px;
+            margin-bottom:24px;
+        }
+
+        .opcion {
+            background:white;
+            border-radius:16px;
+            padding:18px 20px;
+            margin-bottom:12px;
+            box-shadow:0 4px 14px rgba(0,0,0,0.07);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            text-decoration:none;
+            color:inherit;
+            border:2px solid transparent;
+            transition:0.2s;
+        }
+
+        .opcion:hover {
+            border-color:#3483fa;
+            transform:translateY(-2px);
+        }
+
+        .opcion-izq { display:flex; flex-direction:column; gap:4px; }
+
+        .opcion-label {
+            font-weight:bold;
+            font-size:16px;
+        }
+
+        .opcion-comision {
+            font-size:12px;
+            color:#999;
+        }
+
+        .opcion-cuota {
+            font-size:12px;
+            color:#3483fa;
+            font-weight:bold;
+        }
+
+        .opcion-total {
+            font-size:22px;
+            font-weight:bold;
+            color:#16a34a;
+        }
+
+        .base {
+            text-align:center;
+            color:#777;
+            font-size:14px;
+            margin-bottom:20px;
+        }
+
+        @media(max-width:500px){
+            .opcion-total { font-size:18px; }
+            .opcion-label { font-size:14px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/carrito/" class="volver">⬅ Volver</a>
+        <a href="/productos/" class="logo">
+        <img src="{% static 'img/logo.png' %}" alt="Logo">
+        <div>
+            <h2>Forrajería el lucero</h2>
+            <p>Todo para tus mascotas</p>
+        </div>
+    </a>
+</header>
+
+<div class="contenedor">
+
+    <h2>💳 Elegí cómo pagar</h2>
+    <p class="subtitulo">El precio final incluye la comisión de Mercado Pago</p>
+
+    <p class="base">Subtotal sin comisión: <strong>${{ total_base }}</strong></p>
+
+    {% for opcion in opciones %}
+    <a class="opcion"
+       href="{% url 'pagar' %}?cuotas={{ opcion.valor }}&metodo_entrega={{ metodo_entrega }}&direccion={{ direccion }}">
+
+        <div class="opcion-izq">
+            <span class="opcion-label">{{ opcion.label }}</span>
+            <span class="opcion-comision">Comisión: {{ opcion.comision_pct }}</span>
+            {% if opcion.cuota %}
+                <span class="opcion-cuota">{{ opcion.valor }} x ${{ opcion.cuota }}</span>
+            {% endif %}
+        </div>
+
+        <span class="opcion-total">${{ opcion.total }}</span>
+
+    </a>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
