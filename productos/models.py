@@ -22,7 +22,6 @@ class Producto(models.Model):
     categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)
     subcategoria = models.ForeignKey(SubCategoria, on_delete=models.CASCADE, null=True, blank=True)
     precio = models.DecimalField(max_digits=10, decimal_places=2)
-    stock = models.IntegerField()
     descripcion = models.TextField()
     imagen = CloudinaryField('image', null=True, blank=True)
     destacado = models.BooleanField(default=False)
