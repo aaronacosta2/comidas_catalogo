@@ -385,7 +385,7 @@ def comprobante(request, venta_id):
     venta = Venta.objects.get(id=venta_id)
     detalles = venta.detalles.all()
     return render(request, 'comprobante.html', {'venta': venta, 'detalles': detalles})
-
+    
 def agregar_carrito(request, producto_id):
     producto = get_object_or_404(Producto, id=producto_id)
 
