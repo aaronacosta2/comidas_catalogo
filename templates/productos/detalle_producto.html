@@ -371,36 +371,32 @@
 
    <div class="galeria">
 
+    {% if producto.imagen %}
+        <img class="imagen-principal" id="img-principal"
+             src="{{ producto.imagen.url }}"
+             alt="{{ producto.nombre }}">
+    {% else %}
+        <img class="imagen-principal" id="img-principal"
+             src="{% static 'img/sin-imagen.png' %}"
+             alt="Sin imagen">
+    {% endif %}
+
     {% if producto.imagenes.all %}
-    <div class="miniaturas">
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
 
         {% if producto.imagen %}
         <img src="{{ producto.imagen.url }}"
-             class="activa"
-             onclick="cambiarImagen(this, '{{ producto.imagen.url }}')">
+             style="width:75px;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #7c3aed;"
+             onclick="document.getElementById('img-principal').src='{{ producto.imagen.url }}'">
         {% endif %}
 
         {% for img in producto.imagenes.all %}
-        <img src="{{ img.imagen.url }}"
-             onclick="cambiarImagen(this, '{{ img.imagen.url }}')">
+            <img src="{{ img.imagen.url }}"
+                 style="width:75px;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;"
+                 onclick="document.getElementById('img-principal').src='{{ img.imagen.url }}'">
         {% endfor %}
-
     </div>
     {% endif %}
-
-    <div class="imagen-principal-wrapper">
-        {% if producto.imagen %}
-            <img class="imagen-principal" id="img-principal"
-                 src="{{ producto.imagen.url }}"
-                 alt="{{ producto.nombre }}">
-        {% else %}
-            <img class="imagen-principal" id="img-principal"
-                 src="{% static 'img/sin-imagen.png' %}"
-                 alt="Sin imagen">
-        {% endif %}
-    </div>
-
-</div>
 
 </div>
 
