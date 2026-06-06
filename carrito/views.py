@@ -181,33 +181,6 @@ def webhook(request):
 
 from django.contrib import messages
 
-def agregar_carrito(request, producto_id):
-    producto = get_object_or_404(Producto, id=producto_id)
-
-    session_key = request.session.session_key
-    if not session_key:
-        request.session.create()
-        session_key = request.session.session_key
-
-    if producto.stock <= 0:
-        messages.error(request, f'❌ {producto.nombre} no tiene stock disponible.')
-        return redirect('detalle_producto', id=producto_id)
-
-    item, created = Carrito.objects.get_or_create(
-        producto=producto,
-        session_key=session_key,
-        defaults={'cantidad': 1}
-    )
-
-    if not created:
-        if item.cantidad < producto.stock:
-            item.cantidad += 1
-            item.save()
-        else:
-            messages.warning(request, f'⚠️ Solo hay {producto.stock} unidades disponibles.')
-            return redirect('detalle_producto', id=producto_id)
-
-    return redirect('ver_carrito')   
 
 
 def ver_carrito(request):
@@ -412,3 +385,23 @@ def comprobante(request, venta_id):
     venta = Venta.objects.get(id=venta_id)
     detalles = venta.detalles.all()
     return render(request, 'comprobante.html', {'venta': venta, 'detalles': detalles})
+
+def agregar_carrito(request, producto_id):
+    producto = get_object_or_404(Producto, id=producto_id)
+
+    session_key = request.session.session_key
+    if not session_key:
+        request.session.create()
+        session_key = request.session.session_key
+
+    item, created = Carrito.objects.get_or_create(
+        producto=producto,
+        session_key=session_key,
+        defaults={'cantidad': 1}
+    )
+
+    if not created:
+        item.cantidad += 1
+        item.save()
+
+    return redirect('ver_carrito')
