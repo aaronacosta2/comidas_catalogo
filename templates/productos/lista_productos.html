@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forrajería el lucero</title>
+    <title>El colibri </title>
 
 <style>
 
@@ -516,8 +516,8 @@ footer{
     <a href="/productos/" class="logo">
         <img src="{% static 'img/logo.png' %}" alt="Logo">
         <div>
-            <h2>Forrajería el lucero</h2>
-            <p>Todo para tus mascotas</p>
+            <h2>El colibri</h2>
+            <p>Todas tus comidas en un solo lugar</p>
         </div>
     </a>
 
@@ -613,12 +613,6 @@ footer{
         </p>
 
         <p class="precio">${{ producto.precio }}</p>
-
-        {% if producto.stock > 0 %}
-            <p style="color:green;font-weight:bold;font-size:13px;">✅ Stock disponible</p>
-        {% else %}
-            <p style="color:red;font-weight:bold;font-size:13px;">❌ Sin stock</p>
-        {% endif %}
 
         <a class="btn btn-carrito" href="{% url 'agregar_carrito' producto.id %}">
             🛒 Agregar al carrito

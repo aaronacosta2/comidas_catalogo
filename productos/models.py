@@ -25,6 +25,8 @@ class Producto(models.Model):
     descripcion = models.TextField()
     imagen = CloudinaryField('image', null=True, blank=True)
     destacado = models.BooleanField(default=False)
+    stock = models.PositiveIntegerField(default=0)
+    
 
     def __str__(self):
         return self.nombre
