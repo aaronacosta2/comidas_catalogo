@@ -4,16 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrito</title>
+    <title>Carrito — El Colibrí</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
 
 * { margin:0; padding:0; box-sizing:border-box; }
 
+:root{
+    --violeta:      #7c3aed;
+    --violeta-claro:#ede9fe;
+    --rosa:         #ec4899;
+    --rosa-claro:   #fce7f3;
+    --fondo:        #fdf8ff;
+    --texto:        #3b1d6e;
+    --gris:         #888;
+}
+
 body {
-    font-family:Arial, sans-serif;
-    background:#f4f6f8;
+    font-family:'Nunito', sans-serif;
+    background:var(--fondo);
     padding:20px;
+    color:var(--texto);
 }
 
 .container {
@@ -24,6 +36,8 @@ body {
 h1 {
     font-size:24px;
     margin-bottom:8px;
+    font-weight:900;
+    color:var(--texto);
 }
 
 .card {
@@ -31,7 +45,7 @@ h1 {
     padding:20px;
     margin-bottom:16px;
     border-radius:18px;
-    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    box-shadow:0 6px 15px rgba(124,58,237,0.08);
 }
 
 .producto-carrito {
@@ -68,10 +82,10 @@ h1 {
     border-radius:8px;
     cursor:pointer;
     font-size:17px;
-    background:#eee;
+    background:#f3f0ff;
 }
 
-.acciones button:hover { background:#ddd; }
+.acciones button:hover { background:var(--violeta-claro); }
 
 .btn {
     display:inline-block;
@@ -81,13 +95,14 @@ h1 {
     color:white;
     border:none;
     cursor:pointer;
-    font-weight:bold;
+    font-weight:800;
     font-size:15px;
     text-align:center;
+    font-family:'Nunito', sans-serif;
 }
 
 .btn-whatsapp { background:#25D366; }
-.btn-pago     { background:#3483fa; }
+.btn-pago     { background:linear-gradient(135deg, #7c3aed, #ec4899); }
 .btn-danger   { background:#ff4d4d; }
 
 .botones-top {
@@ -98,17 +113,31 @@ h1 {
 }
 
 .total-box {
-    background:linear-gradient(135deg,#3483fa,#00c6ff);
+    background:linear-gradient(135deg, #7c3aed, #ec4899);
     color:white;
     text-align:center;
     padding:24px;
+    border-radius:18px;
 }
 
 .total {
     font-size:28px;
-    font-weight:bold;
+    font-weight:900;
     color:white;
     margin:10px 0;
+}
+
+/* Cartel mínimo de compra */
+.minimo-aviso {
+    background:#fef3c7;
+    border:1px solid #fbbf24;
+    border-radius:12px;
+    padding:12px 16px;
+    color:#92400e;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:16px;
+    text-align:center;
 }
 
 select {
@@ -116,40 +145,30 @@ select {
     max-width:400px;
     padding:10px;
     border-radius:10px;
-    border:1px solid #ccc;
+    border:2px solid var(--violeta-claro);
     font-size:15px;
     margin-top:6px;
+    font-family:'Nunito', sans-serif;
+    color:var(--texto);
 }
 
 label {
-    font-weight:bold;
+    font-weight:700;
     font-size:14px;
-    color:#555;
+    color:var(--texto);
 }
 
 /* ── MOBILE ── */
 @media(max-width:600px){
 
     body { padding:12px; }
-
     h1 { font-size:20px; }
 
-    .info-producto img {
-        width:70px;
-        height:70px;
-    }
-
+    .info-producto img { width:70px; height:70px; }
     .info-producto h3 { font-size:14px; }
-
-    .acciones button {
-        padding:8px 11px;
-        font-size:15px;
-    }
-
+    .acciones button { padding:8px 11px; font-size:15px; }
     .total { font-size:22px; }
-
     .btn { padding:12px 14px; font-size:14px; }
-
     .botones-top .btn { flex:1; }
 }
 
@@ -160,9 +179,14 @@ label {
 <div class="container">
 
 <h1>🛒 Carrito de compras</h1>
-<p style="color:#777;margin-bottom:16px;">
+<p style="color:var(--gris);margin-bottom:16px;">
     Cantidad de productos: <span id="cantidad_total">{{ items|length }}</span>
 </p>
+
+<!-- CARTEL MÍNIMO DE COMPRA -->
+<div class="minimo-aviso">
+    ⚠️ El pedido mínimo es de <strong>$10.000</strong>
+</div>
 
 <div id="lista_productos">
 {% for item in items %}
@@ -177,10 +201,10 @@ label {
             {% endif %}
             <div>
                 <h3>{{ item.producto.nombre }}</h3>
-                <p id="cantidad-{{ item.id }}" style="color:#777;font-size:14px;">
+                <p id="cantidad-{{ item.id }}" style="color:var(--gris);font-size:14px;">
                     Cantidad: {{ item.cantidad }}
                 </p>
-                <p style="color:green;font-weight:bold;font-size:16px;" id="subtotal-{{ item.id }}">
+                <p style="font-weight:800;font-size:16px;background:linear-gradient(135deg,#7c3aed,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="subtotal-{{ item.id }}">
                     ${{ item.subtotal }}
                 </p>
             </div>
@@ -197,7 +221,7 @@ label {
 {% endfor %}
 </div>
 
-<p id="carrito_vacio" style="display:none;font-size:20px;color:#777;text-align:center;padding:40px 0;">
+<p id="carrito_vacio" style="display:none;font-size:20px;color:var(--gris);text-align:center;padding:40px 0;">
     🛒 Tu carrito está vacío
 </p>
 
@@ -208,27 +232,15 @@ label {
 
 <!-- ENTREGA -->
 <div class="card">
-    <h3 style="margin-bottom:14px;">🚚 Entrega</h3>
-
-    <label>Método de entrega:</label>
-    <select id="metodo_entrega" onchange="cambiarOpciones()">
-        <option value="local">Retirar en local</option>
-        <option value="envio">Envío a domicilio</option>
-    </select>
-
-    <br><br>
-
-    <label id="label_opciones">Sucursal:</label>
-    <select id="opciones" onchange="calcularEnvio()"></select>
-
-    <p id="envio_monto" style="margin-top:10px;color:#3483fa;font-weight:bold;">
-        🚚 Envío: $0
+    <h3 style="margin-bottom:14px;color:var(--violeta);">🚚 Entrega</h3>
+    <p style="color:#555;font-size:15px;">
+        📲 El costo de envío se coordina directamente por WhatsApp según tu ubicación.
     </p>
 </div>
 
 <!-- MÉTODO DE PAGO -->
 <div class="card">
-    <h3 style="margin-bottom:14px;">💳 Método de pago</h3>
+    <h3 style="margin-bottom:14px;color:var(--violeta);">💳 Método de pago</h3>
 
     <label>Seleccioná cómo pagar:</label>
     <select id="metodo_pago" onchange="mostrarPago()">
@@ -245,60 +257,16 @@ label {
     <p>Total productos: $<span id="total_productos">{{ total }}</span></p>
     <p class="total" id="total_final">Total final: ${{ total }}</p>
     <div id="boton_whatsapp" style="margin-top:12px;"></div>
+    <p id="aviso_minimo" style="display:none;margin-top:12px;background:rgba(255,255,255,0.2);
+       border-radius:10px;padding:10px;font-size:14px;font-weight:700;">
+        ⚠️ Mínimo de compra $10.000 — agregá más productos
+    </p>
 </div>
 
 </div>
 
 <script>
-let envio = 0;
-
-function cambiarOpciones(){
-    let metodo = document.getElementById("metodo_entrega").value;
-    let opciones = document.getElementById("opciones");
-    let label = document.getElementById("label_opciones");
-
-    opciones.innerHTML = "";
-
-    if(metodo === "local"){
-        label.innerHTML = "Sucursal:";
-        opciones.innerHTML += `<option value="Mayu Sumaj">Mayu Sumaj</option>`;
-        opciones.innerHTML += `<option value="Icho Cruz">Icho Cruz</option>`;
-        envio = 0;
-    }
-
-    if(metodo === "envio"){
-        label.innerHTML = "Localidad:";
-        opciones.innerHTML += `<option value="Villa Carlos Paz">Villa Carlos Paz</option>`;
-        opciones.innerHTML += `<option value="Mayu Sumaj">Mayu Sumaj</option>`;
-        opciones.innerHTML += `<option value="San Antonio de Arredondo">San Antonio de Arredondo</option>`;
-        opciones.innerHTML += `<option value="Cuesta Blanca">Cuesta Blanca</option>`;
-        opciones.innerHTML += `<option value="Icho Cruz">Icho Cruz</option>`;
-    }
-
-    calcularEnvio();
-    mostrarPago();
-}
-
-function calcularEnvio(){
-    let metodo = document.getElementById("metodo_entrega").value;
-    let lugar = document.getElementById("opciones").value;
-
-    envio = 0;
-
-    if(metodo === "envio"){
-        if(lugar === "Villa Carlos Paz") envio = 2000;
-        if(lugar === "Mayu Sumaj") envio = 1000;
-        if(lugar === "San Antonio de Arredondo") envio = 1500;
-        if(lugar === "Cuesta Blanca") envio = 1800;
-        if(lugar === "Icho Cruz") envio = 2000;
-    }
-
-    document.getElementById("envio_monto").innerHTML = "🚚 Envío: $" + envio;
-
-    let total = parseFloat("{{ total }}");
-    document.getElementById("total_final").innerHTML =
-        "Total final: $" + (total + envio);
-}
+const MINIMO = 10000;
 
 function actualizarCantidad(id, accion){
     fetch(`/carrito/${accion}/${id}/`)
@@ -308,15 +276,14 @@ function actualizarCantidad(id, accion){
         if(accion === 'eliminar'){
             document.getElementById(`producto-${id}`).remove();
         } else {
-            document.getElementById(`cantidad-${id}`).innerHTML =
-                `Cantidad: ${data.cantidad}`;
-            document.getElementById(`subtotal-${id}`).innerHTML =
-                `$${data.subtotal}`;
+            document.getElementById(`cantidad-${id}`).innerHTML = `Cantidad: ${data.cantidad}`;
+            document.getElementById(`subtotal-${id}`).innerHTML = `$${data.subtotal}`;
         }
 
-        document.getElementById("total_final").innerHTML =
-            `Total final: $${data.total}`;
+        document.getElementById("total_final").innerHTML = `Total final: $${data.total}`;
         document.getElementById("total_productos").innerHTML = data.total;
+
+        verificarMinimo(data.total);
 
         let productos = document.querySelectorAll('[id^="producto-"]').length;
         if(productos === 0){
@@ -326,55 +293,67 @@ function actualizarCantidad(id, accion){
     });
 }
 
+function verificarMinimo(total){
+    let aviso = document.getElementById("aviso_minimo");
+    let boton = document.getElementById("boton_whatsapp");
+
+    if(parseFloat(total) < MINIMO){
+        aviso.style.display = "block";
+        boton.innerHTML = "";
+    } else {
+        aviso.style.display = "none";
+        mostrarPago();
+    }
+}
+
 function mostrarPago(){
+    let total = parseFloat(document.getElementById("total_productos").innerText);
+
+    if(total < MINIMO) return; // bloquear si no llega al mínimo
+
     let pago = document.getElementById("metodo_pago").value;
     let info = document.getElementById("info_pago");
     let boton = document.getElementById("boton_whatsapp");
-    let metodoEntrega = document.getElementById("metodo_entrega").value;
-    let direccion = document.getElementById("opciones").value;
 
     info.innerHTML = "";
     boton.innerHTML = "";
 
     if(pago === "mercadopago"){
-        // ← Ahora va a elegir_cuotas, no directo a pagar
         info.innerHTML = `
             <p style="color:#777;font-size:14px;margin-bottom:10px;">
                 💡 En el siguiente paso vas a elegir las cuotas y ver el precio final con la comisión incluida.
             </p>
             <a class="btn btn-pago"
                style="display:block;width:100%;margin-top:8px;"
-               href="/carrito/elegir-cuotas/?metodo_entrega=${metodoEntrega}&direccion=${direccion}">
+               href="/carrito/elegir-cuotas/?metodo_entrega=envio&direccion=">
                💳 Elegir cuotas y pagar
             </a>
         `;
     }
 
     if(pago === "transferencia"){
-    info.innerHTML = `
-    <p style="margin-bottom:6px;"><strong>Alias:</strong> pamelalucero24</p>
-    <p style="margin-bottom:6px;"><strong>Titular:</strong> Pamela Alejandra Lucero</p>
-    <p style="margin-bottom:6px;"><strong>Banco:</strong> Santander</p>
-        <p style="color:#777;font-size:13px;margin-bottom:10px;">
-            📌 Realizá la transferencia y envianos el comprobante por WhatsApp.
-        </p>
-        <button class="btn btn-whatsapp" style="margin-top:6px;" onclick="copiarAlias()">
-            📋 Copiar alias
-        </button>
-    `;
-    boton.innerHTML = `
-        <button class="btn btn-whatsapp" style="width:100%;"
-            onclick="enviarWhatsApp('Transferencia bancaria')">
-            📲 Enviar pedido y comprobante por WhatsApp
-        </button>
-    `;
-}
+        info.innerHTML = `
+            <p style="margin-bottom:6px;"><strong>Alias:</strong> <span id="alias_texto">EL.ALIAS.DEL.CLIENTE</span></p>
+            <p style="margin-bottom:6px;"><strong>Titular:</strong> Nombre del titular</p>
+            <p style="margin-bottom:6px;"><strong>Banco:</strong> Nombre del banco</p>
+            <p style="color:#777;font-size:13px;margin-top:10px;">
+                📌 Realizá la transferencia y envianos el comprobante por WhatsApp.
+            </p>
+            <button class="btn btn-whatsapp" style="margin-top:10px;" onclick="copiarAlias()">
+                📋 Copiar alias
+            </button>
+        `;
+        boton.innerHTML = `
+            <button class="btn btn-whatsapp" style="width:100%;"
+                onclick="enviarWhatsApp('Transferencia bancaria')">
+                📲 Enviar pedido y comprobante por WhatsApp
+            </button>
+        `;
+    }
 
     if(pago === "efectivo"){
         info.innerHTML = `
-            <p style="color:#555;">
-                💵 Pagás en efectivo al retirar o recibir el pedido.
-            </p>
+            <p style="color:#555;">💵 Pagás en efectivo al retirar o recibir el pedido.</p>
         `;
         boton.innerHTML = `
             <button class="btn btn-whatsapp" style="width:100%;"
@@ -383,21 +362,17 @@ function mostrarPago(){
             </button>
         `;
     }
-    }
+}
 
-    function copiarAlias(){
-    let alias = "pamelalucero24";
+function copiarAlias(){
+    let alias = document.getElementById("alias_texto").innerText;
     navigator.clipboard.writeText(alias);
     alert("Alias copiado ✅");
 }
 
 function enviarWhatsApp(metodoPago){
-    let metodoEntrega = document.getElementById("metodo_entrega").value;
-    let direccion = document.getElementById("opciones").value;
     let total = document.getElementById("total_productos").innerText;
-    let totalFinal = parseFloat(total) + envio;
 
-    // Armar lista de productos
     let productos = "";
     document.querySelectorAll('[id^="producto-"]').forEach(card => {
         let nombre = card.querySelector("h3").innerText;
@@ -406,26 +381,23 @@ function enviarWhatsApp(metodoPago){
         productos += `▪ ${nombre}%0A  ${cantidad} - ${subtotal}%0A`;
     });
 
-    let entregaTexto = metodoEntrega === 'envio'
-        ? `Envío a domicilio - ${direccion} ($${envio})`
-        : `Retiro en local - ${direccion}`;
-
     let mensaje =
-        `🐾 *FORRAJERÍA EL LUCERO*%0A` +
+        `🐦 *EL COLIBRÍ*%0A` +
         `━━━━━━━━━━━━━━━━━━━━%0A` +
         `🛒 *NUEVO PEDIDO*%0A` +
         `━━━━━━━━━━━━━━━━━━━━%0A%0A` +
         `📦 *Productos:*%0A${productos}%0A` +
         `━━━━━━━━━━━━━━━━━━━━%0A` +
-        `💰 *Total productos:* $${total}%0A` +
-        `🚚 *Entrega:* ${entregaTexto}%0A` +
+        `💰 *Total:* $${total}%0A` +
         `💳 *Pago:* ${metodoPago}%0A` +
-        `💵 *Total final:* $${totalFinal}%0A` +
+        `🚚 *Envío:* A coordinar por WhatsApp%0A` +
         `━━━━━━━━━━━━━━━━━━━━`;
 
-    window.open(`https://wa.me/5493541620247?text=${mensaje}`, "_blank");
+    window.open(`https://wa.me/5493541212281?text=${mensaje}`, "_blank");
 }
-cambiarOpciones();
+
+// Verificar mínimo al cargar
+verificarMinimo({{ total }});
 mostrarPago();
 </script>
 
