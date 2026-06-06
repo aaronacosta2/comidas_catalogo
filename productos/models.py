@@ -1,6 +1,4 @@
 from django.db import models
-
-from django.db import models
 from cloudinary.models import CloudinaryField
 
 class Categoria(models.Model):
@@ -17,6 +15,7 @@ class SubCategoria(models.Model):
     def __str__(self):
         return f"{self.categoria.nombre} - {self.nombre}"
 
+
 class Producto(models.Model):
     nombre = models.CharField(max_length=200)
     categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)
@@ -25,8 +24,15 @@ class Producto(models.Model):
     descripcion = models.TextField()
     imagen = CloudinaryField('image', null=True, blank=True)
     destacado = models.BooleanField(default=False)
-    stock = models.PositiveIntegerField(default=0)
-    
+    stock = models.PositiveIntegerField(default=0, blank=True)
 
     def __str__(self):
         return self.nombre
+
+
+class ImagenProducto(models.Model):
+    producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='imagenes')
+    imagen = CloudinaryField('image')
+
+    def __str__(self):
+        return f"Imagen de {self.producto.nombre}"
