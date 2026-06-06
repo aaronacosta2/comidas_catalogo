@@ -5,7 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El colibri </title>
+    <title>El Colibrí</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 
@@ -15,10 +16,23 @@
     box-sizing:border-box;
 }
 
+:root{
+    --violeta:      #7c3aed;
+    --violeta-claro:#ede9fe;
+    --rosa:         #ec4899;
+    --rosa-claro:   #fce7f3;
+    --verde:        #10b981;
+    --celeste:      #06b6d4;
+    --amarillo:     #fbbf24;
+    --fondo:        #fdf8ff;
+    --texto:        #3b1d6e;
+    --gris:         #888;
+}
+
 body{
-    font-family:Arial,sans-serif;
-    background:#f4f7fb;
-    color:#333;
+    font-family:'Nunito', sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
 }
 
 /* ─── HEADER ─── */
@@ -30,11 +44,13 @@ header{
     justify-content:space-between;
     align-items:center;
     gap:12px;
-    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    box-shadow:0 4px 15px rgba(124,58,237,0.12);
     position:sticky;
     top:0;
     z-index:1000;
     flex-wrap:wrap;
+    border-bottom:3px solid;
+    border-image: linear-gradient(90deg, #fbbf24, #ec4899, #7c3aed, #06b6d4, #10b981) 1;
 }
 
 .logo{
@@ -42,27 +58,31 @@ header{
     align-items:center;
     gap:10px;
     text-decoration:none;
-    color:black;
+    color:var(--texto);
     flex-shrink:0;
 }
 
 .logo img{
-    width:50px;
-    height:50px;
-    border-radius:12px;
+    width:52px;
+    height:52px;
+    border-radius:14px;
     object-fit:cover;
 }
 
 .logo h2{
-    color:#3483fa;
+    background:linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
     margin:0;
-    font-size:18px;
+    font-size:20px;
+    font-weight:900;
 }
 
 .logo p{
     margin:0;
     font-size:12px;
-    color:#777;
+    color:var(--gris);
 }
 
 /* ─── BUSCADOR ─── */
@@ -87,22 +107,23 @@ header{
     width:100%;
     padding:12px 14px;
     border-radius:14px;
-    border:1px solid #ddd;
+    border:2px solid var(--violeta-claro);
     font-size:15px;
+    font-family:'Nunito', sans-serif;
     outline:none;
     transition:0.3s;
 }
 
 #buscador:focus{
-    border-color:#f334fa;
-    box-shadow:0 0 0 4px rgba(52,131,250,0.12);
+    border-color:var(--violeta);
+    box-shadow:0 0 0 4px rgba(124,58,237,0.1);
 }
 
 #resultados{
     position:absolute;
     background:white;
     width:100%;
-    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    box-shadow:0 4px 12px rgba(124,58,237,0.15);
     border-radius:14px;
     margin-top:5px;
     z-index:999;
@@ -115,13 +136,14 @@ header{
 
 .carrito-btn{
     text-decoration:none;
-    background:#f334fa;
+    background:linear-gradient(135deg, #7c3aed, #ec4899);
     color:white;
     padding:11px 16px;
     border-radius:14px;
-    font-weight:bold;
+    font-weight:800;
     white-space:nowrap;
     flex-shrink:0;
+    font-family:'Nunito', sans-serif;
 }
 
 /* ─── SLIDER ─── */
@@ -133,7 +155,7 @@ header{
     overflow:hidden;
     border-radius:22px;
     position:relative;
-    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    box-shadow:0 10px 25px rgba(124,58,237,0.2);
 }
 
 .slides{
@@ -165,7 +187,8 @@ header{
 .titulo{
     padding:22px 16px 10px;
     font-size:24px;
-    color:#222;
+    color:var(--texto);
+    font-weight:800;
 }
 
 /* ─── DESTACADOS ─── */
@@ -196,24 +219,23 @@ header{
     background:white;
     padding:20px;
     border-radius:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    box-shadow:0 8px 20px rgba(124,58,237,0.08);
     height:fit-content;
     flex-shrink:0;
 }
 
 .sidebar h3{
     margin-bottom:16px;
-    color:#3483fa;
+    color:var(--violeta);
     font-size:16px;
+    font-weight:800;
 }
-
-/* ─── ACORDEÓN DE CATEGORÍAS ─── */
 
 .cat-item{
     margin-bottom:6px;
     border-radius:12px;
     overflow:hidden;
-    border:1px solid #eee;
+    border:1px solid var(--violeta-claro);
 }
 
 .cat-header{
@@ -222,21 +244,21 @@ header{
     align-items:center;
     padding:11px 14px;
     cursor:pointer;
-    background:#f8faff;
-    font-weight:bold;
+    background:#fdf8ff;
+    font-weight:700;
     font-size:14px;
-    color:#333;
+    color:var(--texto);
     transition:0.2s;
     user-select:none;
 }
 
 .cat-header:hover{
-    background:#e8f0fe;
-    color:#3483fa;
+    background:var(--violeta-claro);
+    color:var(--violeta);
 }
 
 .cat-header.activo{
-    background:#3483fa;
+    background:linear-gradient(135deg, #7c3aed, #ec4899);
     color:white;
 }
 
@@ -255,9 +277,7 @@ header{
     padding:6px 8px;
 }
 
-.cat-body.abierto{
-    display:block;
-}
+.cat-body.abierto{ display:block; }
 
 .cat-body a{
     display:flex;
@@ -273,8 +293,8 @@ header{
 }
 
 .cat-body a:hover{
-    background:#f0f6ff;
-    color:#3483fa;
+    background:var(--violeta-claro);
+    color:var(--violeta);
 }
 
 .cat-body a::before{
@@ -282,7 +302,7 @@ header{
     width:6px;
     height:6px;
     border-radius:50%;
-    background:#3483fa;
+    background:linear-gradient(135deg, #7c3aed, #ec4899);
     flex-shrink:0;
 }
 
@@ -302,7 +322,7 @@ header{
     border-radius:20px;
     padding:14px;
     text-align:center;
-    box-shadow:0 8px 22px rgba(0,0,0,0.08);
+    box-shadow:0 8px 22px rgba(124,58,237,0.08);
     transition:0.3s;
     position:relative;
     overflow:hidden;
@@ -310,7 +330,7 @@ header{
 
 .card:hover{
     transform:translateY(-5px);
-    box-shadow:0 14px 30px rgba(0,0,0,0.13);
+    box-shadow:0 14px 30px rgba(124,58,237,0.18);
 }
 
 .card img{
@@ -324,25 +344,30 @@ header{
     position:absolute;
     top:12px;
     left:12px;
-    background:#ff4d4d;
+    background:linear-gradient(135deg, #ec4899, #7c3aed);
     color:white;
     padding:5px 10px;
     border-radius:8px;
     font-size:11px;
-    font-weight:bold;
+    font-weight:800;
 }
 
 .card h3{
     margin-top:12px;
-    font-size:17px;
+    font-size:16px;
+    font-weight:700;
+    color:var(--texto);
 }
 
 .card p{ margin-top:7px; }
 
 .precio{
-    font-size:26px;
-    font-weight:bold;
-    color:#16a34a;
+    font-size:24px;
+    font-weight:800;
+    background:linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
 }
 
 .btn{
@@ -352,14 +377,17 @@ header{
     border-radius:13px;
     text-decoration:none;
     color:white;
-    font-weight:bold;
+    font-weight:700;
     font-size:14px;
     transition:0.3s;
+    font-family:'Nunito', sans-serif;
 }
 
 .btn:hover{ transform:scale(1.02); }
 
-.btn-carrito{ background:#3483fa; }
+.btn-carrito{
+    background:linear-gradient(135deg, #7c3aed, #ec4899);
+}
 .btn-whatsapp{ background:#25D366; }
 
 /* ─── FLOTANTE WHATSAPP ─── */
@@ -386,7 +414,7 @@ header{
 
 footer{
     margin-top:60px;
-    background:#222;
+    background:linear-gradient(135deg, #3b1d6e, #7c3aed);
     color:white;
     padding:36px 20px;
     text-align:center;
@@ -403,13 +431,7 @@ footer{
         padding:12px;
     }
 
-    .sidebar{
-        width:100%;
-        padding:14px;
-    }
-
-    /* En tablet el acordeón funciona igual pero horizontal */
-    .sidebar h3{ margin-bottom:10px; }
+    .sidebar{ width:100%; padding:14px; }
 
     .contenedor{
         grid-template-columns:repeat(2,1fr);
@@ -417,10 +439,8 @@ footer{
     }
 
     .card img{ height:140px; }
-    .precio{ font-size:22px; }
     .slider{ height:200px; }
     .titulo{ font-size:20px; }
-
 }
 
 /* ════════════════════════════════
@@ -429,19 +449,11 @@ footer{
 
 @media(max-width:600px){
 
-    header{
-        padding:10px 12px;
-        gap:8px;
-    }
-
+    header{ padding:10px 12px; gap:8px; }
     .logo img{ width:42px; height:42px; }
     .logo h2{ font-size:16px; }
     .logo p{ font-size:11px; }
-
-    .carrito-btn{
-        padding:10px 14px;
-        font-size:15px;
-    }
+    .carrito-btn{ padding:10px 14px; font-size:15px; }
 
     .slider{
         height:160px;
@@ -449,27 +461,16 @@ footer{
         width:calc(100% - 24px);
     }
 
-    .destacados .card{
-        min-width:150px !important;
-    }
+    .destacados .card{ min-width:150px !important; }
 
     .contenedor{
         grid-template-columns:repeat(2,1fr);
         gap:10px;
     }
 
-    .card{
-        padding:10px;
-        border-radius:16px;
-    }
-
-    .card img{
-        height:120px;
-        border-radius:12px;
-    }
-
-    .card h3{ font-size:14px; margin-top:8px; }
-    .precio{ font-size:18px; }
+    .card{ padding:10px; border-radius:16px; }
+    .card img{ height:120px; border-radius:12px; }
+    .card h3{ font-size:13px; margin-top:8px; }
 
     .btn{
         padding:11px 8px;
@@ -477,10 +478,7 @@ footer{
         border-radius:10px;
     }
 
-    .titulo{
-        font-size:18px;
-        padding:16px 12px 8px;
-    }
+    .titulo{ font-size:18px; padding:16px 12px 8px; }
 
     .whatsapp-float{
         width:52px;
@@ -489,21 +487,11 @@ footer{
         bottom:16px;
         right:14px;
     }
-
 }
 
-/* ════════════════════════════════
-   MOBILE MUY CHICO (≤380px)
-   ════════════════════════════════ */
-
 @media(max-width:380px){
-
-    .contenedor{
-        grid-template-columns:1fr;
-    }
-
+    .contenedor{ grid-template-columns:1fr; }
     .card img{ height:180px; }
-
 }
 
 </style>
@@ -512,12 +500,11 @@ footer{
 <body>
 
 <header>
-
     <a href="/productos/" class="logo">
         <img src="{% static 'img/logo.png' %}" alt="Logo">
         <div>
-            <h2>El colibri</h2>
-            <p>Todas tus comidas en un solo lugar</p>
+            <h2>El Colibrí</h2>
+            <p>Los mejores sabores</p>
         </div>
     </a>
 
@@ -529,11 +516,9 @@ footer{
         <input type="text" id="buscador" placeholder="Buscar productos...">
         <div id="resultados"></div>
     </div>
-
 </header>
 
 <!-- SLIDER -->
-
 <div class="slider">
     <div class="slides">
         <img src="{% static 'img/banner1.jpg' %}" alt="Banner 1">
@@ -543,7 +528,6 @@ footer{
 </div>
 
 <!-- DESTACADOS -->
-
 <h2 class="titulo">⭐ Productos destacados</h2>
 
 <div class="destacados">
@@ -563,41 +547,34 @@ footer{
 </div>
 
 <!-- CONTENIDO PRINCIPAL -->
-
 <div class="contenedor-principal">
 
-    <!-- SIDEBAR CON ACORDEÓN -->
+    <!-- SIDEBAR -->
     <div class="sidebar">
         <h3>📂 Categorías</h3>
-
         {% for categoria in categorias %}
         <div class="cat-item">
-
             <div class="cat-header" onclick="toggleCategoria(this)">
                 {{ categoria.nombre }}
                 <span class="cat-arrow">▼</span>
             </div>
-
             <div class="cat-body">
                 {% for sub in categoria.subcategoria_set.all %}
-                    <a href="{% url 'filtrar_subcategoria' sub.id %}">
-                        {{ sub.nombre }}
-                    </a>
+                    <a href="{% url 'filtrar_subcategoria' sub.id %}">{{ sub.nombre }}</a>
                 {% endfor %}
             </div>
-
         </div>
         {% endfor %}
-
     </div>
 
     <!-- PRODUCTOS -->
     <div class="contenedor">
-
     {% for producto in productos %}
     <div class="card">
 
-        <div class="oferta">🔥 OFERTA</div>
+        {% if producto.oferta %}
+            <div class="oferta">🔥 OFERTA</div>
+        {% endif %}
 
         <a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;color:inherit;">
             {% if producto.imagen %}
@@ -608,7 +585,7 @@ footer{
             <h3>{{ producto.nombre }}</h3>
         </a>
 
-        <p style="color:#777;font-size:13px;margin-top:6px;">
+        <p style="color:#999;font-size:13px;margin-top:6px;">
             {{ producto.descripcion|truncatechars:45 }}
         </p>
 
@@ -619,80 +596,62 @@ footer{
         </a>
 
         <a class="btn btn-whatsapp"
-           href="https://wa.me/5493541620247?text=Hola, quiero comprar {{ producto.nombre }}"
+           href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
            target="_blank">
            📲 Comprar
         </a>
 
     </div>
     {% endfor %}
-
     </div>
 
 </div>
 
-<!-- FLOTANTE WHATSAPP -->
-
-<a href="https://wa.me/5493541620247?text=Hola, quiero consultar por productos"
+<!-- FLOTANTE -->
+<a href="https://wa.me/5493541212281?text=Hola, quiero consultar por productos"
    target="_blank"
    class="whatsapp-float">📲</a>
 
 <!-- JS -->
-
 <script>
 
-/* ── Acordeón de categorías ── */
 function toggleCategoria(header){
     const body = header.nextElementSibling;
     const estaAbierto = body.classList.contains('abierto');
-
-    /* Cerrar todos */
     document.querySelectorAll('.cat-body').forEach(b => b.classList.remove('abierto'));
     document.querySelectorAll('.cat-header').forEach(h => h.classList.remove('activo'));
-
-    /* Si no estaba abierto, abrir este */
     if(!estaAbierto){
         body.classList.add('abierto');
         header.classList.add('activo');
     }
 }
 
-/* ── Buscador ── */
 document.getElementById('buscador').addEventListener('keyup', function(){
-
     let query = this.value;
     let resultados = document.getElementById('resultados');
-
-    if(query.length < 1){
-        resultados.innerHTML = '';
-        return;
-    }
+    if(query.length < 1){ resultados.innerHTML = ''; return; }
 
     fetch(`/productos/buscar-ajax/?term=${encodeURIComponent(query)}`)
-    .then(response => response.json())
+    .then(r => r.json())
     .then(data => {
-
         resultados.innerHTML = '';
-
         data.forEach(producto => {
             resultados.innerHTML += `
             <a href="/productos/producto/${producto.id}"
                style="display:flex;align-items:center;gap:10px;padding:12px;
-                      text-decoration:none;color:black;border-bottom:1px solid #eee;">
+                      text-decoration:none;color:black;border-bottom:1px solid #ede9fe;">
                 <img src="${producto.imagen || '/static/img/sin-imagen.png'}"
                      width="50" height="50"
                      style="border-radius:10px;object-fit:cover;flex-shrink:0;">
                 <div>
-                    <div style="font-weight:bold;font-size:14px;">${producto.nombre}</div>
-                    <div style="color:green;font-weight:bold;">$${producto.precio}</div>
+                    <div style="font-weight:700;font-size:14px;">${producto.nombre}</div>
+                    <div style="color:#7c3aed;font-weight:700;">$${producto.precio}</div>
                 </div>
             </a>`;
         });
-
     });
 });
 
-/* Cerrar resultados al tocar fuera */
 document.addEventListener('click', function(e){
     if(!e.target.closest('.buscador-container')){
         document.getElementById('resultados').innerHTML = '';
@@ -702,10 +661,10 @@ document.addEventListener('click', function(e){
 </script>
 
 <footer>
-    <h3>🐾 El colibri</h3>
-    <p style="margin-top:10px;">Todas tus comidas en un solo lugar</p>
-    <p style="margin-top:10px;">📍 Mayu Sumaj - Córdoba - Argentina</p>
-    <p style="margin-top:10px;">📲 WhatsApp: 3541 21-2281</p>
+    <h3>🐦 El Colibrí</h3>
+    <p style="margin-top:10px;">Los mejores sabores</p>
+    <p style="margin-top:10px;">📍 Villa Carlos Paz - Córdoba - Argentina</p>
+    <p style="margin-top:10px;">📲 WhatsApp: 3541 212281</p>
 </footer>
 
 </body>

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ producto.nombre }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
 
@@ -14,53 +15,94 @@
             box-sizing:border-box;
         }
 
+        :root{
+            --violeta:      #7c3aed;
+            --violeta-claro:#ede9fe;
+            --rosa:         #ec4899;
+            --rosa-claro:   #fce7f3;
+            --fondo:        #fdf8ff;
+            --texto:        #3b1d6e;
+            --gris:         #888;
+        }
+
         body{
-            font-family:Arial,sans-serif;
-            background:#f4f7fb;
-            color:#333;
+            font-family:'Nunito', sans-serif;
+            background:var(--fondo);
+            color:var(--texto);
         }
 
         /* ─── HEADER ─── */
 
         header{
             background:white;
-            padding:14px 20px;
+            padding:12px 16px;
             display:flex;
             justify-content:space-between;
             align-items:center;
             gap:12px;
-            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+            box-shadow:0 4px 15px rgba(124,58,237,0.12);
             position:sticky;
             top:0;
             z-index:1000;
-        }
-        header img {
-            width: 45px;
-            height: 45px;
-            border-radius: 10px;
-            object-fit: cover;
+            border-bottom:3px solid;
+            border-image:linear-gradient(90deg, #fbbf24, #ec4899, #7c3aed, #06b6d4, #10b981) 1;
         }
 
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            text-decoration:none;
+            color:var(--texto);
+        }
+
+        .logo img{
+            width:45px;
+            height:45px;
+            border-radius:12px;
+            object-fit:cover;
+        }
+
+        .logo h2{
+            background:linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+            margin:0;
+            font-size:18px;
+            font-weight:900;
+        }
+
+        .logo p{
+            margin:0;
+            font-size:11px;
+            color:var(--gris);
+        }
 
         .volver{
             text-decoration:none;
-            background:#3483fa;
+            background:linear-gradient(135deg, #7c3aed, #ec4899);
             color:white;
             padding:11px 16px;
             border-radius:12px;
-            font-weight:bold;
+            font-weight:800;
             transition:0.3s;
             white-space:nowrap;
             font-size:14px;
+            font-family:'Nunito', sans-serif;
         }
 
-        .volver:hover{
-            transform:translateY(-2px);
-        }
+        .volver:hover{ transform:translateY(-2px); }
 
-        header h2{
-            color:#3483fa;
-            font-size:18px;
+        /* ─── MENSAJES ─── */
+
+        .mensaje-error{
+            background:#fee2e2;
+            color:#b91c1c;
+            padding:14px 20px;
+            text-align:center;
+            font-weight:bold;
+            font-size:15px;
         }
 
         /* ─── CONTENEDOR ─── */
@@ -80,7 +122,7 @@
             background:white;
             border-radius:22px;
             padding:20px;
-            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            box-shadow:0 10px 30px rgba(124,58,237,0.1);
         }
 
         .imagen-principal{
@@ -96,25 +138,26 @@
             background:white;
             border-radius:22px;
             padding:28px;
-            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            box-shadow:0 10px 30px rgba(124,58,237,0.1);
         }
 
         .badge{
             display:inline-block;
-            background:#ff4d4d;
+            background:linear-gradient(135deg, #ec4899, #7c3aed);
             color:white;
             padding:7px 13px;
             border-radius:10px;
             font-size:13px;
-            font-weight:bold;
+            font-weight:800;
             margin-bottom:16px;
         }
 
         h1{
-            font-size:36px;
+            font-size:34px;
             margin-bottom:12px;
-            color:#222;
+            color:var(--texto);
             line-height:1.2;
+            font-weight:900;
         }
 
         .descripcion{
@@ -127,22 +170,20 @@
 
         .precio{
             font-size:46px;
-            color:#16a34a;
-            font-weight:bold;
+            font-weight:900;
+            background:linear-gradient(135deg, #7c3aed, #ec4899);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
             margin-bottom:20px;
         }
 
-        .stock{
-            margin-bottom:24px;
-            font-size:16px;
-            font-weight:bold;
-        }
-
         .beneficios{
-            background:#f8fafc;
+            background:var(--fondo);
             border-radius:16px;
             padding:18px;
             margin-bottom:24px;
+            border:1px solid var(--violeta-claro);
         }
 
         .beneficios p{
@@ -151,9 +192,7 @@
             font-size:15px;
         }
 
-        .beneficios p:last-child{
-            margin-bottom:0;
-        }
+        .beneficios p:last-child{ margin-bottom:0; }
 
         /* ─── BOTONES ─── */
 
@@ -165,22 +204,21 @@
 
         .btn{
             flex:1;
-            min-width:140px;        /* nunca quedan muy angostos */
+            min-width:140px;
             text-align:center;
             padding:15px;
             border-radius:13px;
             text-decoration:none;
             color:white;
-            font-weight:bold;
+            font-weight:800;
             transition:0.3s;
             font-size:15px;
+            font-family:'Nunito', sans-serif;
         }
 
-        .btn:hover{
-            transform:translateY(-3px);
-        }
+        .btn:hover{ transform:translateY(-3px); }
 
-        .carrito{ background:#3483fa; }
+        .carrito{ background:linear-gradient(135deg, #7c3aed, #ec4899); }
         .whatsapp{ background:#25D366; }
 
         /* ─── ENVÍO ─── */
@@ -188,11 +226,11 @@
         .envio{
             margin-top:24px;
             padding:16px;
-            background:#ecfdf5;
+            background:var(--violeta-claro);
             border-radius:14px;
-            color:#15803d;
-            font-weight:bold;
-            border:1px solid #bbf7d0;
+            color:var(--violeta);
+            font-weight:800;
+            border:1px solid #c4b5fd;
             font-size:14px;
         }
 
@@ -209,13 +247,9 @@
                 padding:14px;
             }
 
-            .imagen-principal{
-                height:380px;
-            }
-
+            .imagen-principal{ height:380px; }
             h1{ font-size:28px; }
             .precio{ font-size:38px; }
-
         }
 
         /* ════════════════════════════════
@@ -224,22 +258,10 @@
 
         @media(max-width:600px){
 
-            header{
-                padding:10px 14px;
-            }
-
-            header h2{
-                font-size:16px;
-            }
-            header img {
-                width: 36px;
-                height: 36px;
-            }
-
-            .volver{
-                padding:10px 13px;
-                font-size:13px;
-            }
+            header{ padding:10px 12px; }
+            .logo img{ width:36px; height:36px; }
+            .logo h2{ font-size:15px; }
+            .volver{ padding:10px 13px; font-size:13px; }
 
             .contenedor{
                 padding:10px;
@@ -247,40 +269,13 @@
                 gap:14px;
             }
 
-            .galeria{
-                padding:14px;
-                border-radius:18px;
-            }
+            .galeria{ padding:14px; border-radius:18px; }
+            .imagen-principal{ height:260px; border-radius:14px; }
+            .info{ padding:18px; border-radius:18px; }
 
-            .imagen-principal{
-                height:260px;
-                border-radius:14px;
-            }
-
-            .info{
-                padding:18px;
-                border-radius:18px;
-            }
-
-            h1{
-                font-size:22px;
-                margin-bottom:8px;
-            }
-
-            .descripcion{
-                font-size:14px;
-                margin-bottom:16px;
-            }
-
-            .precio{
-                font-size:30px;
-                margin-bottom:14px;
-            }
-
-            .stock{
-                font-size:14px;
-                margin-bottom:16px;
-            }
+            h1{ font-size:22px; margin-bottom:8px; }
+            .descripcion{ font-size:14px; margin-bottom:16px; }
+            .precio{ font-size:30px; margin-bottom:14px; }
 
             .beneficios{
                 padding:14px;
@@ -288,16 +283,9 @@
                 margin-bottom:18px;
             }
 
-            .beneficios p{
-                font-size:13px;
-                margin-bottom:8px;
-            }
+            .beneficios p{ font-size:13px; margin-bottom:8px; }
 
-            /* Botones en columna en mobile chico */
-            .acciones{
-                flex-direction:column;
-                gap:10px;
-            }
+            .acciones{ flex-direction:column; gap:10px; }
 
             .btn{
                 padding:14px;
@@ -306,39 +294,27 @@
                 min-width:unset;
             }
 
-            .envio{
-                font-size:13px;
-                padding:13px;
-                margin-top:16px;
-            }
-
+            .envio{ font-size:13px; padding:13px; margin-top:16px; }
         }
 
     </style>
 </head>
+
 {% if messages %}
     {% for message in messages %}
-    <div style="
-        background:#fee2e2;
-        color:#b91c1c;
-        padding:14px 20px;
-        text-align:center;
-        font-weight:bold;
-        font-size:15px;
-    ">
-        {{ message }}
-    </div>
+    <div class="mensaje-error">{{ message }}</div>
     {% endfor %}
 {% endif %}
+
 <body>
 
 <header>
     <a href="/productos/" class="volver">⬅ Volver</a>
-        <a href="/productos/" class="logo">
+    <a href="/productos/" class="logo">
         <img src="{% static 'img/logo.png' %}" alt="Logo">
         <div>
-            <h2>Forrajería el lucero</h2>
-            <p>Todo para tus mascotas</p>
+            <h2>El Colibrí</h2>
+            <p>Los mejores sabores</p>
         </div>
     </a>
 </header>
@@ -368,10 +344,10 @@
         <p class="precio">${{ producto.precio }}</p>
 
         <div class="beneficios">
-            <p>🚚 Envíos rápidos</p>
+            <p>🚚 Envíos coordinados por WhatsApp</p>
             <p>💳 Transferencia y Mercado Pago</p>
             <p>📦 Productos de calidad garantizada</p>
-            <p>🐶 Atención personalizada</p>
+            <p>😊 Atención personalizada</p>
         </div>
 
         <div class="acciones">
@@ -380,14 +356,14 @@
                🛒 Agregar al carrito
             </a>
             <a class="btn whatsapp"
-               href="https://wa.me/5493541620247?text=Hola, quiero comprar {{ producto.nombre }}"
+               href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
                target="_blank">
                📲 Comprar por WhatsApp
             </a>
         </div>
 
         <div class="envio">
-            🚚 Consultá disponibilidad y envío inmediato por WhatsApp
+            🚚 Coordiná el envío y el precio por WhatsApp
         </div>
 
     </div>
