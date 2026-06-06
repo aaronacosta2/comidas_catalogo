@@ -321,28 +321,36 @@
 
 <div class="contenedor">
 
-    <div class="galeria">
+   <div class="galeria">
 
     {% if producto.imagen %}
-        <img class="imagen-principal"
+        <img class="imagen-principal" id="img-principal"
              src="{{ producto.imagen.url }}"
              alt="{{ producto.nombre }}">
     {% else %}
-        <img class="imagen-principal"
+        <img class="imagen-principal" id="img-principal"
              src="{% static 'img/sin-imagen.png' %}"
              alt="Sin imagen">
     {% endif %}
 
     {% if producto.imagenes.all %}
-    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+
+        {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}"
+             style="width:75px;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #7c3aed;"
+             onclick="document.getElementById('img-principal').src='{{ producto.imagen.url }}'">
+        {% endif %}
+
         {% for img in producto.imagenes.all %}
             <img src="{{ img.imagen.url }}"
-                 style="width:80px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:0.2s;"
-                 onmouseover="this.style.borderColor='#7c3aed'"
-                 onmouseout="this.style.borderColor='transparent'"
-                 onclick="document.querySelector('.imagen-principal').src='{{ img.imagen.url }}'">
+                 style="width:75px;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;"
+                 onclick="document.getElementById('img-principal').src='{{ img.imagen.url }}'">
         {% endfor %}
     </div>
+    {% endif %}
+
+</div>
     {% endif %}
 
 </div>
@@ -390,4 +398,4 @@
 </div>
 
 </body>
-</html>
+</html> 
