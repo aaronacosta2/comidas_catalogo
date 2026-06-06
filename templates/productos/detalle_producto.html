@@ -367,16 +367,6 @@
 
         <p class="precio">${{ producto.precio }}</p>
 
-        {% if producto.stock > 0 %}
-            <p class="stock" style="color:green;">
-                ✅ Stock disponible: {{ producto.stock }}
-            </p>
-        {% else %}
-            <p class="stock" style="color:red;">
-                ❌ Sin stock
-            </p>
-        {% endif %}
-
         <div class="beneficios">
             <p>🚚 Envíos rápidos</p>
             <p>💳 Transferencia y Mercado Pago</p>
