@@ -8,54 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
-        .galeria{
-    background:white;
-    border-radius:22px;
-    padding:20px;
-    box-shadow:0 10px 30px rgba(124,58,237,0.1);
-    display:flex;
-    gap:12px;
-}
-
-.miniaturas{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    flex-shrink:0;
-}
-
-.miniaturas img{
-    width:70px;
-    height:70px;
-    object-fit:cover;
-    border-radius:10px;
-    cursor:pointer;
-    border:2px solid transparent;
-    transition:0.2s;
-}
-
-.miniaturas img:hover,
-.miniaturas img.activa{
-    border-color:var(--violeta);
-}
-
-.imagen-principal-wrapper{
-    flex:1;
-}
-
-.imagen-principal{
-    width:100%;
-    height:420px;
-    object-fit:cover;
-    border-radius:16px;
-}
-
-@media(max-width:600px){
-    .galeria{ flex-direction:column; }
-    .miniaturas{ flex-direction:row; flex-wrap:wrap; }
-    .miniaturas img{ width:60px; height:60px; }
-    .imagen-principal{ height:260px; }
-}
 
         *{
             margin:0;
@@ -96,19 +48,19 @@
             border-image:linear-gradient(90deg, #fbbf24, #ec4899, #7c3aed, #06b6d4, #10b981) 1;
         }
 
+        header img{
+            width:45px;
+            height:45px;
+            border-radius:12px;
+            object-fit:cover;
+        }
+
         .logo{
             display:flex;
             align-items:center;
             gap:10px;
             text-decoration:none;
             color:var(--texto);
-        }
-
-        .logo img{
-            width:45px;
-            height:45px;
-            border-radius:12px;
-            object-fit:cover;
         }
 
         .logo h2{
@@ -142,17 +94,6 @@
 
         .volver:hover{ transform:translateY(-2px); }
 
-        /* ─── MENSAJES ─── */
-
-        .mensaje-error{
-            background:#fee2e2;
-            color:#b91c1c;
-            padding:14px 20px;
-            text-align:center;
-            font-weight:bold;
-            font-size:15px;
-        }
-
         /* ─── CONTENEDOR ─── */
 
         .contenedor{
@@ -172,13 +113,37 @@
             padding:20px;
             box-shadow:0 10px 30px rgba(124,58,237,0.1);
         }
+
         .imagen-principal{
-        width:100%;
-        height:380px;
-        object-fit:contain;    /* ← cambiá cover por contain */
-        border-radius:18px;
-        background:#f8f4ff;    /* fondo suave para los costados vacíos */
-    }
+            width:100%;
+            height:420px;
+            object-fit:contain;
+            border-radius:18px;
+            background:#f8f4ff;
+        }
+
+        /* Miniaturas */
+        .miniaturas{
+            display:flex;
+            gap:8px;
+            margin-top:12px;
+            flex-wrap:wrap;
+        }
+
+        .miniaturas img{
+            width:72px;
+            height:72px;
+            object-fit:cover;
+            border-radius:10px;
+            cursor:pointer;
+            border:2px solid transparent;
+            transition:0.2s;
+        }
+
+        .miniaturas img:hover,
+        .miniaturas img.activa{
+            border-color:var(--violeta);
+        }
 
         /* ─── INFO ─── */
 
@@ -295,7 +260,7 @@
                 padding:14px;
             }
 
-            .imagen-principal{ height:380px; }
+            .imagen-principal{ height:360px; }
             h1{ font-size:28px; }
             .precio{ font-size:38px; }
         }
@@ -307,41 +272,31 @@
         @media(max-width:600px){
 
             header{ padding:10px 12px; }
-            .logo img{ width:36px; height:36px; }
+            header img{ width:36px; height:36px; }
             .logo h2{ font-size:15px; }
             .volver{ padding:10px 13px; font-size:13px; }
 
-            .contenedor{
-                padding:10px;
-                margin:12px auto;
-                gap:14px;
+            .contenedor{ padding:10px; margin:12px auto; gap:14px; }
+            .galeria{ padding:14px; border-radius:18px; }
+
+            .imagen-principal{
+                height:240px;
+                border-radius:14px;
             }
 
-            .galeria{ padding:14px; border-radius:18px; }
-            .imagen-principal{ height:260px; border-radius:14px; }
-            .info{ padding:18px; border-radius:18px; }
+            .miniaturas img{ width:58px; height:58px; }
 
+            .info{ padding:18px; border-radius:18px; }
             h1{ font-size:22px; margin-bottom:8px; }
             .descripcion{ font-size:14px; margin-bottom:16px; }
             .precio{ font-size:30px; margin-bottom:14px; }
 
-            .beneficios{
-                padding:14px;
-                border-radius:12px;
-                margin-bottom:18px;
-            }
-
+            .beneficios{ padding:14px; border-radius:12px; margin-bottom:18px; }
             .beneficios p{ font-size:13px; margin-bottom:8px; }
 
             .acciones{ flex-direction:column; gap:10px; }
 
-            .btn{
-                padding:14px;
-                font-size:15px;
-                border-radius:12px;
-                min-width:unset;
-            }
-
+            .btn{ padding:14px; font-size:15px; border-radius:12px; min-width:unset; }
             .envio{ font-size:13px; padding:13px; margin-top:16px; }
         }
 
@@ -350,7 +305,9 @@
 
 {% if messages %}
     {% for message in messages %}
-    <div class="mensaje-error">{{ message }}</div>
+    <div style="background:#fee2e2;color:#b91c1c;padding:14px 20px;text-align:center;font-weight:bold;font-size:15px;">
+        {{ message }}
+    </div>
     {% endfor %}
 {% endif %}
 
@@ -369,43 +326,35 @@
 
 <div class="contenedor">
 
-   <div class="galeria">
-
-    {% if producto.imagen %}
-        <img class="imagen-principal" id="img-principal"
-             src="{{ producto.imagen.url }}"
-             alt="{{ producto.nombre }}">
-    {% else %}
-        <img class="imagen-principal" id="img-principal"
-             src="{% static 'img/sin-imagen.png' %}"
-             alt="Sin imagen">
-    {% endif %}
-
-    {% if producto.imagenes.all %}
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+    <div class="galeria">
 
         {% if producto.imagen %}
-        <img src="{{ producto.imagen.url }}"
-             style="width:75px;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #7c3aed;"
-             onclick="document.getElementById('img-principal').src='{{ producto.imagen.url }}'">
-        {% endif %}
-
-        {% for img in producto.imagenes.all %}
-            <img src="{{ img.imagen.url }}"
-                 style="width:75px;height:75px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;"
-                 onclick="document.getElementById('img-principal').src='{{ img.imagen.url }}'">
-        {% endfor %}
-    </div>
-    {% endif %}
-
-</div>
-
-
-</div>
-            <img class="imagen-principal"
+            <img class="imagen-principal" id="img-principal"
+                 src="{{ producto.imagen.url }}"
+                 alt="{{ producto.nombre }}">
+        {% else %}
+            <img class="imagen-principal" id="img-principal"
                  src="{% static 'img/sin-imagen.png' %}"
                  alt="Sin imagen">
-        
+        {% endif %}
+
+        {% if producto.imagenes.all %}
+        <div class="miniaturas">
+
+            {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}"
+                 class="activa"
+                 onclick="cambiarImagen(this, '{{ producto.imagen.url }}')">
+            {% endif %}
+
+            {% for img in producto.imagenes.all %}
+            <img src="{{ img.imagen.url }}"
+                 onclick="cambiarImagen(this, '{{ img.imagen.url }}')">
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
     </div>
 
     <div class="info">
@@ -445,5 +394,13 @@
 
 </div>
 
+<script>
+function cambiarImagen(miniatura, url){
+    document.getElementById('img-principal').src = url;
+    document.querySelectorAll('.miniaturas img').forEach(img => img.classList.remove('activa'));
+    miniatura.classList.add('activa');
+}
+</script>
+
 </body>
-</html> 
+</html>
