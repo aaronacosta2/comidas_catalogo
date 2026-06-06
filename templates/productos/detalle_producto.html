@@ -327,6 +327,15 @@
                  src="{{ producto.imagen.url }}"
                  alt="{{ producto.nombre }}">
         {% else %}
+        {% if producto.imagenes.all %}
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            {% for img in producto.imagenes.all %}
+                <img src="{{ img.imagen.url }}"
+                    style="width:80px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer;"
+                    onclick="document.querySelector('.imagen-principal').src='{{ img.imagen.url }}'">
+            {% endfor %}
+        </div>
+{% endif %}
             <img class="imagen-principal"
                  src="{% static 'img/sin-imagen.png' %}"
                  alt="Sin imagen">
