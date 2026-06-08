@@ -410,8 +410,13 @@
             <span class="variantes-titulo">🍽️ Elegí tu variante:</span>
             <div class="variantes-lista" id="variantes">
                 {% for variante in producto.variantes.all %}
-                <button class="variante-btn"
-                        onclick="seleccionarVariante(this, '{{ variante.nombre }}')">
+                <button type="button"
+                        class="variante-btn"
+                        onclick="seleccionarVariante(
+                            this,
+                            '{{ variante.id }}',
+                            '{{ variante.nombre }}'
+                        )">
                     {{ variante.nombre }}
                 </button>
                 {% endfor %}
@@ -458,11 +463,18 @@ function cambiarImagen(miniatura, url){
     miniatura.classList.add('activa');
 }
 
-function seleccionarVariante(btn, nombre){
-    document.querySelectorAll('.variante-btn').forEach(b => b.classList.remove('seleccionada'));
+function seleccionarVariante(btn, id, nombre){
+    document.querySelectorAll('.variante-btn')
+        .forEach(b => b.classList.remove('seleccionada'));
+
     btn.classList.add('seleccionada');
+
     varianteSeleccionada = nombre;
-    document.getElementById('variante-elegida').innerHTML = `✅ Elegiste: <strong>${nombre}</strong>`;
+
+    document.getElementById('variante-input').value = id;
+
+    document.getElementById('variante-elegida').innerHTML =
+        `✅ Elegiste: <strong>${nombre}</strong>`;
 }
 
 function agregarVarianteWpp(btn){
