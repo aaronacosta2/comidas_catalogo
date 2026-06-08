@@ -374,16 +374,38 @@
             <p>😊 Atención personalizada</p>
         </div>
 
+        {% if producto.variantes.all %}
+    <div style="margin-bottom:20px;">
+        <label style="font-weight:800;font-size:15px;color:var(--texto);display:block;margin-bottom:10px;">
+            Elegí tu variante:
+        </label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;" id="variantes">
+            {% for variante in producto.variantes.all %}
+            <button onclick="seleccionarVariante(this, '{{ variante.nombre }}')"
+                    style="padding:10px 18px;border-radius:10px;border:2px solid var(--violeta);
+                        background:white;color:var(--violeta);font-weight:700;cursor:pointer;
+                        font-family:'Nunito',sans-serif;font-size:14px;transition:0.2s;">
+                {{ variante.nombre }}
+            </button>
+            {% endfor %}
+        </div>
+    <p id="variante-elegida" style="margin-top:10px;color:var(--violeta);font-weight:700;font-size:14px;"></p>
+</div>
+{% endif %}
+
         <div class="acciones">
             <a class="btn carrito"
                href="{% url 'agregar_carrito' producto.id %}">
                🛒 Agregar al carrito
             </a>
-            <a class="btn whatsapp"
-               href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
-               target="_blank">
-               📲 Comprar por WhatsApp
-            </a>
+                    <a class="btn whatsapp"
+        id="btn-whatsapp"
+        href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
+        target="_blank"
+        onclick="agregarVarianteWpp(this)">
+        📲 Comprar por WhatsApp
+        </a>
+                
         </div>
 
         <div class="envio">
@@ -399,6 +421,24 @@ function cambiarImagen(miniatura, url){
     document.getElementById('img-principal').src = url;
     document.querySelectorAll('.miniaturas img').forEach(img => img.classList.remove('activa'));
     miniatura.classList.add('activa');
+}
+let varianteSeleccionada = "";
+
+function seleccionarVariante(btn, nombre){
+    document.querySelectorAll('#variantes button').forEach(b => {
+        b.style.background = 'white';
+        b.style.color = 'var(--violeta)';
+    });
+    btn.style.background = 'linear-gradient(135deg, #7c3aed, #ec4899)';
+    btn.style.color = 'white';
+    varianteSeleccionada = nombre;
+    document.getElementById('variante-elegida').innerHTML = `✅ Elegiste: ${nombre}`;
+}
+
+function agregarVarianteWpp(btn){
+    if(varianteSeleccionada){
+        btn.href = `https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }} - ${varianteSeleccionada}`;
+    }
 }
 </script>
 
