@@ -97,7 +97,8 @@ def elegir_cuotas(request):
 
 def pagar(request):
 
-    sdk = mercadopago.SDK("APP_USR-4028607881334111-040216-bbcfe153f03df47f3c908c93f54f0875-2371580641")
+    
+    sdk = mercadopago.SDK(os.environ.get("MERCADOPAGO_ACCESS_TOKEN"))
 
     session_key = request.session.session_key
     items_carrito = Carrito.objects.filter(session_key=session_key)

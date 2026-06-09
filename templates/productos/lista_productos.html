@@ -596,9 +596,15 @@ footer{
 
         <p class="precio">${{ producto.precio }}</p>
 
-        <a class="btn btn-carrito" href="{% url 'agregar_carrito' producto.id %}">
-            🛒 Agregar al carrito
-        </a>
+        {% if producto.variantes.all %}
+            <a class="btn btn-carrito" href="{% url 'detalle_producto' producto.id %}">
+                🍽️ Elegir variante
+            </a>
+        {% else %}
+            <a class="btn btn-carrito" href="{% url 'agregar_carrito' producto.id %}">
+                🛒 Agregar al carrito
+            </a>
+        {% endif %}
 
         <a class="btn btn-whatsapp"
            href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
