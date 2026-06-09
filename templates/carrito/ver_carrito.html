@@ -201,8 +201,13 @@ label {
             {% endif %}
             <div>
                 <h3>{{ item.producto.nombre }}</h3>
+            {% if item.variante %}
+                <p style="color:var(--violeta);font-size:13px;font-weight:700;">
+                    🍽️ {{ item.variante }}
+                </p>
+            {% endif %}
                 <p id="cantidad-{{ item.id }}" style="color:var(--gris);font-size:14px;">
-                    Cantidad: {{ item.cantidad }}
+                    Cantidad: {{ item.cantidad }}   
                 </p>
                 <p style="font-weight:800;font-size:16px;background:linear-gradient(135deg,#7c3aed,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="subtotal-{{ item.id }}">
                     ${{ item.subtotal }}

@@ -433,9 +433,11 @@
         </div>
 
         <div class="acciones">
-            <a class="btn carrito"
-               href="{% url 'agregar_carrito' producto.id %}">
-               🛒 Agregar al carrito
+
+            <a class="btn carrito" id="btn-carrito"
+            href="{% url 'agregar_carrito' producto.id %}"
+            onclick="agregarAlCarrito(event)">
+            🛒 Agregar al carrito
             </a>
             <a class="btn whatsapp" id="btn-whatsapp"
                href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
@@ -483,6 +485,14 @@ function agregarVarianteWpp(btn){
         ? `Hola, quiero comprar ${nombre} - ${varianteSeleccionada}`
         : `Hola, quiero comprar ${nombre}`;
     btn.href = `https://wa.me/5493541212281?text=${encodeURIComponent(texto)}`;
+}
+function agregarAlCarrito(e){
+    e.preventDefault();
+    let url = "{% url 'agregar_carrito' producto.id %}";
+    if(varianteSeleccionada){
+        url += `?variante=${encodeURIComponent(varianteSeleccionada)}`;
+    }
+    window.location.href = url;
 }
 
 </script>

@@ -1,3 +1,4 @@
+from PIL.Image import item
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Carrito, DetalleVenta
 from ventas.models import Venta
@@ -301,6 +302,9 @@ def pago_exitoso(request):
         item.producto.stock -= item.cantidad
         item.producto.save()
         mensaje += f"▪ {item.producto.nombre}%0A"
+        if item.variante:
+            mensaje += f" ({item.variante})"
+        mensaje += f"%0A  Cantidad: {item.cantidad} x ${item.producto.precio} = ${item.subtotal}%0A"
         mensaje += f"  Cantidad: {item.cantidad} x ${item.producto.precio} = ${item.subtotal}%0A"
 
     items.delete()
@@ -388,6 +392,7 @@ def comprobante(request, venta_id):
     
 def agregar_carrito(request, producto_id):
     producto = get_object_or_404(Producto, id=producto_id)
+    variante = request.GET.get('variante', '')  # ← recibir variante
 
     session_key = request.session.session_key
     if not session_key:
@@ -397,6 +402,7 @@ def agregar_carrito(request, producto_id):
     item, created = Carrito.objects.get_or_create(
         producto=producto,
         session_key=session_key,
+        variante=variante,  # ← distinguir por variante
         defaults={'cantidad': 1}
     )
 
@@ -404,4 +410,4 @@ def agregar_carrito(request, producto_id):
         item.cantidad += 1
         item.save()
 
-    return redirect('ver_carrito')
+    return redirect('ver_carrito')  
