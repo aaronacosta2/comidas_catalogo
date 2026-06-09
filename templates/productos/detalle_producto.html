@@ -439,12 +439,15 @@
             onclick="agregarAlCarrito(event)">
             🛒 Agregar al carrito
             </a>
+
+            {% if producto.precio >= 10000 %}
             <a class="btn whatsapp" id="btn-whatsapp"
-               href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
-               target="_blank"
-               onclick="agregarVarianteWpp(this)">
-               📲 Comprar por WhatsApp
+            href="https://wa.me/5493541212281?text=Hola, quiero comprar {{ producto.nombre }}"
+            target="_blank"
+            onclick="agregarVarianteWpp(this)">
+            📲 Comprar por WhatsApp
             </a>
+            {% endif %}
         </div>
 
         <div class="envio">
