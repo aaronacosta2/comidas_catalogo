@@ -536,7 +536,9 @@ footer{
 <a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;color:inherit;">
     <div class="card" style="min-width:180px;">
         {% if producto.imagen %}
-            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" loading="lazy">
+            <<img src="{{ producto.imagen.url }}"
+            alt="{{ producto.nombre }}"
+            loading="lazy">
         {% else %}
             <img src="{% static 'img/sin-imagen.png' %}" alt="Sin imagen">
         {% endif %}
@@ -579,7 +581,9 @@ footer{
 
         <a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;color:inherit;">
             {% if producto.imagen %}
-            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" loading="lazy">
+            <img src="{{ producto.imagen.url }}"
+            alt="{{ producto.nombre }}"
+            loading="lazy">
             {% else %}
                 <img src="{% static 'img/sin-imagen.png' %}" alt="Sin imagen">
             {% endif %}
