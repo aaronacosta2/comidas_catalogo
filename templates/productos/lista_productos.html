@@ -578,7 +578,10 @@ footer{
 
         <a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;color:inherit;">
             {% if producto.imagen %}
-                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                <img 
+    src="{{ producto.imagen.url|cut:'upload/'|add:'upload/w_500,h_350,c_fill,q_auto,f_auto/' }}"
+    alt="{{ producto.nombre }}"
+    loading="lazy">
             {% else %}
                 <img src="{% static 'img/sin-imagen.png' %}" alt="Sin imagen">
             {% endif %}
@@ -640,7 +643,7 @@ document.getElementById('buscador').addEventListener('keyup', function(){
             <a href="/productos/producto/${producto.id}"
                style="display:flex;align-items:center;gap:10px;padding:12px;
                       text-decoration:none;color:black;border-bottom:1px solid #ede9fe;">
-                <img src="${producto.imagen || '/static/img/sin-imagen.png'}"
+                <img src="${producto.imagen ? producto.imagen.replace('/upload/', '/upload/w_120,h_120,c_fill,q_auto,f_auto/') : '/static/img/sin-imagen.png'}"
                      width="50" height="50"
                      style="border-radius:10px;object-fit:cover;flex-shrink:0;">
                 <div>
