@@ -177,7 +177,10 @@ def pagar(request):
 
     except Exception as e:
         print("ERROR MERCADO PAGO:", repr(e))
-        return HttpResponse(f"ERROR MERCADO PAGO: {e}")
+        print(json.dumps(preference_response, indent=4))
+        return HttpResponse(
+            "<pre>" + json.dumps(preference_response, indent=4) + "</pre>"
+        )
 @csrf_exempt
 def webhook(request):
     data = json.loads(request.body)
