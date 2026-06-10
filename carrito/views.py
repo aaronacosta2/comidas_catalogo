@@ -96,8 +96,6 @@ def elegir_cuotas(request):
 
 
 def pagar(request):
-
-    
     sdk = mercadopago.SDK(os.environ.get("MERCADOPAGO_ACCESS_TOKEN"))
 
     session_key = request.session.session_key
@@ -105,9 +103,8 @@ def pagar(request):
 
     metodo_entrega = request.GET.get('metodo_entrega', 'local')
     direccion = request.GET.get('direccion', '').lower()
-    cuotas = request.GET.get('cuotas', '1')  # viene de elegir_cuotas
+    cuotas = request.GET.get('cuotas', '1')
 
-    # Calcular comisión
     comision = COMISIONES.get(cuotas, COMISIONES['1'])
 
     total_envio = 0
@@ -117,10 +114,12 @@ def pagar(request):
     for item in items_carrito:
         precio_con_comision = round(float(item.producto.precio) * (1 + comision), 2)
         total += item.cantidad * precio_con_comision
+
         items.append({
             "title": item.producto.nombre,
-            "quantity": item.cantidad,
-            "unit_price": precio_con_comision,
+            "quantity": int(item.cantidad),
+            "currency_id": "ARS",
+            "unit_price": float(precio_con_comision),
         })
 
     if metodo_entrega == 'envio':
@@ -139,32 +138,46 @@ def pagar(request):
             items.append({
                 "title": "Costo de envío",
                 "quantity": 1,
+                "currency_id": "ARS",
                 "unit_price": float(total_envio),
             })
             total += total_envio
+
+    if not items:
+        return HttpResponse("Error: el carrito está vacío")
 
     venta = Venta.objects.create(total=round(total, 2))
 
     preference_data = {
         "items": items,
         "back_urls": {
-        "success": f"https://mi-forrajeria.onrender.com/carrito/pago-exitoso/?metodo_entrega={metodo_entrega}&direccion={direccion}",
-        "failure": "https://mi-forrajeria.onrender.com/carrito/",
-        "pending": "https://mi-forrajeria.onrender.com/carrito/",
-    },
+            "success": f"https://mi-forrajeria.onrender.com/carrito/pago-exitoso/?metodo_entrega={metodo_entrega}&direccion={direccion}",
+            "failure": "https://mi-forrajeria.onrender.com/carrito/",
+            "pending": "https://mi-forrajeria.onrender.com/carrito/",
+        },
         "auto_return": "approved",
+        "external_reference": str(venta.id),
     }
 
-    preference_response = sdk.preference().create(preference_data)
+    try:
+        preference_response = sdk.preference().create(preference_data)
 
-    if "response" in preference_response:
-        preference = preference_response["response"]
-        if "init_point" in preference:
-            return redirect(preference["init_point"])
+        print("RESPUESTA MP:", preference_response)
 
-    return HttpResponse("Error al generar pago")
+        if "response" in preference_response:
+            preference = preference_response["response"]
 
+            if "sandbox_init_point" in preference:
+                return redirect(preference["sandbox_init_point"])
 
+            if "init_point" in preference:
+                return redirect(preference["init_point"])
+
+        return HttpResponse(f"Error al generar pago. Respuesta MP: {preference_response}")
+
+    except Exception as e:
+        print("ERROR MERCADO PAGO:", repr(e))
+        return HttpResponse(f"ERROR MERCADO PAGO: {e}")
 @csrf_exempt
 def webhook(request):
     data = json.loads(request.body)
@@ -278,7 +291,6 @@ def eliminar_producto(request, item_id):
 def pago_exitoso(request):
     session_key = request.session.session_key
     items = Carrito.objects.filter(session_key=session_key)
-
     total = sum(item.subtotal for item in items)
     metodo_entrega = request.GET.get('metodo_entrega', 'No especificado')
     direccion = request.GET.get('direccion', 'No especificada')
@@ -286,7 +298,7 @@ def pago_exitoso(request):
     venta = Venta.objects.create(total=total)
 
     # Encabezado
-    mensaje = "🐾 *FORRAJERÍA EL LUCERO*%0A"
+    mensaje = "🐾 *FORRAJERÍ    A EL LUCERO*%0A"
     mensaje += "━━━━━━━━━━━━━━━━━━━━%0A"
     mensaje += "✅ *NUEVO PEDIDO RECIBIDO*%0A"
     mensaje += "━━━━━━━━━━━━━━━━━━━━%0A%0A"
