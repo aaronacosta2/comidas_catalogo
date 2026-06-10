@@ -15,6 +15,7 @@ class Venta(models.Model):
     total = models.DecimalField(max_digits=10, decimal_places=2)
     metodo_entrega = models.CharField(max_length=50)
     direccion = models.TextField(blank=True, null=True)
+    metodo_entrega = models.CharField(max_length=50, blank=True, null=True)
 
 class DetalleVenta(models.Model):
     venta = models.ForeignKey(Venta, on_delete=models.CASCADE)

@@ -283,7 +283,7 @@ def pago_exitoso(request):
     metodo_entrega = request.GET.get('metodo_entrega', 'No especificado')
     direccion = request.GET.get('direccion', 'No especificada')
 
-    venta = Venta.objects.create(total=total, metodo_entrega="Mercado Pago")
+    venta = Venta.objects.create(total=total)
 
     # Encabezado
     mensaje = "🐾 *FORRAJERÍA EL LUCERO*%0A"
