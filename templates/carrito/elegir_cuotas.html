@@ -128,10 +128,15 @@
     <p class="subtitulo">El precio final incluye la comisión de Mercado Pago</p>
 
     <p class="base">Subtotal sin comisión: <strong>${{ total_base }}</strong></p>
-
     {% for opcion in opciones %}
+
+    {% if opcion.valor == 'debito' %}
     <a class="opcion"
-       href="{% url 'pagar' %}?cuotas={{ opcion.valor }}&metodo_entrega={{ metodo_entrega }}&direccion={{ direccion }}">
+    href="{% url 'pagar' %}?metodo_pago=debito&cuotas=1&metodo_entrega={{ metodo_entrega }}&direccion={{ direccion }}">
+    {% else %}
+    <a class="opcion"
+    href="{% url 'pagar' %}?metodo_pago=credito&cuotas={{ opcion.valor }}&metodo_entrega={{ metodo_entrega }}&direccion={{ direccion }}">
+    {% endif %}
 
         <div class="opcion-izq">
             <span class="opcion-label">{{ opcion.label }}</span>

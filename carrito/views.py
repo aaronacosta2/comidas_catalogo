@@ -146,18 +146,18 @@ def pagar(request):
         return HttpResponse("Error: el carrito está vacío")
 
     metodo_entrega = request.GET.get('metodo_entrega', 'local')
-    direccion      = request.GET.get('direccion', '').strip()
-    metodo_pago    = request.GET.get('metodo_pago', 'debito')
-    cuotas         = request.GET.get('cuotas', '1')
+    direccion = request.GET.get('direccion', '').strip()
+    metodo_pago = request.GET.get('metodo_pago', 'debito')
+    cuotas = request.GET.get('cuotas', '1')
 
-    # Validaciones
     if metodo_pago not in ('debito', 'credito'):
         metodo_pago = 'debito'
+
     if cuotas not in ('1', '3', '6', '12'):
         cuotas = '1'
 
     clave_comision = 'debito' if metodo_pago == 'debito' else cuotas
-    comision = COMISIONES.get(clave_comision, COMISIONES['debito'])
+    comision = COMISIONES.get(clave_comision, COMISIONES.get('debito', 0.008))
 
     total = 0
     items_mp = []
@@ -169,50 +169,54 @@ def pagar(request):
         total += subtotal_item
 
         items_mp.append({
-            "title":       item.producto.nombre,
-            "quantity":    int(item.cantidad),
+            "title": item.producto.nombre,
+            "quantity": int(item.cantidad),
             "currency_id": "ARS",
-            "unit_price":  precio_con_comision,
+            "unit_price": precio_con_comision,
         })
+
         items_detalle.append({
             "producto": item.producto,
             "cantidad": item.cantidad,
             "subtotal": subtotal_item,
         })
 
-    # Envío: se coordina por WhatsApp, no se cobra ni se valida desde Mercado Pago.
-    costo_envio = 0
-
-    # Venta pendiente — se confirma en el webhook
     venta = Venta.objects.create(
-        total          = round(total, 2),
-        metodo_entrega = metodo_entrega,
-        direccion      = direccion,
-        metodo_pago    = metodo_pago,
-        session_key    = session_key,
-        pagado         = False,
+        total=round(total, 2),
+        metodo_entrega=metodo_entrega,
+        direccion=direccion,
+        metodo_pago=metodo_pago,
+        session_key=session_key,
+        pagado=False,
     )
+
     for i in items_detalle:
         DetalleVenta.objects.create(
-            venta    = venta,
-            producto = i["producto"],
-            cantidad = i["cantidad"],
-            subtotal = i["subtotal"],
+            venta=venta,
+            producto=i["producto"],
+            cantidad=i["cantidad"],
+            subtotal=i["subtotal"],
         )
 
-    # Bloquear método contrario en MP
-    excluded = [{"id": "credit_card"}] if metodo_pago == 'debito' else [{"id": "debit_card"}]
+    if metodo_pago == 'debito':
+        excluded = [{"id": "credit_card"}]
+        installments = 1
+    else:
+        excluded = [{"id": "debit_card"}]
+        installments = int(cuotas)
 
     preference_data = {
         "items": items_mp,
-        "excluded_payment_types": excluded,
-        "installments": 1 if metodo_pago == 'debito' else int(cuotas),
-        "back_urls": {
-            "success": f"https://mi-forrajeria.onrender.com/carrito/pago-exitoso/?metodo_entrega={metodo_entrega}&direccion={direccion}",
-            "failure": "https://mi-forrajeria.onrender.com/carrito/",
-            "pending": "https://mi-forrajeria.onrender.com/carrito/",
+        "payment_methods": {
+            "excluded_payment_types": excluded,
+            "installments": installments,
         },
-        "auto_return":        "approved",
+        "back_urls": {
+            "success": f"https://comidas-web-oqgp.onrender.com/carrito/pago-exitoso/?metodo_entrega={metodo_entrega}&direccion={direccion}",
+            "failure": "https://comidas-web-oqgp.onrender.com/carrito/",
+            "pending": "https://comidas-web-oqgp.onrender.com/carrito/",
+        },
+        "auto_return": "approved",
         "external_reference": str(venta.id),
     }
 
@@ -220,15 +224,16 @@ def pagar(request):
         preference_response = sdk.preference().create(preference_data)
         preference = preference_response.get("response", {})
         init = preference.get("sandbox_init_point") or preference.get("init_point")
+
         if init:
             return redirect(init)
+
         venta.delete()
         return HttpResponse(f"Error al generar pago: {preference_response}")
+
     except Exception as e:
         venta.delete()
         return HttpResponse(f"Error: {repr(e)}")
-
-
 @csrf_exempt
 def webhook(request):
     try:
