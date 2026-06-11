@@ -219,6 +219,20 @@ def pagar(request):
         "auto_return": "approved",
         "external_reference": str(venta.id),
     }
+    try:
+        preference_response = sdk.preference().create(preference_data)
+        print("=== RESPUESTA MP ===")
+        print(json.dumps(preference_response, indent=4))  # ← agregá esto
+        
+        preference = preference_response.get("response", {})
+        init = preference.get("sandbox_init_point") or preference.get("init_point")
+        if init:
+            return redirect(init)
+        venta.delete()
+        return HttpResponse(f"Error al generar pago: {preference_response}")
+    except Exception as e:
+        venta.delete()
+        return HttpResponse(f"Error: {repr(e)}")
 
     try:
         preference_response = sdk.preference().create(preference_data)
