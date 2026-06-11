@@ -34,12 +34,8 @@ COSTOS_ENVIO = {
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
 def calcular_envio(direccion, metodo_entrega):
-    if metodo_entrega != 'envio':
-        return 0
-    direccion_lower = direccion.lower()
-    for localidad, costo in COSTOS_ENVIO.items():
-        if localidad in direccion_lower:
-            return costo
+    # En esta web de comidas el envío no se cobra desde Mercado Pago.
+    # El cliente coordina el envío por WhatsApp después de hacer el pedido.
     return 0
 
 # ── Vistas ─────────────────────────────────────────────────────────────────────
@@ -93,42 +89,44 @@ def elegir_cuotas(request):
     metodo_entrega = request.GET.get('metodo_entrega', 'local')
     direccion = request.GET.get('direccion', '')
 
+    # El envío se coordina por WhatsApp, por eso calcular_envio siempre devuelve 0.
     total_base = float(sum(item.subtotal for item in items)) + calcular_envio(direccion, metodo_entrega)
+
     opciones = [
-    {
-        'valor': 'debito',
-        'label': 'Débito',
-        'comision_pct': '0.8%',
-        'total': round(total_base * (1 + COMISIONES.get('debito', 0.008)), 2),
-    },
-    {
-        'valor': '1',
-        'label': 'Crédito 1 cuota',
-        'comision_pct': '2.99%',
-        'total': round(total_base * (1 + COMISIONES.get('1', 0.0299)), 2),
-    },
-    {
-        'valor': '3',
-        'label': 'Crédito 3 cuotas',
-        'comision_pct': '5.99%',
-        'total': round(total_base * (1 + COMISIONES.get('3', 0.0599)), 2),
-        'cuota': round(total_base * (1 + COMISIONES.get('3', 0.0599)) / 3, 2),
-    },
-    {
-        'valor': '6',
-        'label': 'Crédito 6 cuotas',
-        'comision_pct': '9.99%',
-        'total': round(total_base * (1 + COMISIONES.get('6', 0.0999)), 2),
-        'cuota': round(total_base * (1 + COMISIONES.get('6', 0.0999)) / 6, 2),
-    },
-    {
-        'valor': '12',
-        'label': 'Crédito 12 cuotas',
-        'comision_pct': '16.99%',
-        'total': round(total_base * (1 + COMISIONES.get('12', 0.1699)), 2),
-        'cuota': round(total_base * (1 + COMISIONES.get('12', 0.1699)) / 12, 2),
-    },
-]
+        {
+            'valor': 'debito',
+            'label': 'Débito',
+            'comision_pct': '0.8%',
+            'total': round(total_base * (1 + COMISIONES.get('debito', 0.008)), 2),
+        },
+        {
+            'valor': '1',
+            'label': 'Crédito 1 cuota',
+            'comision_pct': '2.99%',
+            'total': round(total_base * (1 + COMISIONES.get('1', 0.0299)), 2),
+        },
+        {
+            'valor': '3',
+            'label': 'Crédito 3 cuotas',
+            'comision_pct': '5.99%',
+            'total': round(total_base * (1 + COMISIONES.get('3', 0.0599)), 2),
+            'cuota': round(total_base * (1 + COMISIONES.get('3', 0.0599)) / 3, 2),
+        },
+        {
+            'valor': '6',
+            'label': 'Crédito 6 cuotas',
+            'comision_pct': '9.99%',
+            'total': round(total_base * (1 + COMISIONES.get('6', 0.0999)), 2),
+            'cuota': round(total_base * (1 + COMISIONES.get('6', 0.0999)) / 6, 2),
+        },
+        {
+            'valor': '12',
+            'label': 'Crédito 12 cuotas',
+            'comision_pct': '16.99%',
+            'total': round(total_base * (1 + COMISIONES.get('12', 0.1699)), 2),
+            'cuota': round(total_base * (1 + COMISIONES.get('12', 0.1699)) / 12, 2),
+        },
+    ]
 
     return render(request, 'carrito/elegir_cuotas.html', {
         'opciones': opciones,
@@ -182,18 +180,8 @@ def pagar(request):
             "subtotal": subtotal_item,
         })
 
-    # Envío (sin comisión, es un costo fijo)
-    costo_envio = calcular_envio(direccion, metodo_entrega)
-    if metodo_entrega == 'envio':
-        if costo_envio == 0:
-            return HttpResponse("Error: dirección fuera de zona de envío")
-        items_mp.append({
-            "title":       "Costo de envío",
-            "quantity":    1,
-            "currency_id": "ARS",
-            "unit_price":  float(costo_envio),
-        })
-        total += costo_envio
+    # Envío: se coordina por WhatsApp, no se cobra ni se valida desde Mercado Pago.
+    costo_envio = 0
 
     # Venta pendiente — se confirma en el webhook
     venta = Venta.objects.create(
