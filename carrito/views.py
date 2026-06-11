@@ -12,14 +12,7 @@ from reportlab.lib.utils import ImageReader
 import os
 from django.conf import settings
 
-# ─── Comisiones de Mercado Pago ───
-COMISIONES = {
-    'debito':    0.008,   # 0.8%
-    '1':         0.0299,  # 2.99%
-    '3':         0.0599,  # 5.99%
-    '6':         0.0999,  # 9.99%
-    '12':        0.1699,  # 16.99%
-}
+
 
 def elegir_cuotas(request):
     """
@@ -94,6 +87,21 @@ def elegir_cuotas(request):
         'direccion': direccion,
     })
 
+COMISIONES = {
+    'debito': 0.015,    # ejemplo: 1.5%
+    'credito_1': 0.05,  # 1 cuota
+    'credito_3': 0.10,
+    'credito_6': 0.15,
+    # etc...
+}
+
+COSTOS_ENVIO = {
+    'villa carlos paz': 2000,
+    'mayu sumaj': 1000,
+    'san antonio': 1500,
+    'cuesta blanca': 1800,
+    'icho cruz': 2000,
+}
 
 def pagar(request):
     sdk = mercadopago.SDK(os.environ.get("MERCADOPAGO_ACCESS_TOKEN"))
@@ -101,55 +109,84 @@ def pagar(request):
     session_key = request.session.session_key
     items_carrito = Carrito.objects.filter(session_key=session_key)
 
+    if not items_carrito.exists():
+        return HttpResponse("Error: el carrito está vacío")
+
     metodo_entrega = request.GET.get('metodo_entrega', 'local')
     direccion = request.GET.get('direccion', '').lower()
+    metodo_pago = request.GET.get('metodo_pago', 'debito')  # 'debito' o 'credito'
     cuotas = request.GET.get('cuotas', '1')
 
-    comision = COMISIONES.get(cuotas, COMISIONES['1'])
+    # Construir la clave de comisión
+    if metodo_pago == 'debito':
+        clave_comision = 'debito'
+    else:
+        clave_comision = f'credito_{cuotas}'
 
-    total_envio = 0
+    comision = COMISIONES.get(clave_comision, COMISIONES['debito'])
+
     total = 0
-    items = []
+    items_mp = []
+    items_para_venta = []  # para guardar en la BD después
 
     for item in items_carrito:
         precio_con_comision = round(float(item.producto.precio) * (1 + comision), 2)
         total += item.cantidad * precio_con_comision
 
-        items.append({
+        items_mp.append({
             "title": item.producto.nombre,
             "quantity": int(item.cantidad),
             "currency_id": "ARS",
-            "unit_price": float(precio_con_comision),
+            "unit_price": precio_con_comision,
         })
 
+        items_para_venta.append({
+            "producto": item.producto,
+            "cantidad": item.cantidad,
+            "precio_unitario": precio_con_comision,
+        })
+
+    # Costo de envío
     if metodo_entrega == 'envio':
-        if 'villa carlos paz' in direccion:
-            total_envio = 2000
-        elif 'mayu sumaj' in direccion:
-            total_envio = 1000
-        elif 'san antonio' in direccion:
-            total_envio = 1500
-        elif 'cuesta blanca' in direccion:
-            total_envio = 1800
-        elif 'icho cruz' in direccion:
-            total_envio = 2000
+        for localidad, costo in COSTOS_ENVIO.items():
+            if localidad in direccion:
+                items_mp.append({
+                    "title": "Costo de envío",
+                    "quantity": 1,
+                    "currency_id": "ARS",
+                    "unit_price": float(costo),
+                })
+                total += costo
+                break
 
-        if total_envio > 0:
-            items.append({
-                "title": "Costo de envío",
-                "quantity": 1,
-                "currency_id": "ARS",
-                "unit_price": float(total_envio),
-            })
-            total += total_envio
+    # ✅ Venta pendiente — NO es una venta real todavía
+    venta = Venta.objects.create(
+        total=round(total, 2),
+        metodo_pago=metodo_pago,
+        pagado=False,  # se marca True en el webhook
+    )
+    for i in items_para_venta:
+        VentaItem.objects.create(
+            venta=venta,
+            producto=i["producto"],
+            cantidad=i["cantidad"],
+            precio_unitario=i["precio_unitario"],
+        )
 
-    if not items:
-        return HttpResponse("Error: el carrito está vacío")
+    # ✅ Guardar session_key en la venta para limpiar carrito en webhook
+    venta.session_key = session_key  # agregá este campo al modelo también
+    venta.save()
 
-    venta = Venta.objects.create(total=round(total, 2))
+    # ✅ Bloquear el método contrario en MP
+    if metodo_pago == 'debito':
+        excluded = [{"id": "credit_card"}]
+    else:
+        excluded = [{"id": "debit_card"}]
 
     preference_data = {
-        "items": items,
+        "items": items_mp,
+        "excluded_payment_types": excluded,
+        "installments": 1 if metodo_pago == 'debito' else int(cuotas),
         "back_urls": {
             "success": f"https://mi-forrajeria.onrender.com/carrito/pago-exitoso/?metodo_entrega={metodo_entrega}&direccion={direccion}",
             "failure": "https://mi-forrajeria.onrender.com/carrito/",
@@ -162,37 +199,58 @@ def pagar(request):
     try:
         preference_response = sdk.preference().create(preference_data)
 
-        print("RESPUESTA MP:", preference_response)
-
         if "response" in preference_response:
             preference = preference_response["response"]
+            init = preference.get("sandbox_init_point") or preference.get("init_point")
+            if init:
+                return redirect(init)
 
-            if "sandbox_init_point" in preference:
-                return redirect(preference["sandbox_init_point"])
-
-            if "init_point" in preference:
-                return redirect(preference["init_point"])
-
-        return HttpResponse(f"Error al generar pago. Respuesta MP: {preference_response}")
+        return HttpResponse(f"Error al generar pago: {preference_response}")
 
     except Exception as e:
-        print("ERROR MERCADO PAGO:", repr(e))
-        print(json.dumps(preference_response, indent=4))
-        return HttpResponse(
-            "<pre>" + json.dumps(preference_response, indent=4) + "</pre>"
-        )
+        return HttpResponse(f"Error: {repr(e)}")
 @csrf_exempt
 def webhook(request):
-    data = json.loads(request.body)
-    print(data)
+    try:
+        data = json.loads(request.body)
+    except json.JSONDecodeError:
+        return HttpResponse("Bad request", status=400)
 
     if data.get("type") == "payment":
-        session_key = request.session.session_key
-        items = Carrito.objects.filter(session_key=session_key)
-        for item in items:
-            item.producto.stock -= item.cantidad
-            item.producto.save()
-        items.delete()
+        sdk = mercadopago.SDK(os.environ.get("MERCADOPAGO_ACCESS_TOKEN"))
+
+        payment_id = data.get("data", {}).get("id")
+        if not payment_id:
+            return HttpResponse("OK")
+
+        payment_info = sdk.payment().get(payment_id)
+        payment = payment_info.get("response", {})
+
+        # Solo actuar si el pago fue aprobado
+        if payment.get("status") != "approved":
+            return HttpResponse("OK")
+
+        external_ref = payment.get("external_reference")
+        if not external_ref:
+            return HttpResponse("OK")
+
+        try:
+            venta = Venta.objects.get(id=external_ref, pagado=False)
+        except Venta.DoesNotExist:
+            return HttpResponse("OK")  # ya procesado o no existe
+
+        # Descontar stock usando los items guardados
+        for venta_item in venta.items.all():
+            producto = venta_item.producto
+            producto.stock -= venta_item.cantidad
+            producto.save()
+
+        # Limpiar carrito
+        Carrito.objects.filter(session_key=venta.session_key).delete()
+
+        # Marcar venta como pagada
+        venta.pagado = True
+        venta.save()
 
     return HttpResponse("OK")
 
