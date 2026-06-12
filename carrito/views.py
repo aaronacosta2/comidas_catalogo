@@ -198,44 +198,28 @@ def pagar(request):
             subtotal=i["subtotal"],
         )
 
-    if metodo_pago == 'debito':
-        excluded = [{"id": "credit_card"}]
-        installments = 1
-    else:
-        excluded = [{"id": "debit_card"}]
-        installments = int(cuotas)
+    installments = int(cuotas)
 
     preference_data = {
         "items": items_mp,
         "payment_methods": {
-            "excluded_payment_types": excluded,
             "installments": installments,
         },
         "back_urls": {
-            "success": f"https://comidas-web-oqgp.onrender.com/carrito/pago-exitoso/?metodo_entrega={metodo_entrega}&direccion={direccion}",
+            "success": "https://comidas-web-oqgp.onrender.com/carrito/pago-exitoso/",
             "failure": "https://comidas-web-oqgp.onrender.com/carrito/",
             "pending": "https://comidas-web-oqgp.onrender.com/carrito/",
         },
         "auto_return": "approved",
         "external_reference": str(venta.id),
     }
-    try:
-        preference_response = sdk.preference().create(preference_data)
-        print("=== RESPUESTA MP ===")
-        print(json.dumps(preference_response, indent=4))  # ← agregá esto
-        
-        preference = preference_response.get("response", {})
-        init = preference.get("sandbox_init_point") or preference.get("init_point")
-        if init:
-            return redirect(init)
-        venta.delete()
-        return HttpResponse(f"Error al generar pago: {preference_response}")
-    except Exception as e:
-        venta.delete()
-        return HttpResponse(f"Error: {repr(e)}")
 
     try:
         preference_response = sdk.preference().create(preference_data)
+
+        print("=== RESPUESTA MP ===")
+        print(json.dumps(preference_response, indent=4))
+
         preference = preference_response.get("response", {})
         init = preference.get("sandbox_init_point") or preference.get("init_point")
 
