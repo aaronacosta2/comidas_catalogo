@@ -200,17 +200,26 @@ def pagar(request):
 
     installments = int(cuotas)
 
+   # Definir excluded ANTES de preference_data
+    if metodo_pago == 'debito':
+        excluded_types = [{"id": "credit_card"}]
+        max_cuotas = 1
+    else:
+        excluded_types = [{"id": "debit_card"}]
+        max_cuotas = int(cuotas)
+
     preference_data = {
         "items": items_mp,
         "payment_methods": {
-            "installments": installments,
+            "excluded_payment_types": excluded_types,  # ← acá adentro
+            "installments": max_cuotas,
         },
         "back_urls": {
             "success": "https://comidas-web-oqgp.onrender.com/carrito/pago-exitoso/",
             "failure": "https://comidas-web-oqgp.onrender.com/carrito/",
             "pending": "https://comidas-web-oqgp.onrender.com/carrito/",
         },
-        
+        "auto_return": "approved",  # ← también te faltaba esto
         "external_reference": str(venta.id),
     }
 
