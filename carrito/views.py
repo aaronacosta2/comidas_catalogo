@@ -210,7 +210,7 @@ def pagar(request):
             "failure": "https://comidas-web-oqgp.onrender.com/carrito/",
             "pending": "https://comidas-web-oqgp.onrender.com/carrito/",
         },
-        "auto_return": "approved",
+        
         "external_reference": str(venta.id),
     }
 
