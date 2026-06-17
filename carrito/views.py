@@ -68,11 +68,12 @@ def agregar_carrito(request, producto_id):
     variante_guardada = variante_nombre if variante_nombre else ''
 
     item, created = Carrito.objects.get_or_create(
-        producto=producto,
-        session_key=session_key,
-        variante=variante_guardada,
-        defaults={'cantidad': 1}
-    )
+    producto=producto,
+    session_key=session_key,
+    variante=variante_guardada,
+    precio_extra=precio_extra,
+    defaults={'cantidad': 1}
+)
 
     if not created:
         item.cantidad += 1
