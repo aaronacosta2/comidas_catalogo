@@ -8,7 +8,7 @@ from django.contrib import messages
 from django.conf import settings
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
-
+from productos.models import Producto, VarianteProducto
 from .models import Carrito, DetalleVenta
 from ventas.models import Venta
 from productos.models import Producto
