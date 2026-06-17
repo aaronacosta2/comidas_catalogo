@@ -1,5 +1,13 @@
 from django.contrib import admin
-from .models import Producto, Categoria, SubCategoria, ImagenProducto, VarianteProducto
+from .models import (
+    Producto,
+    Categoria,
+    SubCategoria,
+    ImagenProducto,
+    VarianteProducto,
+    GrupoVariante,
+    OpcionVariante,
+)
 
 
 class ImagenProductoInline(admin.TabularInline):
@@ -9,14 +17,33 @@ class ImagenProductoInline(admin.TabularInline):
 
 class VarianteProductoInline(admin.TabularInline):
     model = VarianteProducto
-    extra = 3
+    extra = 1
+    filter_horizontal = ('opciones',)
 
 
 class ProductoAdmin(admin.ModelAdmin):
     inlines = [ImagenProductoInline, VarianteProductoInline]
-    list_display = ('nombre', 'precio', 'destacado', 'oferta')
+    list_display = ('nombre', 'precio', 'destacado', 'oferta', 'stock')
+    list_filter = ('categoria', 'subcategoria', 'destacado', 'oferta')
+    search_fields = ('nombre',)
+
+
+class OpcionVarianteAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'grupo')
+    list_filter = ('grupo',)
+    search_fields = ('nombre',)
+
+
+class VarianteProductoAdmin(admin.ModelAdmin):
+    list_display = ('producto', 'precio_extra', 'stock')
+    filter_horizontal = ('opciones',)
+    search_fields = ('producto__nombre',)
 
 
 admin.site.register(Producto, ProductoAdmin)
 admin.site.register(Categoria)
-admin.site.register(SubCategoria)   
+admin.site.register(SubCategoria)
+admin.site.register(ImagenProducto)
+admin.site.register(GrupoVariante)
+admin.site.register(OpcionVariante, OpcionVarianteAdmin)
+admin.site.register(VarianteProducto, VarianteProductoAdmin)
