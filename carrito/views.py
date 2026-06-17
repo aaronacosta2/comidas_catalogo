@@ -222,7 +222,7 @@ def pagar(request):
         "auto_return": "approved",  # ← también te faltaba esto
         "external_reference": str(venta.id),
     }
-
+    
     try:
         preference_response = sdk.preference().create(preference_data)
 

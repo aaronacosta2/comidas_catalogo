@@ -40,9 +40,26 @@ class ImagenProducto(models.Model):
         return f"Imagen de {self.producto.nombre}"
 
 
-class VarianteProducto(models.Model):
-    producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='variantes')
-    nombre = models.CharField(max_length=100)  # ej: "Carne", "Pollo", "Verdura"
+class GrupoVariante(models.Model):
+    nombre = models.CharField(max_length=100)  # ej: Masa, Preparación
 
     def __str__(self):
-        return f"{self.producto.nombre} - {self.nombre}"
+        return self.nombre
+
+
+class OpcionVariante(models.Model):
+    grupo = models.ForeignKey(GrupoVariante, on_delete=models.CASCADE, related_name='opciones')
+    nombre = models.CharField(max_length=100)  # ej: Tradicional, Sin TACC, Vegana
+
+    def __str__(self):
+        return f"{self.grupo.nombre}: {self.nombre}"
+
+
+class VarianteProducto(models.Model):
+    producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='variantes')
+    opciones = models.ManyToManyField(OpcionVariante)
+    precio_extra = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    stock = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f"Variante de {self.producto.nombre}"
