@@ -405,23 +405,29 @@
         <p class="precio">${{ producto.precio }}</p>
 
         <!-- VARIANTES -->
-        {% if producto.variantes.all %}
-        <div style="margin-bottom:20px;">
-            <span class="variantes-titulo">🍽️ Elegí tu variante:</span>
-            <div class="variantes-lista" id="variantes">
-                {% for variante in producto.variantes.all %}
-                <button type="button"
-                        class="variante-btn"
-                        onclick="seleccionarVariante(
-                            this,
-                            '{{ variante.id }}',
-                            '{{ variante.nombre }}'
-                        )">
-                    {{ variante.nombre }}
-                </button>
-                {% endfor %}
+         {% for variante in variantes %}
+        <button type="button"
+                class="variante-btn"
+                data-nombre="{% for opcion in variante.opciones.all %}{{ opcion.grupo.nombre }}: {{ opcion.nombre }}{% if not forloop.last %} - {% endif %}{% endfor %}"
+                onclick="seleccionarVariante(
+                    this,
+                    '{{ variante.id }}',
+                    this.dataset.nombre
+                )">
+
+            {% for opcion in variante.opciones.all %}
+                {{ opcion.nombre }}
+                {% if not forloop.last %} - {% endif %}
+            {% endfor %}
+
+            {% if variante.precio_extra > 0 %}
+                (+${{ variante.precio_extra }})
+            {% endif %}
+        </button>
+        {% endfor %}
             </div>
             <p class="variante-elegida" id="variante-elegida"></p>
+            <input type="hidden" id="variante-input" value="">
         </div>
         {% endif %}
 
@@ -491,10 +497,17 @@ function agregarVarianteWpp(btn){
 }
 function agregarAlCarrito(e){
     e.preventDefault();
-    let url = "{% url 'agregar_carrito' producto.id %}";
-    if(varianteSeleccionada){
-        url += `?variante=${encodeURIComponent(varianteSeleccionada)}`;
+
+    let varianteId =
+        document.getElementById('variante-input').value;
+
+    let url =
+        "{% url 'agregar_carrito' producto.id %}";
+
+    if(varianteId){
+        url += `?variante_id=${varianteId}`;
     }
+
     window.location.href = url;
 }
 
