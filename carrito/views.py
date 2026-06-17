@@ -42,25 +42,43 @@ def calcular_envio(direccion, metodo_entrega):
 
 def agregar_carrito(request, producto_id):
     producto = get_object_or_404(Producto, id=producto_id)
-    variante = request.GET.get('variante', '')
+
+    variante_id = request.POST.get('variante_id') or request.GET.get('variante_id')
+    variante_nombre = ''
+    precio_extra = 0
+
+    if variante_id:
+        variante_obj = get_object_or_404(VarianteProducto, id=variante_id, producto=producto)
+
+        variante_nombre = ' - '.join([
+            f'{opcion.grupo.nombre}: {opcion.nombre}'
+            for opcion in variante_obj.opciones.all()
+        ])
+
+        precio_extra = variante_obj.precio_extra
+    else:
+        variante_id = ''
+        variante_nombre = ''
 
     session_key = request.session.session_key
     if not session_key:
         request.session.create()
         session_key = request.session.session_key
 
+    variante_guardada = variante_nombre if variante_nombre else ''
+
     item, created = Carrito.objects.get_or_create(
         producto=producto,
         session_key=session_key,
-        variante=variante,
+        variante=variante_guardada,
         defaults={'cantidad': 1}
     )
+
     if not created:
         item.cantidad += 1
         item.save()
 
     return redirect('ver_carrito')
-
 
 def ver_carrito(request):
     session_key = request.session.session_key

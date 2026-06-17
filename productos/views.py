@@ -90,7 +90,6 @@ from django.shortcuts import render, get_object_or_404
 from .models import Producto
 from django.shortcuts import render, get_object_or_404
 from .models import Producto
-
 def detalle_producto(request, id):
     producto = get_object_or_404(Producto, id=id)
 
@@ -98,8 +97,11 @@ def detalle_producto(request, id):
         categoria=producto.categoria
     ).exclude(id=producto.id)[:4]
 
+    variantes = producto.variantes.prefetch_related('opciones__grupo').all()
+
     return render(request, 'productos/detalle_producto.html', {
         'producto': producto,
-        'relacionados': relacionados
+        'relacionados': relacionados,
+        'variantes': variantes,
     })
 
