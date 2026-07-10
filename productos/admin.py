@@ -7,6 +7,7 @@ from .models import (
     VarianteProducto,
     GrupoVariante,
     OpcionVariante,
+    PriceTier,
 )
 
 
@@ -21,8 +22,13 @@ class VarianteProductoInline(admin.TabularInline):
     filter_horizontal = ('opciones',)
 
 
+class PriceTierInline(admin.TabularInline):
+    model = PriceTier
+    extra = 1
+
+
 class ProductoAdmin(admin.ModelAdmin):
-    inlines = [ImagenProductoInline, VarianteProductoInline]
+    inlines = [ImagenProductoInline, VarianteProductoInline, PriceTierInline]
     list_display = ('nombre', 'precio', 'destacado', 'oferta', 'stock')
     list_filter = ('categoria', 'subcategoria', 'destacado', 'oferta')
     search_fields = ('nombre',)
