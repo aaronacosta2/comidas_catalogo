@@ -17,8 +17,13 @@ import cloudinary
 import cloudinary.uploader
 import cloudinary.api
 import dj_database_url
+from decouple import Config, RepositoryEnv
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR_ENV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.env')
+config = Config(RepositoryEnv(BASE_DIR_ENV))
+
 
 
 
@@ -97,7 +102,7 @@ import dj_database_url
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgresql://forrajeria_user:mnPmRzRHXkQfqYgUU16DNmtyec6spshY@dpg-d81p84t0lvsc739q36a0-a.oregon-postgres.render.com/forrajeria'
+        default=config('DATABASE_URL')
     )
 }
 

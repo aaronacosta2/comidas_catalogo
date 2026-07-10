@@ -31,6 +31,13 @@ class Producto(models.Model):
     def __str__(self):
         return self.nombre
 
+    # ── NUEVO ──────────────────────────────────────────
+    def get_unit_price(self, cantidad):
+        """Precio por unidad según cantidad total pedida (para descuento por mayor)."""
+        escalon = self.escalones_precio.filter(cantidad_minima__lte=cantidad).order_by('-cantidad_minima').first()
+        return escalon.precio_unitario if escalon else self.precio
+    # ─────────────────────────────────────────────────
+
 
 class ImagenProducto(models.Model):
     producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='imagenes')
@@ -41,7 +48,7 @@ class ImagenProducto(models.Model):
 
 
 class GrupoVariante(models.Model):
-    nombre = models.CharField(max_length=100)  # ej: Masa, Preparación
+    nombre = models.CharField(max_length=100)
 
     def __str__(self):
         return self.nombre
@@ -49,7 +56,7 @@ class GrupoVariante(models.Model):
 
 class OpcionVariante(models.Model):
     grupo = models.ForeignKey(GrupoVariante, on_delete=models.CASCADE, related_name='opciones')
-    nombre = models.CharField(max_length=100)  # ej: Tradicional, Sin TACC, Vegana
+    nombre = models.CharField(max_length=100)
 
     def __str__(self):
         return f"{self.grupo.nombre}: {self.nombre}"
@@ -63,3 +70,17 @@ class VarianteProducto(models.Model):
 
     def __str__(self):
         return f"Variante de {self.producto.nombre}"
+
+
+# ── NUEVO ──────────────────────────────────────────
+class PriceTier(models.Model):
+    producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='escalones_precio')
+    cantidad_minima = models.PositiveIntegerField(help_text="Cantidad mínima para activar este precio")
+    precio_unitario = models.DecimalField(max_digits=10, decimal_places=2, help_text="Precio por unidad a partir de esta cantidad")
+
+    class Meta:
+        ordering = ['cantidad_minima']
+        unique_together = ['producto', 'cantidad_minima']
+
+    def __str__(self):
+        return f"{self.producto.nombre}: {self.cantidad_minima}+ = ${self.precio_unitario} c/u"
