@@ -90,6 +90,8 @@ from django.shortcuts import render, get_object_or_404
 from .models import Producto
 from django.shortcuts import render, get_object_or_404
 from .models import Producto
+import json
+
 def detalle_producto(request, id):
     producto = get_object_or_404(Producto, id=id)
 
@@ -99,9 +101,13 @@ def detalle_producto(request, id):
 
     variantes = producto.variantes.prefetch_related('opciones__grupo').all()
 
+    escalones = list(producto.escalones_precio.values('cantidad_minima', 'precio_unitario').order_by('cantidad_minima'))
+    escalones_json = json.dumps(escalones, default=str)
+
     return render(request, 'productos/detalle_producto.html', {
         'producto': producto,
         'relacionados': relacionados,
         'variantes': variantes,
+        'escalones_json': escalones_json,
     })
 

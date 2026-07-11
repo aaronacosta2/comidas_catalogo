@@ -402,7 +402,18 @@
 
         <p class="descripcion">{{ producto.descripcion }}</p>
 
-        <p class="precio">${{ producto.precio }}</p>
+        <p class="precio" id="precio-mostrado">${{ producto.precio }}</p>
+
+        <!-- SELECTOR DE CANTIDAD -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <span class="variantes-titulo" style="margin-bottom:0;">Cantidad:</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" onclick="cambiarCantidad(-1)" style="width:36px;height:36px;border-radius:8px;border:2px solid var(--violeta);background:white;color:var(--violeta);font-weight:800;cursor:pointer;">−</button>
+                <span id="cantidad-mostrada" style="font-weight:800;font-size:18px;min-width:24px;text-align:center;">1</span>
+                <button type="button" onclick="cambiarCantidad(1)" style="width:36px;height:36px;border-radius:8px;border:2px solid var(--violeta);background:white;color:var(--violeta);font-weight:800;cursor:pointer;">+</button>
+            </div>
+        </div>
+        <p id="aviso-descuento" style="font-size:14px;font-weight:700;margin-bottom:16px;min-height:20px;"></p>
 
         <!-- VARIANTES -->
          {% for variante in variantes %}
@@ -497,17 +508,53 @@ function agregarVarianteWpp(btn){
 function agregarAlCarrito(e){
     e.preventDefault();
 
-    let varianteId =
-        document.getElementById('variante-input').value;
+    let varianteId = document.getElementById('variante-input').value;
+    let url = "{% url 'agregar_carrito' producto.id %}";
 
-    let url =
-        "{% url 'agregar_carrito' producto.id %}";
+    let params = [];
+    if(varianteId) params.push(`variante_id=${varianteId}`);
+    params.push(`cantidad=${cantidadElegida}`);
 
-    if(varianteId){
-        url += `?variante_id=${varianteId}`;
-    }
+    url += '?' + params.join('&');
 
     window.location.href = url;
+}
+let cantidadElegida = 1;
+const precioBase = {{ producto.precio }};
+const escalones = {{ escalones_json|safe }};
+
+function cambiarCantidad(delta){
+    cantidadElegida = Math.max(1, cantidadElegida + delta);
+    document.getElementById('cantidad-mostrada').innerText = cantidadElegida;
+    actualizarAvisoDescuento();
+}
+
+function actualizarAvisoDescuento(){
+    const aviso = document.getElementById('aviso-descuento');
+    const precioMostrado = document.getElementById('precio-mostrado');
+
+    let escalonActivo = null;
+    for(const e of escalones){
+        if(cantidadElegida >= e.cantidad_minima){
+            escalonActivo = e;
+        }
+    }
+
+    if(escalonActivo){
+        precioMostrado.innerHTML = `$${escalonActivo.precio_unitario} <span style="font-size:16px;color:var(--gris);text-decoration:line-through;">$${precioBase}</span>`;
+        aviso.innerHTML = `🎉 ¡Precio por mayor aplicado! $${escalonActivo.precio_unitario} c/u desde ${escalonActivo.cantidad_minima} unidades`;
+        aviso.style.color = '#16a34a';
+    } else {
+        precioMostrado.innerHTML = `$${precioBase}`;
+        const siguiente = escalones.find(e => e.cantidad_minima > cantidadElegida);
+        if(siguiente){
+            const faltan = siguiente.cantidad_minima - cantidadElegida;
+            aviso.innerHTML = `💡 Agregá ${faltan} más y pagás $${siguiente.precio_unitario} c/u`;
+            aviso.style.color = 'var(--violeta)';
+        } else {
+            aviso.innerHTML = '';
+        }
+    }
 }
 
 </script>

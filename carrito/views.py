@@ -32,18 +32,17 @@ COSTOS_ENVIO = {
 }
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
-
+     
 def calcular_envio(direccion, metodo_entrega):
     # En esta web de comidas el envío no se cobra desde Mercado Pago.
     # El cliente coordina el envío por WhatsApp después de hacer el pedido.
     return 0
 
-# ── Vistas ─────────────────────────────────────────────────────────────────────
-
 def agregar_carrito(request, producto_id):
     producto = get_object_or_404(Producto, id=producto_id)
 
     variante_id = request.POST.get('variante_id') or request.GET.get('variante_id')
+    cantidad_elegida = int(request.POST.get('cantidad') or request.GET.get('cantidad') or 1)
     variante_nombre = ''
     precio_extra = 0
 
@@ -68,15 +67,15 @@ def agregar_carrito(request, producto_id):
     variante_guardada = variante_nombre if variante_nombre else ''
 
     item, created = Carrito.objects.get_or_create(
-    producto=producto,
-    session_key=session_key,
-    variante=variante_guardada,
-    precio_extra=precio_extra,
-    defaults={'cantidad': 1}
-)
+        producto=producto,
+        session_key=session_key,
+        variante=variante_guardada,
+        precio_extra=precio_extra,
+        defaults={'cantidad': cantidad_elegida}
+    )
 
     if not created:
-        item.cantidad += 1
+        item.cantidad += cantidad_elegida
         item.save()
 
     return redirect('ver_carrito')
