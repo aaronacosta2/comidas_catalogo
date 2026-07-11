@@ -31,8 +31,6 @@
             color:var(--texto);
         }
 
-        /* ─── HEADER ─── */
-
         header{
             background:white;
             padding:12px 16px;
@@ -94,8 +92,6 @@
 
         .volver:hover{ transform:translateY(-2px); }
 
-        /* ─── CONTENEDOR ─── */
-
         .contenedor{
             max-width:1200px;
             margin:30px auto;
@@ -104,8 +100,6 @@
             gap:30px;
             padding:20px;
         }
-
-        /* ─── GALERÍA ─── */
 
         .galeria{
             background:white;
@@ -143,8 +137,6 @@
         .miniaturas img.activa{
             border-color:var(--violeta);
         }
-
-        /* ─── INFO ─── */
 
         .info{
             background:white;
@@ -189,8 +181,6 @@
             background-clip:text;
             margin-bottom:20px;
         }
-
-        /* ─── VARIANTES ─── */
 
         .variantes-titulo{
             font-weight:800;
@@ -238,8 +228,6 @@
             min-height:20px;
         }
 
-        /* ─── BENEFICIOS ─── */
-
         .beneficios{
             background:var(--fondo);
             border-radius:16px;
@@ -255,8 +243,6 @@
         }
 
         .beneficios p:last-child{ margin-bottom:0; }
-
-        /* ─── BOTONES ─── */
 
         .acciones{
             display:flex;
@@ -283,8 +269,6 @@
         .carrito{ background:linear-gradient(135deg, #7c3aed, #ec4899); }
         .whatsapp{ background:#25D366; }
 
-        /* ─── ENVÍO ─── */
-
         .envio{
             margin-top:24px;
             padding:16px;
@@ -295,10 +279,6 @@
             border:1px solid #c4b5fd;
             font-size:14px;
         }
-
-        /* ════════════════════════════════
-           TABLET (≤950px)
-           ════════════════════════════════ */
 
         @media(max-width:950px){
             .contenedor{
@@ -311,10 +291,6 @@
             h1{ font-size:28px; }
             .precio{ font-size:38px; }
         }
-
-        /* ════════════════════════════════
-           MOBILE (≤600px)
-           ════════════════════════════════ */
 
         @media(max-width:600px){
             header{ padding:10px 12px; }
@@ -477,6 +453,9 @@
 <script>
 
 let varianteSeleccionada = "";
+let cantidadElegida = 1;
+const precioBase = {{ producto.precio }};
+const escalones = {{ escalones_json|safe }};
 
 function cambiarImagen(miniatura, url){
     document.getElementById('img-principal').src = url;
@@ -505,6 +484,7 @@ function agregarVarianteWpp(btn){
         : `Hola, quiero comprar ${nombre}`;
     btn.href = `https://wa.me/5493541212281?text=${encodeURIComponent(texto)}`;
 }
+
 function agregarAlCarrito(e){
     e.preventDefault();
 
@@ -519,9 +499,6 @@ function agregarAlCarrito(e){
 
     window.location.href = url;
 }
-let cantidadElegida = 1;
-const precioBase = {{ producto.precio }};
-const escalones = {{ escalones_json|safe }};
 
 function cambiarCantidad(delta){
     cantidadElegida = Math.max(1, cantidadElegida + delta);
@@ -556,23 +533,6 @@ function actualizarAvisoDescuento(){
         aviso.style.color = '#16a34a';
     } else {
         precioMostrado.innerHTML = `$${precioBase}`;
-        if(siguiente){
-            const faltan = siguiente.cantidad_minima - cantidadElegida;
-            aviso.innerHTML = `💡 Agregá ${faltan} más y pagás $${siguiente.precio_unitario} c/u`;
-            aviso.style.color = 'var(--violeta)';
-        } else {
-            aviso.innerHTML = '';
-        }
-    }
-}
-
-    if(escalonActivo){
-        precioMostrado.innerHTML = `$${escalonActivo.precio_unitario} <span style="font-size:16px;color:var(--gris);text-decoration:line-through;">$${precioBase}</span>`;
-        aviso.innerHTML = `🎉 ¡Precio por mayor aplicado! $${escalonActivo.precio_unitario} c/u desde ${escalonActivo.cantidad_minima} unidades`;
-        aviso.style.color = '#16a34a';
-    } else {
-        precioMostrado.innerHTML = `$${precioBase}`;
-        const siguiente = escalones.find(e => e.cantidad_minima > cantidadElegida);
         if(siguiente){
             const faltan = siguiente.cantidad_minima - cantidadElegida;
             aviso.innerHTML = `💡 Agregá ${faltan} más y pagás $${siguiente.precio_unitario} c/u`;
