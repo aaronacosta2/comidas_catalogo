@@ -540,6 +540,32 @@ function actualizarAvisoDescuento(){
         }
     }
 
+    const siguiente = escalones.find(e => e.cantidad_minima > cantidadElegida);
+
+    if(escalonActivo){
+        precioMostrado.innerHTML = `$${escalonActivo.precio_unitario} <span style="font-size:16px;color:var(--gris);text-decoration:line-through;">$${precioBase}</span>`;
+
+        let mensaje = `🎉 ¡Precio por mayor aplicado! $${escalonActivo.precio_unitario} c/u desde ${escalonActivo.cantidad_minima} unidades`;
+
+        if(siguiente){
+            const faltan = siguiente.cantidad_minima - cantidadElegida;
+            mensaje += `<br>💡 Agregá ${faltan} más y baja a $${siguiente.precio_unitario} c/u`;
+        }
+
+        aviso.innerHTML = mensaje;
+        aviso.style.color = '#16a34a';
+    } else {
+        precioMostrado.innerHTML = `$${precioBase}`;
+        if(siguiente){
+            const faltan = siguiente.cantidad_minima - cantidadElegida;
+            aviso.innerHTML = `💡 Agregá ${faltan} más y pagás $${siguiente.precio_unitario} c/u`;
+            aviso.style.color = 'var(--violeta)';
+        } else {
+            aviso.innerHTML = '';
+        }
+    }
+}
+
     if(escalonActivo){
         precioMostrado.innerHTML = `$${escalonActivo.precio_unitario} <span style="font-size:16px;color:var(--gris);text-decoration:line-through;">$${precioBase}</span>`;
         aviso.innerHTML = `🎉 ¡Precio por mayor aplicado! $${escalonActivo.precio_unitario} c/u desde ${escalonActivo.cantidad_minima} unidades`;
