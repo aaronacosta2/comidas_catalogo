@@ -145,29 +145,57 @@ small,p,ul{color:#64546a}
 .controls{font-size:10px;gap:0}
 .controls button{font-size:14px}
 }
-</style>
+
+body{background:var(--bg);color:var(--ink)}
+header,footer{background:var(--head);color:var(--logo)}
+.brand:has(img:not([hidden])):before{display:none}
+.brand:before{content:'✦';color:var(--accent)}
+label,select,button{color:var(--ink)}
+.btn,.bar .btn,.back,button[aria-pressed=true],nav button[aria-pressed=true],nav button:hover,.btn:hover{background:var(--accent);color:white}
+strong{color:var(--ink)}
+article,.combo{background:white;box-shadow:none}
+.photo img{background:transparent;padding:6%}
+.photo,.variant{background:var(--paper)}
+article:nth-child(2) .photo{background:var(--second)}
+article:nth-child(3) .photo{background:var(--third)}
+article:nth-child(4) .photo{background:var(--fourth)}
+small,p,ul{color:#575b62}
+h2{font-size:32px;margin:22px 0 18px}
+nav{padding:15px 0}
+.bar{padding:13px 0}
+.body{padding:16px}
+@media(max-width:600px){.body{padding:10px}.bar{padding:10px 0}.brand{font-size:23px}h2{font-size:26px}}
+body{--bg:#faf5ec;--head:#263f32;--logo:#fff5d6;--ink:#263f32;--accent:#a04022;--paper:#eed9bd;--second:#d8e4d9;--third:#f4d7ce;--fourth:#e8dfbf}
+.brand:before{color:#ffcc75}
+.brand,h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+.brand{font-style:italic;font-size:34px}
+article,.combo{border:none;background:transparent;border-radius:0}
+.photo{border-radius:48% 48% 10px 10px;aspect-ratio:1}
+.body{padding:14px 2px}article .photo{overflow:visible}.tags{top:0;left:0}
+h3{font-size:22px}
+article:hover{box-shadow:none}
+@media(max-width:600px){.brand{font-size:25px}h3{font-size:18px}}
+
+.brand:before{display:none}
+.brand img{display:block;width:78px;height:78px;border-radius:15px;object-fit:contain}
+.bar{padding:10px 0}
+header:before{content:'';display:block;height:5px;background:linear-gradient(90deg,#ffed74,#ffabc4,#ee99ef,#a5bcff,#91eddb,#d4f89c)}
+.bar .btn,.info .btn{background:#14635e}
+.star{background:#fff0a5}
+b{background:#ab235a}
+article{border-color:#ece4ed}
+nav button,select,.more{border-color:#dfd5e1}
+@media(max-width:600px){.brand img{width:56px;height:56px;border-radius:10px}.brand{font-size:22px}.back{font-size:12px;padding:9px}.bar{gap:8px}}
+body{--bg:#fffbf9;--head:#fff;--logo:#641661;--ink:#4f144e;--accent:#64165e;--paper:#ffe6aa;--second:#bfece1;--third:#ffd5e4;--fourth:#e7d7ff}header{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}label{background:white}</style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="index.html"><img src="static/img/logo.jpg" alt="">El Colibrí</a>
 <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" placeholder="Buscar productos o combos…" aria-label="Buscar productos o combos"></label>
-<a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp ↗</a>
+<a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 <main class="wrap">
-<section class="hero" aria-label="Promociones">
-<div class="intro"><div class="copy"><small>VILLA CARLOS PAZ · CÓRDOBA</small><h1>Los mejores<br><i>sabores</i></h1><a href="#catalogo">Ver productos ↓</a></div>
-<svg viewBox="0 0 400 260" aria-hidden="true">
-<circle cx="204" cy="130" r="120" fill="#ffba71"/>
-<path fill="#10483e" d="M55 240Q112 168 160 130Q203 57 248 86L363 59 252 99Q216 181 138 181Z"/>
-<path fill="#118274" d="M189 139Q70 130 28 5Q150 30 189 139"/>
-<path fill="#55ac87" d="M179 123Q126 46 155 0Q211 69 179 123"/>
-<path fill="#ee6149" d="M156 178Q218 149 220 103L247 104Q220 171 156 178"/>
-<circle cx="230" cy="92" r="4" fill="white"/>
-<path fill="#fff7db" d="M300 153l6 22 21 6-21 6-6 22-6-22-21-6 21-6ZM62 126l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z"/>
-</svg></div>
-{% for n in "123" %}<img class="banner" hidden src="static/img/banner{{ n }}.jpg" alt="Promoción {{ n }} de El Colibrí">{% endfor %}
-<div class="controls" hidden><button aria-label="Anterior">←</button><span></span><button aria-label="Siguiente">→</button></div>
-</section>
+
 <nav id="catalogo" aria-label="Categorías">
 <select aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>
 {% for categoria in categorias %}
@@ -197,7 +225,7 @@ small,p,ul{color:#64546a}
 <h3><a href="{{ producto.archivo }}">{{ producto.nombre }}</a></h3>
 <p>{{ producto.descripcion|truncatechars:85 }}</p>
 <strong>${{ producto.precio|floatformat:"-2" }}</strong>
-<div class="actions"><a class="more" href="{{ producto.archivo }}">Ver más</a><a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar ↗</a></div>
+<div class="actions"><a class="more" href="{{ producto.archivo }}">Ver más</a><a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 {% empty %}<p>Todavía no hay productos cargados.</p>{% endfor %}
@@ -217,7 +245,7 @@ small,p,ul{color:#64546a}
 <h3>{{ combo.nombre }}</h3><p>{{ combo.descripcion|truncatechars:90 }}</p>
 {% if combo.items %}<ul>{% for item in combo.items %}<li>{{ item.cantidad }} × {{ item.nombre }}</li>{% endfor %}</ul>{% endif %}
 <strong>${{ combo.precio|floatformat:"-2" }}</strong>
-<div class="actions"><a class="btn" href="{{ combo.wsp }}" target="_blank" rel="noopener">Consultar ↗</a></div>
+<div class="actions"><a class="btn" href="{{ combo.wsp }}" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 {% empty %}<p>Todavía no hay productos cargados.</p>{% endfor %}
@@ -282,21 +310,6 @@ if (one('#search')) {
   };
   one('#empty button').onclick = () => { search.value = ''; one('[data-mode]').click(); };
   filter();
-  let index = 0;
-  const banners = [];
-  function show(step) {
-    index = (index + step + banners.length) % banners.length;
-    banners.forEach((img,i) => img.hidden = i !== index);
-    one('.intro svg').style.display = 'none';
-    one('.controls').hidden = banners.length < 2;
-    one('.controls span').textContent = (index+1)+' / '+banners.length;
-  }
-  function refresh() {
-    banners.splice(0,banners.length,...all('.banner').filter(img => img.naturalWidth));
-    if (banners.length) show(0);
-  }
-  all('.banner').forEach(img => img.onload = refresh);
-  all('.controls button').forEach((btn,i) => btn.onclick = () => show(i ? 1 : -1));
-  refresh();
+
 }
 </script></body></html>
