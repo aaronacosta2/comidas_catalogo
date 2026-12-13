@@ -1,143 +1,88 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Colibrí · Catálogo</title>
-    <meta name="description" content="Catálogo de productos y combos de El Colibrí. Villa Carlos Paz, Córdoba.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!doctype html>
+    <html lang="es-AR">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo · El Colibrí</title>
+    <meta name="description" content="Productos y combos de El Colibrí en Villa Carlos Paz, Córdoba.">
     <link rel="stylesheet" href="static/css/catalogo.css">
-</head>
-<body>
-
-<header class="site-header">
-    <a class="logo" href="index.html">
-        <img src="static/img/logo.jpg" alt="El Colibrí">
-        <div>
-            <h2>El Colibrí</h2>
-            <p>Los mejores sabores</p>
-        </div>
+    <script defer src="static/js/catalogo.js"></script>
+    </head>
+    <body>
+    <header><div class="wrap bar">
+    <a class="brand" href="index.html"><img src="static/img/logo.jpg" alt="">El Colibrí</a>
+    <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" placeholder="Buscar productos o combos…" aria-label="Buscar productos o combos"></label>
+    <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div></header>
+    <main class="wrap">
+    <section class="hero" aria-label="Promociones">
+    <div class="intro"><small>VILLA CARLOS PAZ · CÓRDOBA</small><h1>Los mejores<br><i>sabores</i></h1>
+    <svg viewBox="0 0 400 260" aria-hidden="true">
+    <circle cx="204" cy="130" r="120" fill="#ffba71"/>
+    <path fill="#10483e" d="M55 240Q112 168 160 130Q203 57 248 86L363 59 252 99Q216 181 138 181Z"/>
+    <path fill="#118274" d="M189 139Q70 130 28 5Q150 30 189 139"/>
+    <path fill="#55ac87" d="M179 123Q126 46 155 0Q211 69 179 123"/>
+    <path fill="#ee6149" d="M156 178Q218 149 220 103L247 104Q220 171 156 178"/>
+    <circle cx="230" cy="92" r="4" fill="white"/>
+    <path fill="#fff7db" d="M300 153l6 22 21 6-21 6-6 22-6-22-21-6 21-6ZM62 126l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z"/>
+    </svg></div>
+    {% for n in "123" %}<img class="banner" hidden src="static/img/banner{{ n }}.jpg" alt="Promoción {{ n }} de El Colibrí">{% endfor %}
+    <div class="controls" hidden><button aria-label="Anterior">←</button><span></span><button aria-label="Siguiente">→</button></div>
+    </section>
+    <nav aria-label="Categorías">
+    <select aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>
+    {% for categoria in categorias %}
+    <optgroup label="{{ categoria.nombre }}">
+    <option value="{{ categoria.nombre }}">{{ categoria.nombre }}</option>
+    {% for sub in categoria.subcategorias %}<option value="{{ categoria.nombre }}" data-sub="{{ sub }}">↳ {{ sub }}</option>{% endfor %}
+    </optgroup>{% endfor %}</select>
+    <button data-mode="" aria-pressed="true">Todos</button>
+    <button data-mode="oferta">Ofertas</button>
+    <button data-mode="destacado">Destacados</button>
+    {% if combos %}<button data-mode="combo">Combos</button>{% endif %}
+    </nav>
+    <p hidden id="empty" role="status">No encontramos resultados. <button>Limpiar filtros</button></p>
+    {% if combos %}<section class="listing combos">
+    <h2>Combos <small aria-live="polite"></small></h2>
+    <div class="grid">
+    {% for combo in combos %}
+    <article id="combo-{{ combo.id|default:forloop.counter }}" data-cat="{{ combo.categoria }}" data-sub="{{ combo.subcategoria }}"
+    data-text="{{ combo.nombre }} {{ combo.descripcion }} {{ combo.categoria }} {{ combo.subcategoria }}"
+    class="combo {% if combo.oferta %}oferta{% endif %} {% if combo.destacado %}destacado{% endif %}">
+    <div class="photo">
+    {% if combo.imagen %}<img loading="lazy" src="{{ combo.imagen }}" alt="{{ combo.nombre }}">{% else %}<i>El Colibrí</i>{% endif %}
+    <div class="tags">{% if combo.oferta %}<b>Oferta</b>{% endif %}{% if combo.destacado %}<b class="star">★ Destacado</b>{% endif %}</div>
+    </div>
+    <div class="body">
+    <h3>{{ combo.nombre }}</h3><p>{{ combo.descripcion|truncatechars:90 }}</p>
+    {% if combo.items %}<ul>{% for item in combo.items %}<li>{{ item.cantidad }} × {{ item.nombre }}</li>{% endfor %}</ul>{% endif %}
+    <strong>${{ combo.precio|floatformat:"-2" }}</strong>
+    <div class="actions"><a class="btn" href="{{ combo.wsp }}" target="_blank" rel="noopener">Consultar ↗</a></div>
+    </div>
+    </article>
+    {% empty %}<p>Todavía no hay productos cargados.</p>{% endfor %}
+    </div></section>
+    {% endif %}<section class="listing productos">
+    <h2>Productos <small aria-live="polite"></small></h2>
+    <div class="grid">
+    {% for producto in productos %}
+    <article id="producto-{{ forloop.counter }}" data-cat="{{ producto.categoria }}" data-sub="{{ producto.subcategoria }}"
+    data-text="{{ producto.nombre }} {{ producto.descripcion }} {{ producto.categoria }} {{ producto.subcategoria }}"
+    class="producto {% if producto.oferta %}oferta{% endif %} {% if producto.destacado %}destacado{% endif %}">
+    <a href="{{ producto.archivo }}" class="photo">
+    {% if producto.imagen %}<img loading="lazy" src="{{ producto.imagen }}" alt="{{ producto.nombre }}">{% else %}<i>El Colibrí</i>{% endif %}
+    <div class="tags">{% if producto.oferta %}<b>Oferta</b>{% endif %}{% if producto.destacado %}<b class="star">★ Destacado</b>{% endif %}</div>
     </a>
-
-    <div class="buscador">
-        <input type="search" id="buscador" placeholder="Buscar productos o combos..." autocomplete="off">
+    <div class="body">
+    <small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
+    <h3><a href="{{ producto.archivo }}">{{ producto.nombre }}</a></h3>
+    <p>{{ producto.descripcion|truncatechars:85 }}</p>
+    <strong>${{ producto.precio|floatformat:"-2" }}</strong>
+    <div class="actions"><a class="more" href="{{ producto.archivo }}">Ver más</a><a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar ↗</a></div>
     </div>
-
-    <a class="header-wsp" href="{{ whatsapp_url }}" target="_blank" rel="noopener">📲 WhatsApp</a>
-</header>
-
-<div class="hero">
-    <div class="slides">
-        <img src="static/img/banner1.jpg" alt="Banner 1">
-        <img src="static/img/banner2.jpg" alt="Banner 2">
-        <img src="static/img/banner3.jpg" alt="Banner 3">
-    </div>
-</div>
-
-{% if combos %}
-<section class="seccion" id="seccion-combos">
-    <h2 class="seccion-titulo">🎁 Combos</h2>
-    <div class="grid grid-combos">
-        {% for combo in combos %}
-        <article class="card combo-card" id="combo-{{ combo.id }}"
-                 data-nombre="{{ combo.nombre|lower }} {{ combo.descripcion|lower }}">
-            <div class="imagen-wrap">
-                {% if combo.imagen %}
-                    <img src="{{ combo.imagen }}" alt="{{ combo.nombre }}" loading="lazy">
-                {% else %}
-                    <div class="sin-imagen">🎁</div>
-                {% endif %}
-                <span class="tag combo">COMBO</span>
-                {% if combo.destacado %}<span class="tag destacado">DESTACADO</span>{% endif %}
-            </div>
-            <div class="card-body">
-                <h3>{{ combo.nombre }}</h3>
-                {% if combo.descripcion %}
-                    <p class="desc">{{ combo.descripcion|truncatechars:90 }}</p>
-                {% endif %}
-                {% if combo.items %}
-                <ul class="incluye">
-                    {% for item in combo.items %}
-                        <li>{{ item.cantidad }} × {{ item.nombre }}</li>
-                    {% endfor %}
-                </ul>
-                {% endif %}
-                <p class="precio">${{ combo.precio|floatformat:"-2" }}</p>
-                <a class="btn btn-wsp" href="{{ combo.wsp }}" target="_blank" rel="noopener">Consultar combo</a>
-            </div>
-        </article>
-        {% endfor %}
-    </div>
-</section>
-{% endif %}
-
-<div class="catalogo">
-
-    <aside class="sidebar">
-        <h3>📂 Categorías</h3>
-        <button type="button" class="filtro activo" data-cat="" data-sub="">Todos</button>
-        {% for categoria in categorias %}
-        <div class="cat-grupo">
-            <button type="button" class="filtro cat" data-cat="{{ categoria.nombre }}" data-sub="">{{ categoria.nombre }}</button>
-            {% for sub in categoria.subcategorias %}
-                <button type="button" class="filtro sub" data-cat="{{ categoria.nombre }}" data-sub="{{ sub }}">{{ sub }}</button>
-            {% endfor %}
-        </div>
-        {% endfor %}
-    </aside>
-
-    <main class="productos">
-        <h2 class="seccion-titulo">🛍️ Productos</h2>
-
-        <div class="grid" id="grid-productos">
-            {% for producto in productos %}
-            <article class="card producto-card"
-                     data-nombre="{{ producto.nombre|lower }} {{ producto.descripcion|lower }}"
-                     data-cat="{{ producto.categoria }}"
-                     data-sub="{{ producto.subcategoria }}">
-                <div class="imagen-wrap">
-                    <a href="{{ producto.archivo }}">
-                        {% if producto.imagen %}
-                            <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" loading="lazy">
-                        {% else %}
-                            <div class="sin-imagen">🐾</div>
-                        {% endif %}
-                    </a>
-                    {% if producto.oferta %}<span class="tag oferta">OFERTA</span>{% endif %}
-                    {% if producto.destacado %}<span class="tag destacado">DESTACADO</span>{% endif %}
-                </div>
-                <div class="card-body">
-                    <span class="categoria">{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</span>
-                    <h3><a href="{{ producto.archivo }}">{{ producto.nombre }}</a></h3>
-                    <p class="desc">{{ producto.descripcion|truncatechars:85 }}</p>
-                    <p class="precio">${{ producto.precio|floatformat:"-2" }}</p>
-                    <div class="acciones">
-                        <a class="btn btn-secundario" href="{{ producto.archivo }}">Ver más</a>
-                        <a class="btn btn-wsp" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar</a>
-                    </div>
-                </div>
-            </article>
-            {% empty %}
-            <p class="vacio">Todavía no hay productos cargados.</p>
-            {% endfor %}
-        </div>
-
-        <p class="vacio" id="sin-resultados" hidden>No encontramos productos con ese filtro.</p>
+    </article>
+    {% empty %}<p>Todavía no hay productos cargados.</p>{% endfor %}
+    </div></section>
     </main>
-
-</div>
-
-<footer>
-    <h3>🐦 El Colibrí</h3>
-    <p>Los mejores sabores</p>
-    <p>📍 Villa Carlos Paz · Córdoba · Argentina</p>
-    <p>📲 WhatsApp: 3541 212281</p>
-    <p class="copyright">© {% now "Y" %} El Colibrí · Catálogo</p>
-</footer>
-
-<a class="wsp-float" href="{{ whatsapp_url }}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">💬</a>
-
-<script src="static/js/catalogo.js"></script>
-</body>
-</html>
+    <footer><div class="wrap">© {% now "Y" %} El Colibrí · Villa Carlos Paz, Córdoba <a href="tel:+543541212281">3541 212281</a></div></footer>
+    </body></html>

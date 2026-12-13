@@ -1,115 +1,45 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-AR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ producto.nombre }} · El Colibrí</title>
-    <meta name="description" content="{{ producto.descripcion|truncatechars:150 }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ root }}static/css/catalogo.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ producto.nombre }} · El Colibrí</title>
+<meta name="description" content="{{ producto.descripcion|truncatechars:150 }}">
+<link rel="stylesheet" href="{{ root }}static/css/catalogo.css">
+<script defer src="{{ root }}static/js/catalogo.js"></script>
 </head>
-<body class="pagina-detalle">
-
-<header class="detalle-header">
-    <a class="btn-volver" href="{{ root }}index.html">← Volver al catálogo</a>
-    <a class="logo" href="{{ root }}index.html">
-        <img src="{{ root }}static/img/logo.jpg" alt="El Colibrí">
-        <div>
-            <h2>El Colibrí</h2>
-            <p>Los mejores sabores</p>
-        </div>
-    </a>
-</header>
-
-<main class="detalle">
-
-    <div class="galeria">
-        {% if producto.imagenes %}
-            <img class="imagen-principal" id="img-principal"
-                 src="{{ root }}{{ producto.imagenes.0 }}"
-                 alt="{{ producto.nombre }}">
-            {% if producto.imagenes|length > 1 %}
-            <div class="miniaturas">
-                {% for imagen in producto.imagenes %}
-                <img src="{{ root }}{{ imagen }}"
-                     data-src="{{ root }}{{ imagen }}"
-                     class="{% if forloop.first %}activa{% endif %}"
-                     onclick="cambiarImagen(this)"
-                     alt="Imagen de {{ producto.nombre }}">
-                {% endfor %}
-            </div>
-            {% endif %}
-        {% else %}
-            <div class="sin-imagen grande">🐾</div>
-        {% endif %}
-    </div>
-
-    <div class="info">
-        <span class="badge">{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</span>
-        {% if producto.oferta %}<span class="tag oferta en-linea">OFERTA</span>{% endif %}
-
-        <h1>{{ producto.nombre }}</h1>
-
-        <p class="descripcion">{{ producto.descripcion|linebreaksbr }}</p>
-
-        <p class="precio">${{ producto.precio|floatformat:"-2" }}</p>
-
-        {% if producto.escalones %}
-        <div class="bloque">
-            <h3>Precios por cantidad</h3>
-            <p class="nota">Precio por unidad según la cantidad que lleves.</p>
-            <ul class="escalones">
-                {% for escalon in producto.escalones %}
-                <li>
-                    <span>{{ escalon.cantidad_minima }}+ unidades</span>
-                    <strong>${{ escalon.precio_unitario|floatformat:"-2" }} c/u</strong>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-        {% endif %}
-
-        {% if producto.variantes %}
-        <div class="bloque">
-            <h3>Variantes disponibles</h3>
-            <ul class="variantes">
-                {% for variante in producto.variantes %}
-                <li>
-                    {{ variante.nombre }}
-                    {% if variante.precio_extra > 0 %}<span>(+${{ variante.precio_extra|floatformat:"-2" }})</span>{% endif %}
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-        {% endif %}
-
-        <div class="beneficios">
-            <p>🚚 Envíos coordinados por WhatsApp</p>
-            <p>💳 Transferencia y Mercado Pago</p>
-            <p>📦 Productos de calidad garantizada</p>
-            <p>😊 Atención personalizada</p>
-        </div>
-
-        <a class="btn btn-wsp grande" href="{{ producto.wsp }}" target="_blank" rel="noopener">📲 Consultar por WhatsApp</a>
-    </div>
-
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="{{ root }}index.html"><img src="{{ root }}static/img/logo.jpg" alt="">El Colibrí</a>
+<a href="{{ root }}index.html" class="back">← Volver al catálogo</a>
+</div></header>
+<main class="wrap">
+<div class="detail">
+<section aria-label="Galería">
+<div class="photo">
+{% if producto.imagenes %}<img id="principal" src="{{ root }}{{ producto.imagenes.0 }}" alt="{{ producto.nombre }}">
+{% elif producto.imagen %}<img src="{{ root }}{{ producto.imagen }}" alt="{{ producto.nombre }}">
+{% else %}<i>El Colibrí</i>{% endif %}
+</div>
+{% if producto.imagenes|length > 1 %}<div class="thumbs">
+{% for imagen in producto.imagenes %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ root }}{{ imagen }}" alt="Vista {{ forloop.counter }} de {{ producto.nombre }}"></button>{% endfor %}
+</div>{% endif %}
+</section>
+<section class="info">
+<small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
+{% if producto.oferta %}<b>Oferta</b>{% endif %}
+<h1>{{ producto.nombre }}</h1>
+<strong>${{ producto.precio|floatformat:"-2" }}</strong>
+<p>{{ producto.descripcion|linebreaksbr }}</p>
+{% if producto.escalones %}
+<h3>Precios por cantidad</h3>
+{% for e in producto.escalones %}<div class="row">{{ e.cantidad_minima }}+ unidades <em>${{ e.precio_unitario|floatformat:"-2" }} c/u</em></div>{% endfor %}
+{% endif %}
+{% if producto.variantes %}<h3>Variantes disponibles</h3>
+{% for v in producto.variantes %}<span class="variant">{{ v.nombre }}{% if v.precio_extra > 0 %} (+${{ v.precio_extra|floatformat:"-2" }}){% endif %}</span>{% endfor %}{% endif %}
+<a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+<p>Envíos coordinados por WhatsApp<br>Pago por transferencia o Mercado Pago</p>
+</section></div>
 </main>
-
-<footer>
-    <h3>🐦 El Colibrí</h3>
-    <p>📍 Villa Carlos Paz · Córdoba · Argentina</p>
-    <p>📲 WhatsApp: 3541 212281</p>
-</footer>
-
-<script>
-function cambiarImagen(miniatura) {
-    document.getElementById('img-principal').src = miniatura.dataset.src;
-    document.querySelectorAll('.miniaturas img').forEach(function (img) {
-        img.classList.remove('activa');
-    });
-    miniatura.classList.add('activa');
-}
-</script>
-</body>
-</html>
+<footer><div class="wrap">© {% now "Y" %} El Colibrí · Villa Carlos Paz, Córdoba <a href="tel:+543541212281">3541 212281</a></div></footer>
+</body></html>
