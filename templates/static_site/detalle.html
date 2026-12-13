@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo · El Colibrí</title>
-<meta name="description" content="Productos y combos de El Colibrí en Villa Carlos Paz, Córdoba.">
+<title>{{ producto.nombre }} · El Colibrí</title>
+<meta name="description" content="{{ producto.descripcion|truncatechars:150 }}">
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:#faf8f1;color:#123e36;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -150,79 +150,44 @@ small,p,ul{color:#64546a}
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="index.html"><img src="static/img/logo.jpg" alt="">El Colibrí</a>
-<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" placeholder="Buscar productos o combos…" aria-label="Buscar productos o combos"></label>
+<a class="back" href="index.html">← Volver al catálogo</a>
 <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp ↗</a>
 </div></header>
 <main class="wrap">
-<section class="hero" aria-label="Promociones">
-<div class="intro"><div class="copy"><small>VILLA CARLOS PAZ · CÓRDOBA</small><h1>Los mejores<br><i>sabores</i></h1><a href="#catalogo">Ver productos ↓</a></div>
-<svg viewBox="0 0 400 260" aria-hidden="true">
-<circle cx="204" cy="130" r="120" fill="#ffba71"/>
-<path fill="#10483e" d="M55 240Q112 168 160 130Q203 57 248 86L363 59 252 99Q216 181 138 181Z"/>
-<path fill="#118274" d="M189 139Q70 130 28 5Q150 30 189 139"/>
-<path fill="#55ac87" d="M179 123Q126 46 155 0Q211 69 179 123"/>
-<path fill="#ee6149" d="M156 178Q218 149 220 103L247 104Q220 171 156 178"/>
-<circle cx="230" cy="92" r="4" fill="white"/>
-<path fill="#fff7db" d="M300 153l6 22 21 6-21 6-6 22-6-22-21-6 21-6ZM62 126l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z"/>
-</svg></div>
-{% for n in "123" %}<img class="banner" hidden src="static/img/banner{{ n }}.jpg" alt="Promoción {{ n }} de El Colibrí">{% endfor %}
-<div class="controls" hidden><button aria-label="Anterior">←</button><span></span><button aria-label="Siguiente">→</button></div>
-</section>
-<nav id="catalogo" aria-label="Categorías">
-<select aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>
-{% for categoria in categorias %}
-<optgroup label="{{ categoria.nombre }}">
-<option value="{{ categoria.nombre }}">{{ categoria.nombre }}</option>
-{% for sub in categoria.subcategorias %}<option value="{{ categoria.nombre }}" data-sub="{{ sub }}">↳ {{ sub }}</option>{% endfor %}
-</optgroup>{% endfor %}</select>
-<button data-mode="" aria-pressed="true">Todos</button>
-<button data-mode="oferta">Ofertas</button>
-<button data-mode="destacado">Destacados</button>
-{% if combos %}<button data-mode="combo">Combos</button>{% endif %}
-</nav>
-<p hidden id="empty" role="status">No encontramos resultados. <button>Limpiar filtros</button></p>
-<section class="listing productos">
-<h2>Productos <small aria-live="polite"></small></h2>
-<div class="grid">
-{% for producto in productos %}
-<article id="producto-{{ forloop.counter }}" data-cat="{{ producto.categoria }}" data-sub="{{ producto.subcategoria }}"
- data-text="{{ producto.nombre }} {{ producto.descripcion }} {{ producto.categoria }} {{ producto.subcategoria }}"
- class="producto {% if producto.oferta %}oferta{% endif %} {% if producto.destacado %}destacado{% endif %}">
-<a href="{{ producto.archivo }}" class="photo">
-{% if producto.imagen %}<img loading="lazy" src="{{ producto.imagen }}" alt="{{ producto.nombre }}">{% else %}<i>El Colibrí</i>{% endif %}
-<div class="tags">{% if producto.oferta %}<b>Oferta</b>{% endif %}{% if producto.destacado %}<b class="star">★ Destacado</b>{% endif %}</div>
-</a>
-<div class="body">
-<small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
-<h3><a href="{{ producto.archivo }}">{{ producto.nombre }}</a></h3>
-<p>{{ producto.descripcion|truncatechars:85 }}</p>
-<strong>${{ producto.precio|floatformat:"-2" }}</strong>
-<div class="actions"><a class="more" href="{{ producto.archivo }}">Ver más</a><a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar ↗</a></div>
-</div>
-</article>
-{% empty %}<p>Todavía no hay productos cargados.</p>{% endfor %}
-</div></section>
-{% if combos %}<section class="listing combos">
-<h2>Combos <small aria-live="polite"></small></h2>
-<div class="grid">
-{% for combo in combos %}
-<article id="combo-{{ combo.id|default:forloop.counter }}" data-cat="{{ combo.categoria }}" data-sub="{{ combo.subcategoria }}"
- data-text="{{ combo.nombre }} {{ combo.descripcion }} {{ combo.categoria }} {{ combo.subcategoria }}"
- class="combo {% if combo.oferta %}oferta{% endif %} {% if combo.destacado %}destacado{% endif %}">
+<div class="detail">
+<section class="gallery">
 <div class="photo">
-{% if combo.imagen %}<img loading="lazy" src="{{ combo.imagen }}" alt="{{ combo.nombre }}">{% else %}<i>El Colibrí</i>{% endif %}
-<div class="tags">{% if combo.oferta %}<b>Oferta</b>{% endif %}{% if combo.destacado %}<b class="star">★ Destacado</b>{% endif %}</div>
+{% if producto.imagenes %}
+<img id="principal" src="{{ producto.imagenes.0 }}" alt="{{ producto.nombre }}">
+{% else %}<i>El Colibrí</i>{% endif %}
+<div class="tags">{% if producto.oferta %}<b>Oferta</b>{% endif %}{% if producto.destacado %}<b class="star">★ Destacado</b>{% endif %}</div>
 </div>
-<div class="body">
-<h3>{{ combo.nombre }}</h3><p>{{ combo.descripcion|truncatechars:90 }}</p>
-{% if combo.items %}<ul>{% for item in combo.items %}<li>{{ item.cantidad }} × {{ item.nombre }}</li>{% endfor %}</ul>{% endif %}
-<strong>${{ combo.precio|floatformat:"-2" }}</strong>
-<div class="actions"><a class="btn" href="{{ combo.wsp }}" target="_blank" rel="noopener">Consultar ↗</a></div>
+{% if producto.imagenes|length > 1 %}
+<div class="thumbs">
+{% for imagen in producto.imagenes %}
+<button aria-label="Ver imagen {{ forloop.counter }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ imagen }}" alt="Imagen de {{ producto.nombre }}"></button>
+{% endfor %}
 </div>
-</article>
-{% empty %}<p>Todavía no hay productos cargados.</p>{% endfor %}
-</div></section>
-{% endif %}</main>
+{% endif %}
+</section>
+<section class="info">
+<small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
+<h1>{{ producto.nombre }}</h1>
+<p>{{ producto.descripcion|linebreaksbr }}</p>
+<strong>${{ producto.precio|floatformat:"-2" }}</strong>
+{% if producto.escalones %}
+<h3>Precios por cantidad</h3>
+<p>Precio por unidad según la cantidad que lleves.</p>
+<ul>{% for escalon in producto.escalones %}<li class="row"><span>{{ escalon.cantidad_minima }}+ unidades</span><em>${{ escalon.precio_unitario|floatformat:"-2" }} c/u</em></li>{% endfor %}</ul>
+{% endif %}
+{% if producto.variantes %}
+<h3>Variantes disponibles</h3>
+<div>{% for variante in producto.variantes %}<span class="variant">{{ variante.nombre }}{% if variante.precio_extra > 0 %} (+${{ variante.precio_extra|floatformat:"-2" }}){% endif %}</span>{% endfor %}</div>
+{% endif %}
+<a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+</section>
+</div>
+</main>
 <footer><div class="wrap">© {% now "Y" %} El Colibrí · Villa Carlos Paz, Córdoba <a href="tel:+543541212281">3541 212281</a></div></footer>
 <script>const all = selector => [...document.querySelectorAll(selector)];
 const one = selector => document.querySelector(selector);
@@ -231,7 +196,6 @@ const pressed = (selector, current) => all(selector).forEach(el =>
 
 all('img').forEach(img => {
   function fallback() {
-    if (img.matches('.banner')) return;
     img.hidden = true;
     if (img.closest('.photo')) img.parentElement.insertAdjacentHTML('afterbegin','<i>El Colibrí</i>');
   }
@@ -245,58 +209,4 @@ all('.thumbs button').forEach(btn => btn.onclick = () => {
   main.src = btn.querySelector('img').src;
   pressed('.thumbs button',btn);
 });
-
-if (one('#search')) {
-  const search = one('#search'), select = one('select');
-  const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  let mode = '';
-  function filter() {
-    const terms = clean(search.value).split(/\s+/);
-    const sub = select.selectedOptions[0].dataset.sub;
-    let total = 0;
-    for (const section of all('.listing')) {
-      let count = 0;
-      for (const card of section.querySelectorAll('article')) {
-        const data = card.dataset;
-        card.hidden = !!((select.value && data.cat !== select.value) ||
-          (sub && data.sub !== sub) || (mode && !card.classList.contains(mode)) ||
-          !terms.every(term => clean(data.text).includes(term)));
-        if (!card.hidden) count++;
-      }
-      section.hidden = !count;
-      section.querySelector('h2 small').textContent = '(' + count + ')';
-      total += count;
-    }
-    one('#empty').hidden = total > 0;
-  }
-  search.oninput = select.onchange = filter;
-  all('[data-mode]').forEach(btn => btn.onclick = () => {
-    mode = btn.dataset.mode;
-    if (!mode || mode === 'combo') select.selectedIndex = 0;
-    pressed('[data-mode]',btn);
-    filter();
-  });
-  select.onchange = () => {
-    if (mode === 'combo') { mode = ''; pressed('[data-mode]',one('[data-mode]')); }
-    filter();
-  };
-  one('#empty button').onclick = () => { search.value = ''; one('[data-mode]').click(); };
-  filter();
-  let index = 0;
-  const banners = [];
-  function show(step) {
-    index = (index + step + banners.length) % banners.length;
-    banners.forEach((img,i) => img.hidden = i !== index);
-    one('.intro svg').style.display = 'none';
-    one('.controls').hidden = banners.length < 2;
-    one('.controls span').textContent = (index+1)+' / '+banners.length;
-  }
-  function refresh() {
-    banners.splice(0,banners.length,...all('.banner').filter(img => img.naturalWidth));
-    if (banners.length) show(0);
-  }
-  all('.banner').forEach(img => img.onload = refresh);
-  all('.controls button').forEach((btn,i) => btn.onclick = () => show(i ? 1 : -1));
-  refresh();
-}
 </script></body></html>

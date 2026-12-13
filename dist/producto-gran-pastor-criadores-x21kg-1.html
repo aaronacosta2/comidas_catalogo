@@ -1,78 +1,199 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-AR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GRAN PASTOR CRIADORES x21kg · El Colibrí</title>
-    <meta name="description" content="Gran Pastor Criadores es un alimento balanceado premium para perros, conocido por su excelente relación precio-calidad. Ofrece 24% de proteína, ácido…">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/catalogo.css">
-</head>
-<body class="pagina-detalle">
-
-<header class="detalle-header">
-    <a class="btn-volver" href="index.html">← Volver al catálogo</a>
-    <a class="logo" href="index.html">
-        <img src="static/img/logo.jpg" alt="El Colibrí">
-        <div>
-            <h2>El Colibrí</h2>
-            <p>Los mejores sabores</p>
-        </div>
-    </a>
-</header>
-
-<main class="detalle">
-
-    <div class="galeria">
-        
-            <img class="imagen-principal" id="img-principal"
-                 src="img/productos/producto-1.jpg"
-                 alt="GRAN PASTOR CRIADORES x21kg">
-            
-        
-    </div>
-
-    <div class="info">
-        <span class="badge">alimentos para perros · Perros adultos</span>
-        
-
-        <h1>GRAN PASTOR CRIADORES x21kg</h1>
-
-        <p class="descripcion">Gran Pastor Criadores es un alimento balanceado premium para perros, conocido por su excelente relación precio-calidad. Ofrece 24% de proteína, ácidos grasos Omega 3 y 6, y alta digestibilidad para una salud óptima. Se comercializa principalmente en bolsas de 21 kg, ideal para criadores o dueños de múltiples perros</p>
-
-        <p class="precio">$42000</p>
-
-        
-
-        
-
-        <div class="beneficios">
-            <p>🚚 Envíos coordinados por WhatsApp</p>
-            <p>💳 Transferencia y Mercado Pago</p>
-            <p>📦 Productos de calidad garantizada</p>
-            <p>😊 Atención personalizada</p>
-        </div>
-
-        <a class="btn btn-wsp grande" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+GRAN+PASTOR+CRIADORES+x21kg" target="_blank" rel="noopener">📲 Consultar por WhatsApp</a>
-    </div>
-
-</main>
-
-<footer>
-    <h3>🐦 El Colibrí</h3>
-    <p>📍 Villa Carlos Paz · Córdoba · Argentina</p>
-    <p>📲 WhatsApp: 3541 212281</p>
-</footer>
-
-<script>
-function cambiarImagen(miniatura) {
-    document.getElementById('img-principal').src = miniatura.dataset.src;
-    document.querySelectorAll('.miniaturas img').forEach(function (img) {
-        img.classList.remove('activa');
-    });
-    miniatura.classList.add('activa');
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAN PASTOR CRIADORES x21kg · El Colibrí</title>
+<meta name="description" content="Gran Pastor Criadores es un alimento balanceado premium para perros, conocido por su excelente relación precio-calidad. Ofrece 24% de proteína, ácido…">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#faf8f1;color:#123e36;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1200px,92%);margin:auto}
+header,article,.photo,label,button,select{background:white}
+header,nav,.row{border-bottom:1px solid #dedfd5}
+.bar,.brand,label,nav,.actions,.row,.thumbs,.controls,footer div{display:flex;align-items:center;gap:14px}
+.bar,.row,footer div{justify-content:space-between}
+.bar{padding:16px 0}
+a{text-decoration:none;color:inherit}
+.brand,h1,h2,.photo i{font:bold 34px/1.05 Georgia,serif;letter-spacing:-.04em}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:contain}
+label{width:min(45%,510px);padding:12px 18px;background:#f6f6f1;border-radius:32px}
+label svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+input,button,select{font:inherit;color:inherit;cursor:pointer}
+input{background:none;border:none;width:100%;outline:none;cursor:text}
+label:focus-within,:focus-visible{outline:3px solid #dd8241}
+.btn,button,select,.more,.back{font-weight:650;font-size:14px;padding:11px 18px;border-radius:30px;border:1px solid #d7ddd6;text-align:center}
+.btn,button[aria-pressed=true],nav button:hover{background:#104f40;color:white;border-color:transparent}
+.btn:hover{background:#08715a}
+.hero{margin:26px 0 0;position:relative;border-radius:26px;overflow:hidden}
+.intro{background:#ffdfba;display:flex;align-items:center;justify-content:space-between;padding:2% 8%}
+.intro svg{width:42%}
+h1{font-size:clamp(34px,5.8vw,82px);margin:14px 0}
+h1 i{color:#b53d28}
+.banner{width:100%;display:block}
+.controls{position:absolute;bottom:10px;right:12px;background:white;border-radius:32px;font-size:13px;gap:6px}
+.controls button{padding:8px 12px;border:0;font-size:18px}
+nav{padding:22px 0;flex-wrap:wrap;gap:8px}
+select{margin-right:auto;max-width:100%}
+h2{margin:34px 0 20px;font-size:40px}
+small{font:700 12px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;color:#52695e}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+article{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;border:1px solid #e8e6dc;transition:.2s}
+article:hover{box-shadow:0 10px 30px #163b3112;transform:translateY(-3px)}
+.photo{position:relative;display:grid;place-items:center;aspect-ratio:1.18;overflow:hidden;background:#f0efe7}
+.photo img{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
+.tags{position:absolute;top:10px;left:10px;display:flex;gap:4px;flex-wrap:wrap}
+b{background:#bc3928;color:white;padding:5px 10px;border-radius:24px;font-size:12px}
+.star{background:#ffe39e;color:#4c3912}
+.body{padding:18px;display:flex;flex-direction:column;flex:1}
+h3{margin:5px 0;font-size:19px;line-height:1.25}
+p,ul{margin:5px 0 16px;color:#52635d;font-size:14px}
+ul{padding-left:18px}
+strong{font-size:26px;letter-spacing:-.04em;margin-top:auto}
+.actions{margin-top:14px;gap:8px}
+.actions a{flex:auto;padding:10px 5px}
+.more:hover,.back:hover{background:#e4efe6}
+.combos .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.combo{flex-direction:row;background:#e3f0e6}
+.combo .photo{width:42%;aspect-ratio:auto;min-height:200px}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;margin:5% auto}
+.detail section{min-width:0}
+.detail .photo{border-radius:24px;aspect-ratio:1}
+.thumbs{flex-wrap:wrap;margin-top:16px}
+.thumbs button{padding:3px;border-radius:14px}
+.thumbs img{display:block;width:66px;height:66px;object-fit:contain;border-radius:11px;background:white}
+.info h1{font-size:clamp(36px,4vw,60px)}
+.info strong{font-size:34px}
+.info p{font-size:16px;margin:18px 0}
+.info h3{margin-top:26px}
+.row{padding:10px 0}
+em{font-style:normal;font-weight:bold}
+.variant{display:inline-block;padding:7px 14px;background:#e1ecdf;border-radius:15px;margin-top:6px}
+.info .btn{display:block;margin-top:26px;font-size:17px;padding:16px}
+footer{background:#123e36;color:white;padding:32px 0;margin-top:70px;font-size:14px}
+#empty{padding:30px 0}
+@media(max-width:1050px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.combos .grid{grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr))}
 }
-</script>
-</body>
-</html>
+@media(max-width:800px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bar{flex-wrap:wrap;gap:10px}
+.brand{font-size:25px;gap:7px}
+.brand img{width:36px;height:36px}
+label{order:3;width:100%}
+.detail{display:block}
+.info{margin-top:22px}
+}
+@media(max-width:600px){
+.wrap{width:94%}
+.bar{padding:10px 0}
+.btn,button,select,.more,.back{font-size:13px;padding:10px}
+.hero{margin-top:14px;border-radius:16px}
+.intro{padding:6% 4%}
+.intro small{font-size:8px}
+h1{font-size:8vw;margin:6px 0}
+h2{font-size:31px;margin:22px 0 14px}
+nav{padding:14px 0;gap:4px}
+nav button{flex:auto;padding:10px 4px;font-size:12px}
+select{width:100%;margin-bottom:5px}
+.body{padding:12px}
+article{border-radius:16px}
+h3{font-size:16px}
+small{font-size:10px}
+p,ul{font-size:13px}
+strong{font-size:21px}
+.actions,footer div{flex-direction:column;align-items:stretch}
+.actions{gap:4px;margin-top:6px}
+.more{border:0;text-decoration:underline}
+.tags{top:5px;left:5px}
+b{font-size:10px;padding:4px 6px}
+.controls{bottom:3px;right:3px}
+.controls button{padding:4px 9px}
+}
+@media(prefers-reduced-motion:reduce){article:hover{transform:none;transition:none}}
+
+body{background:#fff9f2;color:#321638}
+header,footer{background:#321638;color:white}
+label{color:#321638}
+.brand,h1,h2{font-family:system-ui;font-weight:950;letter-spacing:-.055em}
+.brand{font-size:clamp(22px,3vw,32px)}
+.bar .btn,.back{color:#321638;background:#ffdf58;border:none}
+.hero{background:#ffb9cd;display:grid;grid-template-columns:1fr 42%;align-items:center}
+.intro{display:contents}
+.copy{padding:7% 0 7% 9%}
+.copy small{color:#521d44}
+.copy h1{font-size:clamp(36px,5.6vw,78px);line-height:.98;margin:14px 0 24px}
+.copy i{font-family:Georgia;color:#932047}
+.copy a{display:inline-block;background:#321638;color:white;border-radius:40px;padding:12px 22px;font-weight:700}
+.intro svg{width:95%;margin:auto}
+.banner{padding:12px;border-radius:32px}
+.btn,nav button[aria-pressed=true],nav button:hover,.thumbs button[aria-pressed=true]{background:#502053}
+.btn:hover{background:#852655}
+nav{scroll-margin:12px}
+article{border:1px solid #eadde6;box-shadow:0 5px 0 #eedde6}
+.combo,.variant{background:#ffe5eb}
+strong{color:#9b174d}
+small,p,ul{color:#64546a}
+.star{background:#ffdf58}
+@media(max-width:600px){
+.copy{padding:20px 0 20px 12px}
+.copy h1{font-size:7.6vw;margin:8px 0 14px}
+.copy a{font-size:12px;padding:9px 12px}
+.copy small{font-size:7px}
+.banner{padding:3px;border-radius:12px}
+.controls{font-size:10px;gap:0}
+.controls button{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="static/img/logo.jpg" alt="">El Colibrí</a>
+<a class="back" href="index.html">← Volver al catálogo</a>
+<a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+cat%C3%A1logo" target="_blank" rel="noopener">WhatsApp ↗</a>
+</div></header>
+<main class="wrap">
+<div class="detail">
+<section class="gallery">
+<div class="photo">
+
+<img id="principal" src="img/productos/producto-1.jpg" alt="GRAN PASTOR CRIADORES x21kg">
+
+<div class="tags"><b class="star">★ Destacado</b></div>
+</div>
+
+</section>
+<section class="info">
+<small>alimentos para perros · Perros adultos</small>
+<h1>GRAN PASTOR CRIADORES x21kg</h1>
+<p>Gran Pastor Criadores es un alimento balanceado premium para perros, conocido por su excelente relación precio-calidad. Ofrece 24% de proteína, ácidos grasos Omega 3 y 6, y alta digestibilidad para una salud óptima. Se comercializa principalmente en bolsas de 21 kg, ideal para criadores o dueños de múltiples perros</p>
+<strong>$42000</strong>
+
+
+<a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+GRAN+PASTOR+CRIADORES+x21kg" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+</section>
+</div>
+</main>
+<footer><div class="wrap">© 2026 El Colibrí · Villa Carlos Paz, Córdoba <a href="tel:+543541212281">3541 212281</a></div></footer>
+<script>const all = selector => [...document.querySelectorAll(selector)];
+const one = selector => document.querySelector(selector);
+const pressed = (selector, current) => all(selector).forEach(el =>
+  el.setAttribute('aria-pressed', String(el === current)));
+
+all('img').forEach(img => {
+  function fallback() {
+    img.hidden = true;
+    if (img.closest('.photo')) img.parentElement.insertAdjacentHTML('afterbegin','<i>El Colibrí</i>');
+  }
+  if (img.complete && !img.naturalWidth) fallback();
+  else img.addEventListener('error', fallback, {once:true});
+});
+all('.thumbs button').forEach(btn => btn.onclick = () => {
+  const main = one('#principal');
+  main.parentElement.querySelector('i')?.remove();
+  main.hidden = false;
+  main.src = btn.querySelector('img').src;
+  pressed('.thumbs button',btn);
+});
+</script></body></html>
