@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Colibrí · Catálogo</title>
+    <meta name="description" content="Catálogo de productos y combos de El Colibrí. Villa Carlos Paz, Córdoba.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/catalogo.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="logo" href="index.html">
+        <img src="static/img/logo.jpg" alt="El Colibrí">
+        <div>
+            <h2>El Colibrí</h2>
+            <p>Los mejores sabores</p>
+        </div>
+    </a>
+
+    <div class="buscador">
+        <input type="search" id="buscador" placeholder="Buscar productos o combos..." autocomplete="off">
+    </div>
+
+    <a class="header-wsp" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+cat%C3%A1logo" target="_blank" rel="noopener">📲 WhatsApp</a>
+</header>
+
+<div class="hero">
+    <div class="slides">
+        <img src="static/img/banner1.jpg" alt="Banner 1">
+        <img src="static/img/banner2.jpg" alt="Banner 2">
+        <img src="static/img/banner3.jpg" alt="Banner 3">
+    </div>
+</div>
+
+
+
+<div class="catalogo">
+
+    <aside class="sidebar">
+        <h3>📂 Categorías</h3>
+        <button type="button" class="filtro activo" data-cat="" data-sub="">Todos</button>
+        
+        <div class="cat-grupo">
+            <button type="button" class="filtro cat" data-cat="Alimentos para perros adultos" data-sub="">Alimentos para perros adultos</button>
+            
+        </div>
+        
+        <div class="cat-grupo">
+            <button type="button" class="filtro cat" data-cat="alimentos para perros" data-sub="">alimentos para perros</button>
+            
+                <button type="button" class="filtro sub" data-cat="alimentos para perros" data-sub="Adultos Raza Pequeña">Adultos Raza Pequeña</button>
+            
+                <button type="button" class="filtro sub" data-cat="alimentos para perros" data-sub="Perros adultos">Perros adultos</button>
+            
+        </div>
+        
+    </aside>
+
+    <main class="productos">
+        <h2 class="seccion-titulo">🛍️ Productos</h2>
+
+        <div class="grid" id="grid-productos">
+            
+            <article class="card producto-card"
+                     data-nombre="gran pastor criadores x21kg gran pastor criadores es un alimento balanceado premium para perros, conocido por su excelente relación precio-calidad. ofrece 24% de proteína, ácidos grasos omega 3 y 6, y alta digestibilidad para una salud óptima. se comercializa principalmente en bolsas de 21 kg, ideal para criadores o dueños de múltiples perros"
+                     data-cat="alimentos para perros"
+                     data-sub="Perros adultos">
+                <div class="imagen-wrap">
+                    <a href="producto-gran-pastor-criadores-x21kg-1.html">
+                        
+                            <img src="img/productos/producto-1.jpg" alt="GRAN PASTOR CRIADORES x21kg" loading="lazy">
+                        
+                    </a>
+                    
+                    <span class="tag destacado">DESTACADO</span>
+                </div>
+                <div class="card-body">
+                    <span class="categoria">alimentos para perros · Perros adultos</span>
+                    <h3><a href="producto-gran-pastor-criadores-x21kg-1.html">GRAN PASTOR CRIADORES x21kg</a></h3>
+                    <p class="desc">Gran Pastor Criadores es un alimento balanceado premium para perros, conocido por su…</p>
+                    <p class="precio">$42000</p>
+                    <div class="acciones">
+                        <a class="btn btn-secundario" href="producto-gran-pastor-criadores-x21kg-1.html">Ver más</a>
+                        <a class="btn btn-wsp" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+GRAN+PASTOR+CRIADORES+x21kg" target="_blank" rel="noopener">Consultar</a>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="card producto-card"
+                     data-nombre="professional x 20kg profesional vet adulto (20 kg) es un alimento de segmento premium balanceado para perros adultos de razas medianas y grandes.
+sus 3 beneficios clave son:
+digestión óptima: con pulpa de remolacha y zeolita para heces firmes y con menos olor.
+pelo y piel: enriquecido con omega 3 y 6 para un pelaje brillante.
+mantenimiento muscular: aporta un nivel equilibrado de proteínas de origen animal (pollo y carne).
+es una opción ideal por su excelente relación calidad-precio en el formato de bolsa grande."
+                     data-cat="alimentos para perros"
+                     data-sub="Perros adultos">
+                <div class="imagen-wrap">
+                    <a href="producto-professional-x-20kg-2.html">
+                        
+                            <img src="img/productos/producto-2.webp" alt="PROFESSIONAL X 20KG" loading="lazy">
+                        
+                    </a>
+                    
+                    
+                </div>
+                <div class="card-body">
+                    <span class="categoria">alimentos para perros · Perros adultos</span>
+                    <h3><a href="producto-professional-x-20kg-2.html">PROFESSIONAL X 20KG</a></h3>
+                    <p class="desc">Profesional Vet Adulto (20 kg) es un alimento de segmento premium balanceado para pe…</p>
+                    <p class="precio">$33000</p>
+                    <div class="acciones">
+                        <a class="btn btn-secundario" href="producto-professional-x-20kg-2.html">Ver más</a>
+                        <a class="btn btn-wsp" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+PROFESSIONAL+X+20KG" target="_blank" rel="noopener">Consultar</a>
+                    </div>
+                </div>
+            </article>
+            
+        </div>
+
+        <p class="vacio" id="sin-resultados" hidden>No encontramos productos con ese filtro.</p>
+    </main>
+
+</div>
+
+<footer>
+    <h3>🐦 El Colibrí</h3>
+    <p>Los mejores sabores</p>
+    <p>📍 Villa Carlos Paz · Córdoba · Argentina</p>
+    <p>📲 WhatsApp: 3541 212281</p>
+    <p class="copyright">© 2026 El Colibrí · Catálogo</p>
+</footer>
+
+<a class="wsp-float" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+cat%C3%A1logo" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">💬</a>
+
+<script src="static/js/catalogo.js"></script>
+</body>
+</html>

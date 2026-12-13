@@ -84,3 +84,27 @@ class PriceTier(models.Model):
 
     def __str__(self):
         return f"{self.producto.nombre}: {self.cantidad_minima}+ = ${self.precio_unitario} c/u"
+
+
+class Combo(models.Model):
+    nombre = models.CharField(max_length=200)
+    descripcion = models.TextField(blank=True)
+    imagen = CloudinaryField('image', null=True, blank=True)
+    precio = models.DecimalField(max_digits=10, decimal_places=2)
+    destacado = models.BooleanField(default=False)
+    activo = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['nombre']
+
+    def __str__(self):
+        return self.nombre
+
+
+class ComboProducto(models.Model):
+    combo = models.ForeignKey(Combo, on_delete=models.CASCADE, related_name='items')
+    producto = models.ForeignKey(Producto, on_delete=models.CASCADE)
+    cantidad = models.PositiveIntegerField(default=1)
+
+    def __str__(self):
+        return f"{self.cantidad}x {self.producto.nombre} ({self.combo.nombre})"

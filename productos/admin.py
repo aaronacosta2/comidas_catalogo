@@ -8,6 +8,8 @@ from .models import (
     GrupoVariante,
     OpcionVariante,
     PriceTier,
+    Combo,
+    ComboProducto,
 )
 
 
@@ -25,6 +27,12 @@ class VarianteProductoInline(admin.TabularInline):
 class PriceTierInline(admin.TabularInline):
     model = PriceTier
     extra = 1
+
+
+class ComboProductoInline(admin.TabularInline):
+    model = ComboProducto
+    extra = 2
+    autocomplete_fields = ('producto',)
 
 
 class ProductoAdmin(admin.ModelAdmin):
@@ -46,10 +54,19 @@ class VarianteProductoAdmin(admin.ModelAdmin):
     search_fields = ('producto__nombre',)
 
 
+class ComboAdmin(admin.ModelAdmin):
+    inlines = [ComboProductoInline]
+    list_display = ('nombre', 'precio', 'destacado', 'activo')
+    list_filter = ('destacado', 'activo')
+    search_fields = ('nombre',)
+
+
 admin.site.register(Producto, ProductoAdmin)
 admin.site.register(Categoria)
 admin.site.register(SubCategoria)
 admin.site.register(ImagenProducto)
 admin.site.register(GrupoVariante)
 admin.site.register(OpcionVariante, OpcionVarianteAdmin)
-admin.site.register(VarianteProducto, VarianteProductoAdmin)    
+admin.site.register(VarianteProducto, VarianteProductoAdmin)
+admin.site.register(Combo, ComboAdmin)
+admin.site.register(ComboProducto)    

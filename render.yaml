@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: colibri-catalogo
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: ./dist

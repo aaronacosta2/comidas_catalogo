@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROFESSIONAL X 20KG · El Colibrí</title>
+    <meta name="description" content="Profesional Vet Adulto (20 kg) es un alimento de segmento premium balanceado para perros adultos de razas medianas y grandes.
+Sus 3 beneficios clave…">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/catalogo.css">
+</head>
+<body class="pagina-detalle">
+
+<header class="detalle-header">
+    <a class="btn-volver" href="index.html">← Volver al catálogo</a>
+    <a class="logo" href="index.html">
+        <img src="static/img/logo.jpg" alt="El Colibrí">
+        <div>
+            <h2>El Colibrí</h2>
+            <p>Los mejores sabores</p>
+        </div>
+    </a>
+</header>
+
+<main class="detalle">
+
+    <div class="galeria">
+        
+            <img class="imagen-principal" id="img-principal"
+                 src="img/productos/producto-2.webp"
+                 alt="PROFESSIONAL X 20KG">
+            
+        
+    </div>
+
+    <div class="info">
+        <span class="badge">alimentos para perros · Perros adultos</span>
+        
+
+        <h1>PROFESSIONAL X 20KG</h1>
+
+        <p class="descripcion">Profesional Vet Adulto (20 kg) es un alimento de segmento premium balanceado para perros adultos de razas medianas y grandes.<br>Sus 3 beneficios clave son:<br>Digestión Óptima: Con pulpa de remolacha y zeolita para heces firmes y con menos olor.<br>Pelo y Piel: Enriquecido con Omega 3 y 6 para un pelaje brillante.<br>Mantenimiento Muscular: Aporta un nivel equilibrado de proteínas de origen animal (pollo y carne).<br>Es una opción ideal por su excelente relación calidad-precio en el formato de bolsa grande.</p>
+
+        <p class="precio">$33000</p>
+
+        
+
+        
+
+        <div class="beneficios">
+            <p>🚚 Envíos coordinados por WhatsApp</p>
+            <p>💳 Transferencia y Mercado Pago</p>
+            <p>📦 Productos de calidad garantizada</p>
+            <p>😊 Atención personalizada</p>
+        </div>
+
+        <a class="btn btn-wsp grande" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+PROFESSIONAL+X+20KG" target="_blank" rel="noopener">📲 Consultar por WhatsApp</a>
+    </div>
+
+</main>
+
+<footer>
+    <h3>🐦 El Colibrí</h3>
+    <p>📍 Villa Carlos Paz · Córdoba · Argentina</p>
+    <p>📲 WhatsApp: 3541 212281</p>
+</footer>
+
+<script>
+function cambiarImagen(miniatura) {
+    document.getElementById('img-principal').src = miniatura.dataset.src;
+    document.querySelectorAll('.miniaturas img').forEach(function (img) {
+        img.classList.remove('activa');
+    });
+    miniatura.classList.add('activa');
+}
+</script>
+</body>
+</html>
