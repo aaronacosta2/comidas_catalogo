@@ -237,7 +237,7 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 <small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
 <h3><a href="{{ producto.archivo }}">{{ producto.nombre }}</a></h3>
 <p>{{ producto.descripcion|truncatechars:85 }}</p>
-<strong>${{ producto.precio|floatformat:"-2" }}</strong>
+<strong>{% if producto.variantes %}Desde {% endif %}${{ producto.precio|floatformat:"-2" }}</strong>
 <div class="actions"><a class="more" href="{{ producto.archivo }}">Ver más</a><a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>

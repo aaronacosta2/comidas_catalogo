@@ -138,12 +138,14 @@ class Command(BaseCommand):
 
         variantes = []
         for variante in producto.variantes.all():
-            nombre = " - ".join(
-                f"{opcion.grupo.nombre}: {opcion.nombre}"
-                for opcion in variante.opciones.all()
-            )
+            opciones = list(variante.opciones.all())
+            nombre = " - ".join(opcion.nombre for opcion in opciones) or "Variante"
             variantes.append(
-                {"nombre": nombre, "precio_extra": variante.precio_extra}
+                {
+                    "nombre": nombre,
+                    "precio_extra": variante.precio_extra,
+                    "precio": producto.precio + variante.precio_extra,
+                }
             )
 
         escalones = [

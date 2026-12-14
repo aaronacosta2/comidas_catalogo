@@ -230,14 +230,14 @@ Tu navegador no soporta video MP4.
 <small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
 {% if producto.oferta %}<b>Oferta</b>{% endif %}
 <h1>{{ producto.nombre }}</h1>
-<strong>${{ producto.precio|floatformat:"-2" }}</strong>
+<strong>{% if producto.variantes %}Desde {% endif %}${{ producto.precio|floatformat:"-2" }}</strong>
 <p>{{ producto.descripcion|linebreaksbr }}</p>
 {% if producto.escalones %}
 <h3>Precios por cantidad</h3>
 {% for e in producto.escalones %}<div class="row">{{ e.cantidad_minima }}+ unidades <em>${{ e.precio_unitario|floatformat:"-2" }} c/u</em></div>{% endfor %}
 {% endif %}
-{% if producto.variantes %}<h3>Variantes disponibles</h3>
-{% for v in producto.variantes %}<span class="variant">{{ v.nombre }}{% if v.precio_extra > 0 %} (+${{ v.precio_extra|floatformat:"-2" }}){% endif %}</span>{% endfor %}{% endif %}
+{% if producto.variantes %}<h3>Variedades</h3>
+{% for v in producto.variantes %}<div class="row"><span>{{ v.nombre }}</span><em>${{ v.precio|floatformat:"-2" }}</em></div>{% endfor %}{% endif %}
 <a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
 <p>Envíos y forma de pago se coordinan por WhatsApp.</p>
 </section></div>
