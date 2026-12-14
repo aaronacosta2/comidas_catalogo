@@ -12,6 +12,7 @@ Este proyecto usa Django **solo como panel de administración**. El catálogo p�
 
 2. Entrar a <http://127.0.0.1:8000/admin/>.
    - **Productos** → alta/edición de productos, categorías, subcategorías, variantes y precios por cantidad.
+     En el campo **Video MP4** podés adjuntar un `.mp4`; se guarda en `media/video/` y aparece en la página de detalle.
    - **Combos** → nombre, descripción, imagen, precio y los productos que incluye (con cantidad).
 
 ## ¿Cómo generar el sitio estático?
@@ -27,6 +28,7 @@ El comando:
 - genera `dist/index.html` con todos los productos y combos;
 - genera una página de detalle por producto en `dist/` (`producto-<nombre>-<id>.html`);
 - copia las imágenes locales de `media/` o las descarga de Cloudinary;
+- copia los videos de `media/video/` a `dist/video/` y los muestra con reproductor en el detalle del producto;
 - deja el buscador y el filtro por categoría funcionando del lado del cliente.
 
 Al terminar, subís el contenido de `dist/` a Netlify, GitHub Pages, Vercel o cualquier hosting estático.
@@ -75,15 +77,10 @@ python manage.py build_static --sin-imagenes
 
 ## Configuración
 
-- La base de datos se lee de `DATABASE_URL` (archivo `.env`).
-- Para probar el generador con el SQLite local:
-
-  ```powershell
-  $env:DATABASE_URL='sqlite:///db.sqlite3'
-  python manage.py build_static
-  ```
-
+- La base de datos se lee de `DATABASE_URL` (archivo `.env`). En esta máquina quedó en `sqlite:///db.sqlite3`, así que los comandos se corren sin prefijos.
+- Si se restablece Supabase, actualizá `DATABASE_URL` en `.env` (la configuración anterior quedó respaldada fuera del repo).
 - Las imágenes se buscan primero en `media/`. Si no están, y hay credenciales de Cloudinary (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`), se descargan desde la nube.
+- Los videos **no** pasan por Cloudinary: se suben desde el admin y se guardan en `media/video/`.
 
 ## WhatsApp
 

@@ -1,5 +1,18 @@
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage
 from django.db import models
+from django.utils.deconstruct import deconstructible
 from cloudinary.models import CloudinaryField
+
+
+@deconstructible
+class VideoStorage(FileSystemStorage):
+    """Guarda los videos en media/video/ sin pasar por Cloudinary."""
+    pass
+
+
+def video_storage():
+    return VideoStorage(location=settings.MEDIA_ROOT, base_url=settings.MEDIA_URL)
 
 
 class Categoria(models.Model):
@@ -24,6 +37,9 @@ class Producto(models.Model):
     precio = models.DecimalField(max_digits=10, decimal_places=2)
     descripcion = models.TextField()
     imagen = CloudinaryField('image', null=True, blank=True)
+    video = models.FileField(
+        'Video MP4', upload_to='video/', storage=video_storage, blank=True
+    )
     destacado = models.BooleanField(default=False)
     oferta = models.BooleanField(default=False)
     stock = models.PositiveIntegerField(default=0, blank=True)

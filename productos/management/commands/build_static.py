@@ -32,6 +32,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.out = Path(settings.BASE_DIR) / options["output"]
         self.img_dir = self.out / "img"
+        self.video_dir = self.out / "video"
         self.descargar_remotas = not options["sin_imagenes"]
 
         if self.out.exists():
@@ -39,6 +40,7 @@ class Command(BaseCommand):
 
         (self.img_dir / "productos").mkdir(parents=True)
         (self.img_dir / "combos").mkdir(parents=True)
+        self.video_dir.mkdir(parents=True)
 
         origen_static = Path(settings.BASE_DIR) / "static"
         if origen_static.exists():
@@ -168,6 +170,7 @@ class Command(BaseCommand):
             "destacado": producto.destacado,
             "imagen": imagenes[0] if imagenes else None,
             "imagenes": imagenes,
+            "video": self._guardar_video(producto.video),
             "variantes": variantes,
             "escalones": escalones,
             "archivo": archivo,
@@ -253,6 +256,23 @@ class Command(BaseCommand):
         except Exception as error:
             self.stderr.write(f"  ! No se pudo descargar {url}: {error}")
             return None
+
+    def _guardar_video(self, campo):
+        """Copia un video subido desde el admin a dist/video/. Devuelve su ruta relativa."""
+        nombre = getattr(campo, "name", None)
+        if not nombre:
+            return None
+        origen = Path(settings.MEDIA_ROOT) / nombre
+        if not origen.is_file():
+            self.stderr.write(f"  ! No se encontró el video {origen}")
+            return None
+        destino = self.video_dir / Path(nombre).name
+        try:
+            shutil.copyfile(origen, destino)
+        except OSError as error:
+            self.stderr.write(f"  ! No se pudo copiar {origen}: {error}")
+            return None
+        return destino.relative_to(self.out).as_posix()
 
     @staticmethod
     def _buscar_archivo_local(nombre):

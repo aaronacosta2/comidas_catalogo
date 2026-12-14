@@ -62,6 +62,8 @@ strong{font-size:26px;letter-spacing:-.04em;margin-top:auto}
 .thumbs{flex-wrap:wrap;margin-top:16px}
 .thumbs button{padding:3px;border-radius:14px}
 .thumbs img{display:block;width:66px;height:66px;object-fit:contain;border-radius:11px;background:white}
+.video-producto{display:block;width:100%;margin-top:16px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#000}
+.video-label{margin:18px 0 0;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#187580}
 .info h1{font-size:clamp(36px,4vw,60px)}
 .info strong{font-size:34px}
 .info p{font-size:16px;margin:18px 0}
@@ -213,6 +215,13 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 
 </div>
 
+
+<p class="video-label">Video del producto</p>
+<video class="video-producto" controls preload="metadata" playsinline poster="img/productos/producto-8.jpg">
+<source src="video/pizza-margherita-demo.mp4" type="video/mp4">
+Tu navegador no soporta video MP4.
+</video>
+
 </section>
 <section class="info">
 <small>pizzas · Tradicionales</small>
@@ -223,7 +232,7 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 
 
 <a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Pizza+Margherita" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-<p>Envíos coordinados por WhatsApp<br>Pago por transferencia o Mercado Pago</p>
+<p>Envíos y forma de pago se coordinan por WhatsApp.</p>
 </section></div>
 </main>
 <footer><div class="wrap">© 2026 El Colibrí · Villa Carlos Paz, Córdoba <a href="tel:+543541212281">3541 212281</a></div></footer>

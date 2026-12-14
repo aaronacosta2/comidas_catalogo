@@ -37,7 +37,11 @@ class ComboProductoInline(admin.TabularInline):
 
 class ProductoAdmin(admin.ModelAdmin):
     inlines = [ImagenProductoInline, VarianteProductoInline, PriceTierInline]
-    list_display = ('nombre', 'precio', 'destacado', 'oferta', 'stock')
+    list_display = ('nombre', 'precio', 'destacado', 'oferta', 'tiene_video', 'stock')
+
+    @admin.display(boolean=True, description="Video")
+    def tiene_video(self, obj):
+        return bool(obj.video)
     list_filter = ('categoria', 'subcategoria', 'destacado', 'oferta')
     search_fields = ('nombre',)
 
