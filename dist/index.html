@@ -56,6 +56,7 @@ strong{font-size:26px;letter-spacing:-.04em;margin-top:auto}
 .combos .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .combo{flex-direction:row;background:#e3f0e6}
 .combo .photo{width:42%;aspect-ratio:auto;min-height:200px}
+.combo-detalle{white-space:normal;line-height:1.55;font-size:13px}
 .detail{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;margin:5% auto}
 .detail section{min-width:0}
 .detail .photo{border-radius:24px;aspect-ratio:1}
@@ -213,67 +214,150 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 
 <optgroup label="Empanadas">
 <option value="Empanadas">Empanadas</option>
-<option value="Empanadas" data-sub="Empanadas de carne">↳ Empanadas de carne</option><option value="Empanadas" data-sub="Clásicas">↳ Clásicas</option><option value="Empanadas" data-sub="Especiales">↳ Especiales</option>
+<option value="Empanadas" data-sub="Comunes">↳ Comunes</option><option value="Empanadas" data-sub="Copetín">↳ Copetín</option>
 </optgroup>
-<optgroup label="pizzas">
-<option value="pizzas">pizzas</option>
-<option value="pizzas" data-sub="Tradicionales">↳ Tradicionales</option>
+<optgroup label="Pizzas">
+<option value="Pizzas">Pizzas</option>
+<option value="Pizzas" data-sub="Mozzarella">↳ Mozzarella</option><option value="Pizzas" data-sub="Especial">↳ Especial</option>
+</optgroup>
+<optgroup label="Sándwiches">
+<option value="Sándwiches">Sándwiches</option>
+<option value="Sándwiches" data-sub="Miga">↳ Miga</option>
 </optgroup></select>
 <button data-mode="" aria-pressed="true">Todos</button>
 <button data-mode="oferta">Ofertas</button>
 <button data-mode="destacado">Destacados</button>
-
+<button data-mode="combo">Combos</button>
 </nav>
 <p hidden id="empty" role="status">No encontramos resultados. <button>Limpiar filtros</button></p>
 <section class="listing productos">
 <h2>Productos <small aria-live="polite"></small></h2>
 <div class="grid">
 
-<article id="producto-1" data-cat="Empanadas" data-sub="Clásicas"
- data-text="Empanadas de carne Deliciosas empanadas con un relleno abundante y jugoso de carne, cebolla y una combinación de condimentos que les aporta ese irresistible sabor casero. Envueltas en una masa suave y dorada, ideales para compartir en cualquier momento. Empanadas Clásicas"
- class="producto  destacado">
-<a href="producto-empanadas-de-carne-6.html" class="photo">
-<img loading="lazy" src="img/productos/producto-6.jpg" alt="Empanadas de carne">
-<div class="tags"><b class="star">★ Destacado</b></div>
+<article id="producto-1" data-cat="Empanadas" data-sub="Comunes"
+ data-text="Empanadas comunes Docena de empanadas comunes, con relleno abundante y masa dorada. Consultá sabores y disponibilidad por WhatsApp. Empanadas Comunes"
+ class="producto  ">
+<a href="producto-empanadas-comunes-9.html" class="photo">
+<i>El Colibrí</i>
+<div class="tags"></div>
 </a>
 <div class="body">
-<small>Empanadas · Clásicas</small>
-<h3><a href="producto-empanadas-de-carne-6.html">Empanadas de carne</a></h3>
-<p>Deliciosas empanadas con un relleno abundante y jugoso de carne, cebolla y una combi…</p>
-<strong>$5000</strong>
-<div class="actions"><a class="more" href="producto-empanadas-de-carne-6.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Empanadas+de+carne" target="_blank" rel="noopener">Consultar</a></div>
+<small>Empanadas · Comunes</small>
+<h3><a href="producto-empanadas-comunes-9.html">Empanadas comunes</a></h3>
+<p>Docena de empanadas comunes, con relleno abundante y masa dorada. Consultá sabores y…</p>
+<strong>$10000</strong>
+<div class="actions"><a class="more" href="producto-empanadas-comunes-9.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Empanadas+comunes" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 
-<article id="producto-2" data-cat="Empanadas" data-sub="Especiales"
- data-text="Empanadas de jamón y queso Masa dorada rellena de jamón y queso, ideal para compartir en cualquier momento. Empanadas Especiales"
- class="producto oferta ">
-<a href="producto-empanadas-de-jamon-y-queso-7.html" class="photo">
-<img loading="lazy" src="img/productos/producto-7.jpg" alt="Empanadas de jamón y queso">
-<div class="tags"><b>Oferta</b></div>
+<article id="producto-2" data-cat="Empanadas" data-sub="Copetín"
+ data-text="Empanadas de copetín Docena de empanadas de copetín, ideales para eventos y reuniones. Consultá sabores por WhatsApp. Empanadas Copetín"
+ class="producto  ">
+<a href="producto-empanadas-de-copetin-10.html" class="photo">
+<i>El Colibrí</i>
+<div class="tags"></div>
 </a>
 <div class="body">
-<small>Empanadas · Especiales</small>
-<h3><a href="producto-empanadas-de-jamon-y-queso-7.html">Empanadas de jamón y queso</a></h3>
-<p>Masa dorada rellena de jamón y queso, ideal para compartir en cualquier momento.</p>
+<small>Empanadas · Copetín</small>
+<h3><a href="producto-empanadas-de-copetin-10.html">Empanadas de copetín</a></h3>
+<p>Docena de empanadas de copetín, ideales para eventos y reuniones. Consultá sabores p…</p>
+<strong>$6000</strong>
+<div class="actions"><a class="more" href="producto-empanadas-de-copetin-10.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Empanadas+de+copet%C3%ADn" target="_blank" rel="noopener">Consultar</a></div>
+</div>
+</article>
+
+<article id="producto-3" data-cat="Pizzas" data-sub="Mozzarella"
+ data-text="Pizza Mozzarella Pizza de mozzarella, clásica y rendidora. Precio por unidad. Pizzas Mozzarella"
+ class="producto  ">
+<a href="producto-pizza-mozzarella-11.html" class="photo">
+<i>El Colibrí</i>
+<div class="tags"></div>
+</a>
+<div class="body">
+<small>Pizzas · Mozzarella</small>
+<h3><a href="producto-pizza-mozzarella-11.html">Pizza Mozzarella</a></h3>
+<p>Pizza de mozzarella, clásica y rendidora. Precio por unidad.</p>
 <strong>$5500</strong>
-<div class="actions"><a class="more" href="producto-empanadas-de-jamon-y-queso-7.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Empanadas+de+jam%C3%B3n+y+queso" target="_blank" rel="noopener">Consultar</a></div>
+<div class="actions"><a class="more" href="producto-pizza-mozzarella-11.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Pizza+Mozzarella" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 
-<article id="producto-3" data-cat="pizzas" data-sub="Tradicionales"
- data-text="Pizza Margherita Pizza clásica con salsa de tomate, mozzarella y albahaca. Lista para coordinar por WhatsApp. pizzas Tradicionales"
- class="producto  destacado">
-<a href="producto-pizza-margherita-8.html" class="photo">
-<img loading="lazy" src="img/productos/producto-8.jpg" alt="Pizza Margherita">
-<div class="tags"><b class="star">★ Destacado</b></div>
+<article id="producto-4" data-cat="Pizzas" data-sub="Especial"
+ data-text="Pizza especial Pizza especial con toppings a elección. Precio por unidad. Pizzas Especial"
+ class="producto  ">
+<a href="producto-pizza-especial-12.html" class="photo">
+<i>El Colibrí</i>
+<div class="tags"></div>
 </a>
 <div class="body">
-<small>pizzas · Tradicionales</small>
-<h3><a href="producto-pizza-margherita-8.html">Pizza Margherita</a></h3>
-<p>Pizza clásica con salsa de tomate, mozzarella y albahaca. Lista para coordinar por W…</p>
-<strong>$8000</strong>
-<div class="actions"><a class="more" href="producto-pizza-margherita-8.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Pizza+Margherita" target="_blank" rel="noopener">Consultar</a></div>
+<small>Pizzas · Especial</small>
+<h3><a href="producto-pizza-especial-12.html">Pizza especial</a></h3>
+<p>Pizza especial con toppings a elección. Precio por unidad.</p>
+<strong>$7500</strong>
+<div class="actions"><a class="more" href="producto-pizza-especial-12.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Pizza+especial" target="_blank" rel="noopener">Consultar</a></div>
+</div>
+</article>
+
+<article id="producto-5" data-cat="Sándwiches" data-sub="Miga"
+ data-text="Sándwich de miga Docena de sándwiches de miga. Se pueden cortar en copetín. Consultá variedades por WhatsApp. Sándwiches Miga"
+ class="producto  ">
+<a href="producto-sandwich-de-miga-13.html" class="photo">
+<i>El Colibrí</i>
+<div class="tags"></div>
+</a>
+<div class="body">
+<small>Sándwiches · Miga</small>
+<h3><a href="producto-sandwich-de-miga-13.html">Sándwich de miga</a></h3>
+<p>Docena de sándwiches de miga. Se pueden cortar en copetín. Consultá variedades por W…</p>
+<strong>$18000</strong>
+<div class="actions"><a class="more" href="producto-sandwich-de-miga-13.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+S%C3%A1ndwich+de+miga" target="_blank" rel="noopener">Consultar</a></div>
+</div>
+</article>
+
+</div></section>
+<section class="listing combos">
+<h2>Combos <small aria-live="polite"></small></h2>
+<div class="grid">
+
+<article id="combo-4" data-cat="" data-sub=""
+ data-text="Combo 20 personas Incluye:
+• 4 pizzas mozzarella.
+• 4 docenas de empanadas comunes (o 7 docenas de copetín).
+• 20 sándwiches de carne con lechuga y tomate.
+• 20 sándwiches de jamón y queso o surtidos a elección (jamón y queso, jamón crudo y queso, salame y queso y verduras).
+• 3 mayonesas saborizadas.
+Por persona: $3.750.  "
+ class="combo  destacado">
+<div class="photo">
+<i>El Colibrí</i>
+<div class="tags"><b class="star">★ Destacado</b></div>
+</div>
+<div class="body">
+<h3>Combo 20 personas</h3><p class="combo-detalle">Incluye:<br>• 4 pizzas mozzarella.<br>• 4 docenas de empanadas comunes (o 7 docenas de copetín).<br>• 20 sándwiches de carne con lechuga y tomate.<br>• 20 sándwiches de jamón y queso o surtidos a elección (jamón y queso, jamón crudo y queso, salame y queso y verduras).<br>• 3 mayonesas saborizadas.<br>Por persona: $3.750.</p>
+
+<strong>$75000</strong>
+<div class="actions"><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+combo+Combo+20+personas" target="_blank" rel="noopener">Consultar</a></div>
+</div>
+</article>
+
+<article id="combo-5" data-cat="" data-sub=""
+ data-text="Combo 30 personas Incluye:
+• 5 pizzas mozzarella.
+• 6 docenas de empanadas comunes (o 11 docenas de copetín).
+• 30 sándwiches de carne con lechuga y tomate.
+• 30 sándwiches de jamón y queso o surtidos a elección (salame y queso, jamón crudo y queso y verduras).
+• 4 mayonesas saborizadas.
+Por persona: $3.166,67 aprox.  "
+ class="combo  destacado">
+<div class="photo">
+<i>El Colibrí</i>
+<div class="tags"><b class="star">★ Destacado</b></div>
+</div>
+<div class="body">
+<h3>Combo 30 personas</h3><p class="combo-detalle">Incluye:<br>• 5 pizzas mozzarella.<br>• 6 docenas de empanadas comunes (o 11 docenas de copetín).<br>• 30 sándwiches de carne con lechuga y tomate.<br>• 30 sándwiches de jamón y queso o surtidos a elección (salame y queso, jamón crudo y queso y verduras).<br>• 4 mayonesas saborizadas.<br>Por persona: $3.166,67 aprox.</p>
+
+<strong>$95000</strong>
+<div class="actions"><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+combo+Combo+30+personas" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 

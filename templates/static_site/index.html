@@ -56,6 +56,7 @@ strong{font-size:26px;letter-spacing:-.04em;margin-top:auto}
 .combos .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .combo{flex-direction:row;background:#e3f0e6}
 .combo .photo{width:42%;aspect-ratio:auto;min-height:200px}
+.combo-detalle{white-space:normal;line-height:1.55;font-size:13px}
 .detail{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;margin:5% auto}
 .detail section{min-width:0}
 .detail .photo{border-radius:24px;aspect-ratio:1}
@@ -254,7 +255,7 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 <div class="tags">{% if combo.oferta %}<b>Oferta</b>{% endif %}{% if combo.destacado %}<b class="star">★ Destacado</b>{% endif %}</div>
 </div>
 <div class="body">
-<h3>{{ combo.nombre }}</h3><p>{{ combo.descripcion|truncatechars:90 }}</p>
+<h3>{{ combo.nombre }}</h3><p class="combo-detalle">{{ combo.descripcion|linebreaksbr }}</p>
 {% if combo.items %}<ul>{% for item in combo.items %}<li>{{ item.cantidad }} × {{ item.nombre }}</li>{% endfor %}</ul>{% endif %}
 <strong>${{ combo.precio|floatformat:"-2" }}</strong>
 <div class="actions"><a class="btn" href="{{ combo.wsp }}" target="_blank" rel="noopener">Consultar</a></div>
