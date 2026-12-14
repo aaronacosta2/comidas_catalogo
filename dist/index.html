@@ -210,7 +210,15 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 
 <nav id="catalogo" aria-label="Categorías">
 <select aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>
-</select>
+
+<optgroup label="Empanadas">
+<option value="Empanadas">Empanadas</option>
+<option value="Empanadas" data-sub="Empanadas de carne">↳ Empanadas de carne</option>
+</optgroup>
+<optgroup label="pizzas">
+<option value="pizzas">pizzas</option>
+
+</optgroup></select>
 <button data-mode="" aria-pressed="true">Todos</button>
 <button data-mode="oferta">Ofertas</button>
 <button data-mode="destacado">Destacados</button>
@@ -220,7 +228,23 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 <section class="listing productos">
 <h2>Productos <small aria-live="polite"></small></h2>
 <div class="grid">
-<p>Todavía no hay productos cargados.</p>
+
+<article id="producto-1" data-cat="Empanadas" data-sub=""
+ data-text="Empanadas de carne Deliciosas empanadas con un relleno abundante y jugoso de carne, cebolla y una combinación de condimentos que les aporta ese irresistible sabor casero. Envueltas en una masa suave y dorada, ideales para compartir en cualquier momento. Empanadas "
+ class="producto  ">
+<a href="producto-empanadas-de-carne-6.html" class="photo">
+<i>El Colibrí</i>
+<div class="tags"></div>
+</a>
+<div class="body">
+<small>Empanadas</small>
+<h3><a href="producto-empanadas-de-carne-6.html">Empanadas de carne</a></h3>
+<p>Deliciosas empanadas con un relleno abundante y jugoso de carne, cebolla y una combi…</p>
+<strong>$5000</strong>
+<div class="actions"><a class="more" href="producto-empanadas-de-carne-6.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Empanadas+de+carne" target="_blank" rel="noopener">Consultar</a></div>
+</div>
+</article>
+
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 El Colibrí · Villa Carlos Paz, Córdoba <a href="tel:+543541212281">3541 212281</a></div></footer>
