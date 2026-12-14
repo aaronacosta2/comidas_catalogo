@@ -3,273 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f6b57">
 <title>Catálogo · El Colibrí</title>
-<meta name="description" content="Productos y combos de El Colibrí en Villa Carlos Paz, Córdoba.">
-<style>*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:#faf8f1;color:#123e36;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{width:min(1200px,92%);margin:auto}
-header,article,.photo,label,button,select{background:white}
-header,nav,.row{border-bottom:1px solid #dedfd5}
-.bar,.brand,label,nav,.actions,.row,.thumbs,.controls,footer div{display:flex;align-items:center;gap:14px}
-.bar,.row,footer div{justify-content:space-between}
-.bar{padding:16px 0}
-a{text-decoration:none;color:inherit}
-.brand,h1,h2,.photo i{font:bold 34px/1.05 Georgia,serif;letter-spacing:-.04em}
-.brand img{width:52px;height:52px;border-radius:50%;object-fit:contain}
-label{width:min(45%,510px);padding:12px 18px;background:#f6f6f1;border-radius:32px}
-label svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
-input,button,select{font:inherit;color:inherit;cursor:pointer}
-input{background:none;border:none;width:100%;outline:none;cursor:text}
-label:focus-within,:focus-visible{outline:3px solid #dd8241}
-.btn,button,select,.more,.back{font-weight:650;font-size:14px;padding:11px 18px;border-radius:30px;border:1px solid #d7ddd6;text-align:center}
-.btn,button[aria-pressed=true],nav button:hover{background:#104f40;color:white;border-color:transparent}
-.btn:hover{background:#08715a}
-.hero{margin:26px 0 0;position:relative;border-radius:26px;overflow:hidden}
-.intro{background:#ffdfba;display:flex;align-items:center;justify-content:space-between;padding:2% 8%}
-.intro svg{width:42%}
-h1{font-size:clamp(34px,5.8vw,82px);margin:14px 0}
-h1 i{color:#b53d28}
-.banner{width:100%;display:block}
-.controls{position:absolute;bottom:10px;right:12px;background:white;border-radius:32px;font-size:13px;gap:6px}
-.controls button{padding:8px 12px;border:0;font-size:18px}
-nav{padding:22px 0;flex-wrap:wrap;gap:8px}
-select{margin-right:auto;max-width:100%}
-h2{margin:34px 0 20px;font-size:40px}
-small{font:700 12px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;color:#52695e}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-article{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;border:1px solid #e8e6dc;transition:.2s}
-article:hover{box-shadow:0 10px 30px #163b3112;transform:translateY(-3px)}
-.photo{position:relative;display:grid;place-items:center;aspect-ratio:1.18;overflow:hidden;background:#f0efe7}
-.photo img{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
-.tags{position:absolute;top:10px;left:10px;display:flex;gap:4px;flex-wrap:wrap}
-b{background:#bc3928;color:white;padding:5px 10px;border-radius:24px;font-size:12px}
-.star{background:#ffe39e;color:#4c3912}
-.body{padding:18px;display:flex;flex-direction:column;flex:1}
-h3{margin:5px 0;font-size:19px;line-height:1.25}
-p,ul{margin:5px 0 16px;color:#52635d;font-size:14px}
-ul{padding-left:18px}
-strong{font-size:26px;letter-spacing:-.04em;margin-top:auto}
-.actions{margin-top:14px;gap:8px}
-.actions a{flex:auto;padding:10px 5px}
-.more:hover,.back:hover{background:#e4efe6}
-.combos .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.combo{flex-direction:row;background:#e3f0e6}
-.combo .photo{width:42%;aspect-ratio:auto;min-height:200px}
-.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;margin:5% auto}
-.detail section{min-width:0}
-.detail .photo{border-radius:24px;aspect-ratio:1}
-.thumbs{flex-wrap:wrap;margin-top:16px}
-.thumbs button{padding:3px;border-radius:14px}
-.thumbs img{display:block;width:66px;height:66px;object-fit:contain;border-radius:11px;background:white}
-.info h1{font-size:clamp(36px,4vw,60px)}
-.info strong{font-size:34px}
-.info p{font-size:16px;margin:18px 0}
-.info h3{margin-top:26px}
-.row{padding:10px 0}
-em{font-style:normal;font-weight:bold}
-.variant{display:inline-block;padding:7px 14px;background:#e1ecdf;border-radius:15px;margin-top:6px}
-.info .btn{display:block;margin-top:26px;font-size:17px;padding:16px}
-footer{background:#123e36;color:white;padding:32px 0;margin-top:70px;font-size:14px}
-#empty{padding:30px 0}
-@media(max-width:1050px){
-.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.combos .grid{grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr))}
-}
-@media(max-width:800px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.bar{flex-wrap:wrap;gap:10px}
-.brand{font-size:25px;gap:7px}
-.brand img{width:36px;height:36px}
-label{order:3;width:100%}
-.detail{display:block}
-.info{margin-top:22px}
-}
-@media(max-width:600px){
-.wrap{width:94%}
-.bar{padding:10px 0}
-.btn,button,select,.more,.back{font-size:13px;padding:10px}
-.hero{margin-top:14px;border-radius:16px}
-.intro{padding:6% 4%}
-.intro small{font-size:8px}
-h1{font-size:8vw;margin:6px 0}
-h2{font-size:31px;margin:22px 0 14px}
-nav{padding:14px 0;gap:4px}
-nav button{flex:auto;padding:10px 4px;font-size:12px}
-select{width:100%;margin-bottom:5px}
-.body{padding:12px}
-article{border-radius:16px}
-h3{font-size:16px}
-small{font-size:10px}
-p,ul{font-size:13px}
-strong{font-size:21px}
-.actions,footer div{flex-direction:column;align-items:stretch}
-.actions{gap:4px;margin-top:6px}
-.more{border:0;text-decoration:underline}
-.tags{top:5px;left:5px}
-b{font-size:10px;padding:4px 6px}
-.controls{bottom:3px;right:3px}
-.controls button{padding:4px 9px}
-}
-@media(prefers-reduced-motion:reduce){article:hover{transform:none;transition:none}}
-
-body{background:#fff9f2;color:#321638}
-header,footer{background:#321638;color:white}
-label{color:#321638}
-.brand,h1,h2{font-family:system-ui;font-weight:950;letter-spacing:-.055em}
-.brand{font-size:clamp(22px,3vw,32px)}
-.bar .btn,.back{color:#321638;background:#ffdf58;border:none}
-.hero{background:#ffb9cd;display:grid;grid-template-columns:1fr 42%;align-items:center}
-.intro{display:contents}
-.copy{padding:7% 0 7% 9%}
-.copy small{color:#521d44}
-.copy h1{font-size:clamp(36px,5.6vw,78px);line-height:.98;margin:14px 0 24px}
-.copy i{font-family:Georgia;color:#932047}
-.copy a{display:inline-block;background:#321638;color:white;border-radius:40px;padding:12px 22px;font-weight:700}
-.intro svg{width:95%;margin:auto}
-.banner{padding:12px;border-radius:32px}
-.btn,nav button[aria-pressed=true],nav button:hover,.thumbs button[aria-pressed=true]{background:#502053}
-.btn:hover{background:#852655}
-nav{scroll-margin:12px}
-article{border:1px solid #eadde6;box-shadow:0 5px 0 #eedde6}
-.combo,.variant{background:#ffe5eb}
-strong{color:#9b174d}
-small,p,ul{color:#64546a}
-.star{background:#ffdf58}
-@media(max-width:600px){
-.copy{padding:20px 0 20px 12px}
-.copy h1{font-size:7.6vw;margin:8px 0 14px}
-.copy a{font-size:12px;padding:9px 12px}
-.copy small{font-size:7px}
-.banner{padding:3px;border-radius:12px}
-.controls{font-size:10px;gap:0}
-.controls button{font-size:14px}
-}
-
-body{background:var(--bg);color:var(--ink)}
-header,footer{background:var(--head);color:var(--logo)}
-.brand:has(img:not([hidden])):before{display:none}
-.brand:before{content:'✦';color:var(--accent)}
-label,select,button{color:var(--ink)}
-.btn,.bar .btn,.back,button[aria-pressed=true],nav button[aria-pressed=true],nav button:hover,.btn:hover{background:var(--accent);color:white}
-strong{color:var(--ink)}
-article,.combo{background:white;box-shadow:none}
-.photo img{background:transparent;padding:6%}
-.photo,.variant{background:var(--paper)}
-article:nth-child(2) .photo{background:var(--second)}
-article:nth-child(3) .photo{background:var(--third)}
-article:nth-child(4) .photo{background:var(--fourth)}
-small,p,ul{color:#575b62}
-h2{font-size:32px;margin:22px 0 18px}
-nav{padding:15px 0}
-.bar{padding:13px 0}
-.body{padding:16px}
-@media(max-width:600px){.body{padding:10px}.bar{padding:10px 0}.brand{font-size:23px}h2{font-size:26px}}
-body{--bg:#faf5ec;--head:#263f32;--logo:#fff5d6;--ink:#263f32;--accent:#a04022;--paper:#eed9bd;--second:#d8e4d9;--third:#f4d7ce;--fourth:#e8dfbf}
-.brand:before{color:#ffcc75}
-.brand,h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
-.brand{font-style:italic;font-size:34px}
-article,.combo{border:none;background:transparent;border-radius:0}
-.photo{border-radius:48% 48% 10px 10px;aspect-ratio:1}
-.body{padding:14px 2px}article .photo{overflow:visible}.tags{top:0;left:0}
-h3{font-size:22px}
-article:hover{box-shadow:none}
-@media(max-width:600px){.brand{font-size:25px}h3{font-size:18px}}
-
-.brand:before{display:none}
-.brand img{display:block;width:78px;height:78px;border-radius:15px;object-fit:contain}
-.bar{padding:10px 0}
-header:before{content:'';display:block;height:5px;background:linear-gradient(90deg,#ffed74,#ffabc4,#ee99ef,#a5bcff,#91eddb,#d4f89c)}
-.bar .btn,.info .btn{background:#14635e}
-.star{background:#fff0a5}
-b{background:#ab235a}
-article{border-color:#ece4ed}
-nav button,select,.more{border-color:#dfd5e1}
-@media(max-width:600px){.brand img{width:56px;height:56px;border-radius:10px}.brand{font-size:22px}.back{font-size:12px;padding:9px}.bar{gap:8px}}
-body{--bg:#fffbf9;--head:#fff;--logo:#641661;--ink:#4f144e;--accent:#64165e;--paper:#ffe6aa;--second:#bfece1;--third:#ffd5e4;--fourth:#e7d7ff}header{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}label{background:white}</style>
+<meta name="description" content="Alimentos balanceados y combos para perros en Villa Carlos Paz, Córdoba. Catálogo de El Colibrí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/catalogo.css">
 </head>
 <body>
-<header><div class="wrap bar">
-<a class="brand" href="index.html"><img src="static/img/logo.jpg" alt="">El Colibrí</a>
-<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" placeholder="Buscar productos o combos…" aria-label="Buscar productos o combos"></label>
-<a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+cat%C3%A1logo" target="_blank" rel="noopener">WhatsApp</a>
-</div></header>
+
+<nav class="nav" aria-label="Navegación principal">
+<div class="wrap nav-inner">
+<a class="logo" href="index.html"><img src="static/img/logo.jpg" alt="">El Colibrí</a>
+<div class="nav-links">
+<a href="#catalogo">Catálogo</a>
+
+<a href="#beneficios">Por qué elegirnos</a>
+<a href="#contacto">Contacto</a>
+</div>
+<a class="btn btn-primary" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+cat%C3%A1logo" target="_blank" rel="noopener">WhatsApp ↗</a>
+</div>
+</nav>
+
 <main class="wrap">
 
-<nav id="catalogo" aria-label="Categorías">
-<select aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>
+<section class="hero" aria-label="Presentación">
+<div>
+<h1>Nutrición con <span>los mejores sabores</span></h1>
+<p>Alimentos balanceados y combos para perros en Villa Carlos Paz. Consultá disponibilidad y coordiná tu pedido por WhatsApp.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#catalogo">Ver catálogo ↓</a>
+
+</div>
+<p class="hero-note">Sin carrito · Consultas directas por WhatsApp</p>
+</div>
+<div class="mosaic" aria-hidden="true">
+<img src="static/img/banner1.jpg" alt="" fetchpriority="high"><img src="static/img/banner2.jpg" alt="" loading="lazy"><img src="static/img/banner3.jpg" alt="" loading="lazy">
+</div>
+</section>
+
+<section class="block" id="catalogo" data-lista>
+<div class="section-head">
+<div><h2>Nuestros productos</h2><p>Elegí por categoría o buscá por nombre.</p></div>
+<span class="count" id="contador"></span>
+</div>
+
+<div class="toolbar">
+<label class="search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input id="search" type="search" placeholder="Buscar productos…" aria-label="Buscar productos">
+</label>
+<div class="filtros" role="group" aria-label="Categorías">
+<button class="filtro activo" type="button" data-cat="" aria-pressed="true">Todos</button>
+
+<button class="filtro" type="button" data-modo="oferta" aria-pressed="false">Ofertas</button>
+<button class="filtro" type="button" data-modo="destacado" aria-pressed="false">Destacados</button>
+
+</div>
+<select class="filter-select" id="subcategoria" aria-label="Filtrar por subcategoría">
+<option value="">Todas las subcategorías</option>
+
 </select>
-<button data-mode="" aria-pressed="true">Todos</button>
-<button data-mode="oferta">Ofertas</button>
-<button data-mode="destacado">Destacados</button>
+</div>
 
-</nav>
-<p hidden id="empty" role="status">No encontramos resultados. <button>Limpiar filtros</button></p>
-<section class="listing productos">
-<h2>Productos <small aria-live="polite"></small></h2>
-<div class="grid">
-<p>Todavía no hay productos cargados.</p>
-</div></section>
+<p class="empty" id="empty" hidden>No encontramos resultados. Probá con otra búsqueda.</p>
+
+<div class="grid" id="productos-grid">
+
+<p class="empty">Todavía no hay productos cargados.</p>
+
+</div>
+</section>
+
+
+
+<section class="block" id="beneficios">
+<div class="section-head"><div><h2>¿Por qué elegirnos?</h2><p>Atención directa y productos para cada etapa.</p></div></div>
+<div class="features">
+<div class="feature"><div class="icon">📲</div><h3>Consultas fáciles</h3><p>Escribinos por WhatsApp y te respondemos.</p></div>
+<div class="feature"><div class="icon">🐾</div><h3>Variedad de alimentos</h3><p>Opciones para razas grandes y pequeñas.</p></div>
+<div class="feature"><div class="icon">🚚</div><h3>Envíos coordinados</h3><p>Acordamos la entrega según tu zona.</p></div>
+<div class="feature"><div class="icon">🤝</div><h3>Atención personalizada</h3><p>Te ayudamos a elegir el alimento adecuado.</p></div>
+</div>
+</section>
+
+<section class="block" id="contacto">
+<div class="section-head"><div><h2>Contacto</h2><p>Estamos en Villa Carlos Paz, Córdoba.</p></div></div>
+<div class="contact-grid">
+<div class="info-card"><h3>📍 Ubicación</h3><p>Villa Carlos Paz<br>Córdoba, Argentina</p></div>
+<div class="info-card"><h3>📲 Pedidos</h3><p>WhatsApp: <a href="tel:+543541212281">3541 212281</a></p><p><a href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+cat%C3%A1logo" target="_blank" rel="noopener">Escribinos por WhatsApp →</a></p></div>
+<div class="info-card"><h3>💳 Pago y entrega</h3><p>Consultá formas de pago y entrega por WhatsApp.</p></div>
+</div>
+</section>
+
 </main>
-<footer><div class="wrap">© 2026 El Colibrí · Villa Carlos Paz, Córdoba <a href="tel:+543541212281">3541 212281</a></div></footer>
-<script>const all = selector => [...document.querySelectorAll(selector)];
-const one = selector => document.querySelector(selector);
-const pressed = (selector, current) => all(selector).forEach(el =>
-  el.setAttribute('aria-pressed', String(el === current)));
 
-all('img').forEach(img => {
-  function fallback() {
-    if (img.matches('.banner')) return;
-    img.hidden = true;
-    if (img.closest('.photo')) img.parentElement.insertAdjacentHTML('afterbegin','<i>El Colibrí</i>');
+<a class="wa-float" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+el+cat%C3%A1logo" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">📲</a>
+
+<footer><div class="wrap">© 2026 El Colibrí · Villa Carlos Paz, Córdoba</div></footer>
+
+<script>
+(function () {
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const normalize = text => (text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const cards = all('[data-filtro]');
+  const search = one('#search');
+  const sub = one('#subcategoria');
+  const empty = one('#empty');
+  const counter = one('#contador');
+  let categoria = '';
+  let modo = '';
+
+  function sincronizar() {
+    all('button[data-cat]').forEach(button => {
+      const activo = button.dataset.cat === categoria;
+      button.classList.toggle('activo', activo);
+      button.setAttribute('aria-pressed', String(activo));
+    });
+    all('button[data-modo]').forEach(button => {
+      const activo = button.dataset.modo === modo;
+      button.classList.toggle('activo', activo);
+      button.setAttribute('aria-pressed', String(activo));
+    });
   }
-  if (img.complete && !img.naturalWidth) fallback();
-  else img.addEventListener('error', fallback, {once:true});
-});
-all('.thumbs button').forEach(btn => btn.onclick = () => {
-  const main = one('#principal');
-  main.parentElement.querySelector('i')?.remove();
-  main.hidden = false;
-  main.src = btn.querySelector('img').src;
-  pressed('.thumbs button',btn);
-});
 
-if (one('#search')) {
-  const search = one('#search'), select = one('select');
-  const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  let mode = '';
-  function filter() {
-    const terms = clean(search.value).split(/\s+/);
-    const sub = select.selectedOptions[0].dataset.sub;
+  function aplicar() {
+    const terminos = normalize(search && search.value).split(/\s+/).filter(Boolean);
+    const subcategoria = (sub && sub.value) || '';
     let total = 0;
-    for (const section of all('.listing')) {
-      let count = 0;
-      for (const card of section.querySelectorAll('article')) {
-        const data = card.dataset;
-        card.hidden = !!((select.value && data.cat !== select.value) ||
-          (sub && data.sub !== sub) || (mode && !card.classList.contains(mode)) ||
-          !terms.every(term => clean(data.text).includes(term)));
-        if (!card.hidden) count++;
-      }
-      section.hidden = !count;
-      section.querySelector('h2 small').textContent = '(' + count + ')';
-      total += count;
-    }
-    one('#empty').hidden = total > 0;
-  }
-  search.oninput = select.onchange = filter;
-  all('[data-mode]').forEach(btn => btn.onclick = () => {
-    mode = btn.dataset.mode;
-    if (!mode || mode === 'combo') select.selectedIndex = 0;
-    pressed('[data-mode]',btn);
-    filter();
-  });
-  select.onchange = () => {
-    if (mode === 'combo') { mode = ''; pressed('[data-mode]',one('[data-mode]')); }
-    filter();
-  };
-  one('#empty button').onclick = () => { search.value = ''; one('[data-mode]').click(); };
-  filter();
 
-}
-</script></body></html>
+    cards.forEach(card => {
+      const data = card.dataset;
+      const porCategoria = !categoria || data.cat === categoria;
+      const porSubcategoria = !subcategoria || data.sub === subcategoria;
+      const porModo = !modo || (' ' + data.modo + ' ').includes(' ' + modo + ' ');
+      const porTexto = terminos.every(termino => normalize(data.text).includes(termino));
+      card.hidden = !(porCategoria && porSubcategoria && porModo && porTexto);
+      if (!card.hidden) total += 1;
+    });
+
+    if (counter) counter.textContent = total + (total === 1 ? ' resultado' : ' resultados');
+    if (empty) empty.hidden = total > 0;
+  }
+
+  all('button[data-cat]').forEach(button => button.addEventListener('click', () => {
+    categoria = button.dataset.cat;
+    modo = '';
+    if (sub) sub.value = '';
+    sincronizar();
+    aplicar();
+  }));
+
+  all('button[data-modo]').forEach(button => button.addEventListener('click', () => {
+    modo = modo === button.dataset.modo ? '' : button.dataset.modo;
+    categoria = '';
+    if (sub) sub.value = '';
+    sincronizar();
+    aplicar();
+  }));
+
+  if (sub) sub.addEventListener('change', () => {
+    categoria = sub.selectedOptions[0] ? (sub.selectedOptions[0].dataset.cat || '') : '';
+    modo = '';
+    sincronizar();
+    aplicar();
+  });
+
+  if (search) {
+    search.addEventListener('input', aplicar);
+    search.addEventListener('search', aplicar);
+  }
+
+  sincronizar();
+  aplicar();
+})();
+</script>
+</body>
+</html>

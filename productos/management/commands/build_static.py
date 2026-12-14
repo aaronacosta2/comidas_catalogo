@@ -77,10 +77,20 @@ class Command(BaseCommand):
             + quote_plus("Hola, quiero consultar por el catálogo")
         )
 
+        hero_imagenes = [p["imagen"] for p in productos_ctx if p["imagen"]][:3]
+        hero_imagenes += [
+            c["imagen"] for c in combos_ctx if c["imagen"]
+        ][: 3 - len(hero_imagenes)]
+        for numero in (1, 2, 3):
+            if len(hero_imagenes) >= 3:
+                break
+            hero_imagenes.append(f"static/img/banner{numero}.jpg")
+
         index_ctx = {
             "productos": productos_ctx,
             "combos": combos_ctx,
             "categorias": categorias_ctx,
+            "hero_imagenes": hero_imagenes,
             "whatsapp_url": wsp_general,
         }
         (self.out / "index.html").write_text(
