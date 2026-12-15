@@ -140,11 +140,18 @@ class Command(BaseCommand):
         for variante in producto.variantes.all():
             opciones = list(variante.opciones.all())
             nombre = " - ".join(opcion.nombre for opcion in opciones) or "Variante"
+            precio = producto.precio + variante.precio_extra
             variantes.append(
                 {
                     "nombre": nombre,
                     "precio_extra": variante.precio_extra,
-                    "precio": producto.precio + variante.precio_extra,
+                    "precio": precio,
+                    "wsp": (
+                        f"https://wa.me/{WHATSAPP}?text="
+                        + quote_plus(
+                            f"Hola, quiero consultar por {producto.nombre} - {nombre} (${precio:g})"
+                        )
+                    ),
                 }
             )
 

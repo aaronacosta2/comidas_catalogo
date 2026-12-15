@@ -211,11 +211,7 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 
 <nav id="catalogo" aria-label="Categorías">
 <select aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>
-{% for categoria in categorias %}
-<optgroup label="{{ categoria.nombre }}">
-<option value="{{ categoria.nombre }}">{{ categoria.nombre }}</option>
-{% for sub in categoria.subcategorias %}<option value="{{ categoria.nombre }}" data-sub="{{ sub }}">↳ {{ sub }}</option>{% endfor %}
-</optgroup>{% endfor %}</select>
+{% for categoria in categorias %}<option value="{{ categoria.nombre }}">{{ categoria.nombre }}</option>{% endfor %}</select>
 <button data-mode="" aria-pressed="true">Todos</button>
 <button data-mode="oferta">Ofertas</button>
 <button data-mode="destacado">Destacados</button>
@@ -226,15 +222,15 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 <h2>Productos <small aria-live="polite"></small></h2>
 <div class="grid">
 {% for producto in productos %}
-<article id="producto-{{ forloop.counter }}" data-cat="{{ producto.categoria }}" data-sub="{{ producto.subcategoria }}"
- data-text="{{ producto.nombre }} {{ producto.descripcion }} {{ producto.categoria }} {{ producto.subcategoria }}"
+<article id="producto-{{ forloop.counter }}" data-cat="{{ producto.categoria }}"
+ data-text="{{ producto.nombre }} {{ producto.descripcion }} {{ producto.categoria }}{% for v in producto.variantes %} {{ v.nombre }}{% endfor %}"
  class="producto {% if producto.oferta %}oferta{% endif %} {% if producto.destacado %}destacado{% endif %}">
 <a href="{{ producto.archivo }}" class="photo">
 {% if producto.imagen %}<img loading="lazy" src="{{ producto.imagen }}" alt="{{ producto.nombre }}">{% else %}<i>El Colibrí</i>{% endif %}
 <div class="tags">{% if producto.oferta %}<b>Oferta</b>{% endif %}{% if producto.destacado %}<b class="star">★ Destacado</b>{% endif %}</div>
 </a>
 <div class="body">
-<small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
+<small>{{ producto.categoria }}</small>
 <h3><a href="{{ producto.archivo }}">{{ producto.nombre }}</a></h3>
 <p>{{ producto.descripcion|truncatechars:85 }}</p>
 <strong>{% if producto.variantes %}Desde {% endif %}${{ producto.precio|floatformat:"-2" }}</strong>
@@ -247,8 +243,8 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 <h2>Combos <small aria-live="polite"></small></h2>
 <div class="grid">
 {% for combo in combos %}
-<article id="combo-{{ combo.id|default:forloop.counter }}" data-cat="{{ combo.categoria }}" data-sub="{{ combo.subcategoria }}"
- data-text="{{ combo.nombre }} {{ combo.descripcion }} {{ combo.categoria }} {{ combo.subcategoria }}"
+<article id="combo-{{ combo.id|default:forloop.counter }}" data-cat="{{ combo.categoria }}"
+ data-text="{{ combo.nombre }} {{ combo.descripcion }} {{ combo.categoria }}"
  class="combo {% if combo.oferta %}oferta{% endif %} {% if combo.destacado %}destacado{% endif %}">
 <div class="photo">
 {% if combo.imagen %}<img loading="lazy" src="{{ combo.imagen }}" alt="{{ combo.nombre }}">{% else %}<i>El Colibrí</i>{% endif %}
@@ -292,15 +288,14 @@ if (one('#search')) {
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   let mode = '';
   function filter() {
-    const terms = clean(search.value).split(/\s+/);
-    const sub = select.selectedOptions[0].dataset.sub;
+    const terms = clean(search.value).split(/\s+/).filter(Boolean);
     let total = 0;
     for (const section of all('.listing')) {
       let count = 0;
       for (const card of section.querySelectorAll('article')) {
         const data = card.dataset;
         card.hidden = !!((select.value && data.cat !== select.value) ||
-          (sub && data.sub !== sub) || (mode && !card.classList.contains(mode)) ||
+          (mode && !card.classList.contains(mode)) ||
           !terms.every(term => clean(data.text).includes(term)));
         if (!card.hidden) count++;
       }

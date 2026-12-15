@@ -227,7 +227,7 @@ Tu navegador no soporta video MP4.
 {% endif %}
 </section>
 <section class="info">
-<small>{{ producto.categoria }}{% if producto.subcategoria %} · {{ producto.subcategoria }}{% endif %}</small>
+<small>{{ producto.categoria }}</small>
 {% if producto.oferta %}<b>Oferta</b>{% endif %}
 <h1>{{ producto.nombre }}</h1>
 <strong>{% if producto.variantes %}Desde {% endif %}${{ producto.precio|floatformat:"-2" }}</strong>
@@ -237,8 +237,10 @@ Tu navegador no soporta video MP4.
 {% for e in producto.escalones %}<div class="row">{{ e.cantidad_minima }}+ unidades <em>${{ e.precio_unitario|floatformat:"-2" }} c/u</em></div>{% endfor %}
 {% endif %}
 {% if producto.variantes %}<h3>Variedades</h3>
-{% for v in producto.variantes %}<div class="row"><span>{{ v.nombre }}</span><em>${{ v.precio|floatformat:"-2" }}</em></div>{% endfor %}{% endif %}
+{% for v in producto.variantes %}<div class="row"><span>{{ v.nombre }}</span><span style="display:flex;align-items:center;gap:12px"><em>${{ v.precio|floatformat:"-2" }}</em><a class="more" href="{{ v.wsp }}" target="_blank" rel="noopener">Consultar</a></span></div>{% endfor %}
+{% else %}
 <a class="btn" href="{{ producto.wsp }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+{% endif %}
 <p>Envíos y forma de pago se coordinan por WhatsApp.</p>
 </section></div>
 </main>
