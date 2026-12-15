@@ -136,6 +136,16 @@ class Command(BaseCommand):
             if ruta:
                 imagenes.append(ruta)
 
+        videos = []
+        if producto.video:
+            ruta = self._guardar_video(producto.video, f"producto-{producto.id}-video")
+            if ruta:
+                videos.append(ruta)
+        for indice, extra in enumerate(producto.videos.all(), start=1):
+            ruta = self._guardar_video(extra.video, f"producto-{producto.id}-video-{indice}")
+            if ruta:
+                videos.append(ruta)
+
         variantes = []
         for variante in producto.variantes.all():
             opciones = list(variante.opciones.all())
@@ -179,7 +189,8 @@ class Command(BaseCommand):
             "destacado": producto.destacado,
             "imagen": imagenes[0] if imagenes else None,
             "imagenes": imagenes,
-            "video": self._guardar_video(producto.video),
+            "video": videos[0] if videos else None,
+            "videos": videos,
             "variantes": variantes,
             "escalones": escalones,
             "archivo": archivo,
@@ -266,7 +277,7 @@ class Command(BaseCommand):
             self.stderr.write(f"  ! No se pudo descargar {url}: {error}")
             return None
 
-    def _guardar_video(self, campo):
+    def _guardar_video(self, campo, nombre_destino=None):
         """Copia un video subido desde el admin a dist/video/. Devuelve su ruta relativa."""
         nombre = getattr(campo, "name", None)
         if not nombre:
@@ -275,7 +286,11 @@ class Command(BaseCommand):
         if not origen.is_file():
             self.stderr.write(f"  ! No se encontró el video {origen}")
             return None
-        destino = self.video_dir / Path(nombre).name
+        if nombre_destino:
+            extension = Path(nombre).suffix.lower() or ".mp4"
+            destino = self.video_dir / f"{nombre_destino}{extension}"
+        else:
+            destino = self.video_dir / Path(nombre).name
         try:
             shutil.copyfile(origen, destino)
         except OSError as error:

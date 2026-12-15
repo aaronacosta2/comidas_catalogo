@@ -4,6 +4,7 @@ from .models import (
     Categoria,
     SubCategoria,
     ImagenProducto,
+    VideoProducto,
     VarianteProducto,
     GrupoVariante,
     OpcionVariante,
@@ -16,6 +17,11 @@ from .models import (
 class ImagenProductoInline(admin.TabularInline):
     model = ImagenProducto
     extra = 3
+
+
+class VideoProductoInline(admin.TabularInline):
+    model = VideoProducto
+    extra = 1
 
 
 class VarianteProductoInline(admin.TabularInline):
@@ -36,12 +42,12 @@ class ComboProductoInline(admin.TabularInline):
 
 
 class ProductoAdmin(admin.ModelAdmin):
-    inlines = [ImagenProductoInline, VarianteProductoInline, PriceTierInline]
+    inlines = [ImagenProductoInline, VideoProductoInline, VarianteProductoInline, PriceTierInline]
     list_display = ('nombre', 'precio', 'destacado', 'oferta', 'tiene_video', 'stock')
 
     @admin.display(boolean=True, description="Video")
     def tiene_video(self, obj):
-        return bool(obj.video)
+        return bool(obj.video) or obj.videos.exists()
     list_filter = ('categoria', 'subcategoria', 'destacado', 'oferta')
     search_fields = ('nombre',)
 
@@ -69,6 +75,7 @@ admin.site.register(Producto, ProductoAdmin)
 admin.site.register(Categoria)
 admin.site.register(SubCategoria)
 admin.site.register(ImagenProducto)
+admin.site.register(VideoProducto)
 admin.site.register(GrupoVariante)
 admin.site.register(OpcionVariante, OpcionVarianteAdmin)
 admin.site.register(VarianteProducto, VarianteProductoAdmin)

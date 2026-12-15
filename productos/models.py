@@ -6,13 +6,17 @@ from cloudinary.models import CloudinaryField
 
 
 @deconstructible
-class VideoStorage(FileSystemStorage):
-    """Guarda los videos en media/video/ sin pasar por Cloudinary."""
+class MediaStorage(FileSystemStorage):
+    """Guarda archivos en media/ localmente (sin pasar por Cloudinary)."""
     pass
 
 
+def image_storage():
+    return MediaStorage(location=settings.MEDIA_ROOT, base_url=settings.MEDIA_URL)
+
+
 def video_storage():
-    return VideoStorage(location=settings.MEDIA_ROOT, base_url=settings.MEDIA_URL)
+    return MediaStorage(location=settings.MEDIA_ROOT, base_url=settings.MEDIA_URL)
 
 
 class Categoria(models.Model):
@@ -36,7 +40,9 @@ class Producto(models.Model):
     subcategoria = models.ForeignKey(SubCategoria, on_delete=models.CASCADE, null=True, blank=True)
     precio = models.DecimalField(max_digits=10, decimal_places=2)
     descripcion = models.TextField()
-    imagen = CloudinaryField('image', null=True, blank=True)
+    imagen = models.ImageField(
+        'Imagen principal', upload_to='productos/', storage=image_storage, null=True, blank=True
+    )
     video = models.FileField(
         'Video MP4', upload_to='video/', storage=video_storage, blank=True
     )
@@ -57,10 +63,18 @@ class Producto(models.Model):
 
 class ImagenProducto(models.Model):
     producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='imagenes')
-    imagen = CloudinaryField('image')
+    imagen = models.ImageField('Imagen', upload_to='productos/', storage=image_storage)
 
     def __str__(self):
         return f"Imagen de {self.producto.nombre}"
+
+
+class VideoProducto(models.Model):
+    producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='videos')
+    video = models.FileField('Video MP4', upload_to='video/', storage=video_storage)
+
+    def __str__(self):
+        return f"Video de {self.producto.nombre}"
 
 
 class GrupoVariante(models.Model):
