@@ -41,7 +41,10 @@ small{font:700 12px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;
 article{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;border:1px solid #e8e6dc;transition:.2s}
 article:hover{box-shadow:0 10px 30px #163b3112;transform:translateY(-3px)}
 .photo{position:relative;display:grid;place-items:center;aspect-ratio:1.18;overflow:hidden;background:#f0efe7}
-.photo img{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
+.photo img,.photo video{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
+.photo video{object-fit:cover;background:#000}
+.video-card video{width:100%;display:block;border-radius:18px;background:#000;aspect-ratio:16/9}
+.video-card .body{padding:12px 2px}
 .tags{position:absolute;top:10px;left:10px;display:flex;gap:4px;flex-wrap:wrap}
 b{background:#bc3928;color:white;padding:5px 10px;border-radius:24px;font-size:12px}
 .star{background:#ffe39e;color:#4c3912}
@@ -219,6 +222,26 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 <button data-mode="combo">Combos</button>
 </nav>
 <p class="aviso">Personalizá tu pedido a través de WhatsApp. Consultanos por nuestros sabores, variedades y opciones de elaboración integral, sin TACC y sin harinas.</p>
+
+
+<section class="listing videos-catalogo">
+<h2>Nuestras preparaciones en video <small aria-live="polite"></small></h2>
+<div class="grid">
+
+<article class="video-card">
+<video controls preload="metadata" playsinline poster="img/productos/producto-25.png">
+<source src="video/producto-25-video.mp4" type="video/mp4">
+Tu navegador no soporta video MP4.
+</video>
+<div class="body">
+<small>Video</small>
+<h3><a href="producto-sandwiches-de-miga-x12-25.html">Sandwiches de miga x12</a></h3>
+</div>
+</article>
+
+</div>
+</section>
+
 <p hidden id="empty" role="status">No encontramos resultados. <button>Limpiar filtros</button></p>
 <section class="listing productos">
 <h2>Productos <small aria-live="polite"></small></h2>
@@ -300,159 +323,157 @@ Variedades disponibles:
 </article>
 
 <article id="producto-3" data-cat="Empanadas"
- data-text="Empanadas de copet?n x12 Docena de empanadas de copet?n, ideales para reuniones y eventos.
-
-Variedades disponibles:
-- ?rabes
-- Criollas saladas
-- Jam?n y queso
-- Cebolla y queso
-- Cebolla y roquefort
-- Tomate y queso
-- Calabaza y queso
-- Choclo y queso
-- Acelga y queso
-
-Consult? por m?s sabores disponibles.
-
-Opciones de elaboraci?n:
-- Tradicional
-- Harina integral
-- Sin TACC
-
+ data-text="Empanadas de copetín x12 Docena de empanadas de copetín, ideales para reuniones y eventos.
+
+Variedades disponibles:
+- Árabes
+- Criollas saladas
+- Jamón y queso
+- Cebolla y queso
+- Cebolla y roquefort
+- Tomate y queso
+- Calabaza y queso
+- Choclo y queso
+- Acelga y queso
+
+Consulta por mas sabores disponibles.
+
+Opciones de elaboración:
+- Tradicional
+- Harina integral
+- Sin TACC
+
 Todas las opciones mantienen el mismo precio. Empanadas"
  class="producto  ">
-<a href="producto-empanadas-de-copetn-x12-23.html" class="photo">
-<i>El Colibrí</i>
+<a href="producto-empanadas-de-copetin-x12-23.html" class="photo">
+<img loading="lazy" src="img/productos/producto-23.png" alt="Empanadas de copetín x12">
 <div class="tags"></div>
 </a>
 <div class="body">
 <small>Empanadas</small>
-<h3><a href="producto-empanadas-de-copetn-x12-23.html">Empanadas de copet?n x12</a></h3>
-<p>Docena de empanadas de copet?n, ideales para reuniones y eventos.
-
-Variedades dispon…</p>
+<h3><a href="producto-empanadas-de-copetin-x12-23.html">Empanadas de copetín x12</a></h3>
+<p>Docena de empanadas de copetín, ideales para reuniones y eventos.
+
+Variedades disp…</p>
 <strong>$6000</strong>
-<div class="actions"><a class="more" href="producto-empanadas-de-copetn-x12-23.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Empanadas+de+copet%3Fn+x12" target="_blank" rel="noopener">Consultar</a></div>
+<div class="actions"><a class="more" href="producto-empanadas-de-copetin-x12-23.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Empanadas+de+copet%C3%ADn+x12" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 
 <article id="producto-4" data-cat="Hamburguesas"
- data-text="Hamburguesas caseras x4 Pack de cuatro hamburguesas de elaboraci?n casera.
-
-Variedades disponibles:
-- Carne
-- Garbanzo
-- Lentejas
-- Quinoa
-
-Opciones de elaboraci?n:
-- Tradicional
-- Harina integral
-- Sin TACC
-
+ data-text="Hamburguesas caseras x4 Pack de cuatro hamburguesas de elaboración casera.
+
+Variedades disponibles:
+- Carne
+- Garbanzo
+- Lentejas
+- Quinoa
+
+Opciones de elaboración:
+- Tradicional
+- Harina integral
+- Sin TACC
+
 Todas las opciones mantienen el mismo precio. Hamburguesas"
  class="producto  ">
 <a href="producto-hamburguesas-caseras-x4-27.html" class="photo">
-<i>El Colibrí</i>
+<img loading="lazy" src="img/productos/producto-27.png" alt="Hamburguesas caseras x4">
 <div class="tags"></div>
 </a>
 <div class="body">
 <small>Hamburguesas</small>
 <h3><a href="producto-hamburguesas-caseras-x4-27.html">Hamburguesas caseras x4</a></h3>
-<p>Pack de cuatro hamburguesas de elaboraci?n casera.
-
-Variedades disponibles:
-- Carne
-…</p>
+<p>Pack de cuatro hamburguesas de elaboración casera.
+
+Variedades disponibles:
+- Car…</p>
 <strong>$7500</strong>
 <div class="actions"><a class="more" href="producto-hamburguesas-caseras-x4-27.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Hamburguesas+caseras+x4" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 
 <article id="producto-5" data-cat="Pizzas"
- data-text="Pizzas Pizzas caseras. Consult? por ingredientes y variedades.
-
-Opciones de elaboraci?n:
-- Tradicional
-- Harina integral
-- Sin TACC
-
+ data-text="Pizzas Pizzas caseras. Consult? por ingredientes y variedades.
+
+Opciones de elaboraci?n:
+- Tradicional
+- Harina integral
+- Sin TACC
+
 Todas las opciones mantienen el mismo precio. Pizzas Pizza de mozzarella (8 porciones) Pizza especial (8 porciones) Pizza individual (4 porciones, 20 cm aprox.)"
  class="producto  ">
 <a href="producto-pizzas-24.html" class="photo">
-<i>El Colibrí</i>
+<img loading="lazy" src="img/productos/producto-24.png" alt="Pizzas">
 <div class="tags"></div>
 </a>
 <div class="body">
 <small>Pizzas</small>
 <h3><a href="producto-pizzas-24.html">Pizzas</a></h3>
-<p>Pizzas caseras. Consult? por ingredientes y variedades.
-
-Opciones de elaboraci?n:
-- …</p>
+<p>Pizzas caseras. Consult? por ingredientes y variedades.
+
+Opciones de elaboraci?n:…</p>
 <strong>Desde $4000</strong>
 <div class="actions"><a class="more" href="producto-pizzas-24.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Pizzas" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 
 <article id="producto-6" data-cat="S?ndwiches"
- data-text="S?ndwiches de miga x12 Docena de s?ndwiches de miga de jam?n y queso. Tambi?n disponibles cortados en tama?o copet?n, ideales para reuniones y eventos.
-
-Consult? por otras variedades de rellenos.
-
-Opciones de elaboraci?n:
-- Tradicional
-- Harina integral
-- Sin TACC
-
+ data-text="Sandwiches de miga x12 Docena de sándwiches de miga de jamón y queso. También disponibles cortados en tamaño copetín, ideales para reuniones y eventos.
+
+Consulta? por otras variedades de rellenos.
+
+Opciones de elaboración:
+- Tradicional
+- Harina integral
+- Sin TACC
+
 Todas las opciones mantienen el mismo precio. S?ndwiches"
  class="producto  ">
-<a href="producto-sndwiches-de-miga-x12-25.html" class="photo">
-<i>El Colibrí</i>
+<a href="producto-sandwiches-de-miga-x12-25.html" class="photo">
+<img loading="lazy" src="img/productos/producto-25.png" alt="Sandwiches de miga x12">
 <div class="tags"></div>
 </a>
 <div class="body">
 <small>S?ndwiches</small>
-<h3><a href="producto-sndwiches-de-miga-x12-25.html">S?ndwiches de miga x12</a></h3>
-<p>Docena de s?ndwiches de miga de jam?n y queso. Tambi?n disponibles cortados en tama?…</p>
+<h3><a href="producto-sandwiches-de-miga-x12-25.html">Sandwiches de miga x12</a></h3>
+<p>Docena de sándwiches de miga de jamón y queso. También disponibles cortados en tamañ…</p>
 <strong>$18000</strong>
-<div class="actions"><a class="more" href="producto-sndwiches-de-miga-x12-25.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+S%3Fndwiches+de+miga+x12" target="_blank" rel="noopener">Consultar</a></div>
+<div class="actions"><a class="more" href="producto-sandwiches-de-miga-x12-25.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Sandwiches+de+miga+x12" target="_blank" rel="noopener">Consultar</a></div>
 </div>
 </article>
 
 <article id="producto-7" data-cat="Tartas"
- data-text="Tartas caseras Tartas de elaboraci?n casera de 20 cm aproximadamente.
-
-Variedades disponibles:
-- Calabaza y queso
-- Cebolla y queso
-- Cebolla, roquefort y queso
-- Pollo y queso
-- Acelga y ricota
-- Acelga
-- Choclo y queso
-
-Consult? por m?s sabores disponibles.
-
-Opciones de elaboraci?n:
-- Tradicional
-- Harina integral
-- Sin TACC
-
+ data-text="Tartas caseras Tartas de elaboración casera de 20 cm aproximadamente.
+
+Variedades disponibles:
+- Calabaza y queso
+- Cebolla y queso
+- Cebolla, roquefort y queso
+- Pollo y queso
+- Acelga y ricota
+- Acelga
+- Choclo y queso
+
+Consulta por mas sabores disponibles.
+
+Opciones de elaboración:
+- Tradicional
+- Harina integral
+- Sin TACC
+
 Todas las opciones mantienen el mismo precio. Tartas"
  class="producto  ">
 <a href="producto-tartas-caseras-26.html" class="photo">
-<i>El Colibrí</i>
+<img loading="lazy" src="img/productos/producto-26.png" alt="Tartas caseras">
 <div class="tags"></div>
 </a>
 <div class="body">
 <small>Tartas</small>
 <h3><a href="producto-tartas-caseras-26.html">Tartas caseras</a></h3>
-<p>Tartas de elaboraci?n casera de 20 cm aproximadamente.
-
-Variedades disponibles:
-- Ca…</p>
+<p>Tartas de elaboración casera de 20 cm aproximadamente.
+
+Variedades disponibles:
+-…</p>
 <strong>$6000</strong>
 <div class="actions"><a class="more" href="producto-tartas-caseras-26.html">Ver más</a><a class="btn" href="https://wa.me/5493541212281?text=Hola%2C+quiero+consultar+por+Tartas+caseras" target="_blank" rel="noopener">Consultar</a></div>
 </div>
