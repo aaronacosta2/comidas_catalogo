@@ -119,7 +119,7 @@ class PriceTier(models.Model):
 class Combo(models.Model):
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True)
-    imagen = CloudinaryField('image', null=True, blank=True)
+    imagen = models.ImageField('Imagen', upload_to='combos/', storage=image_storage, null=True, blank=True)
     precio = models.DecimalField(max_digits=10, decimal_places=2)
     destacado = models.BooleanField(default=False)
     activo = models.BooleanField(default=True)
