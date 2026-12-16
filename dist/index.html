@@ -589,16 +589,18 @@ if (one('#search')) {
     const terms = clean(search.value).split(/\s+/).filter(Boolean);
     let total = 0;
     for (const section of all('.listing')) {
+      if (section.classList.contains('videos-catalogo')) { section.hidden = false; continue; }
       let count = 0;
       for (const card of section.querySelectorAll('article')) {
         const data = card.dataset;
         card.hidden = !!((select.value && data.cat !== select.value) ||
           (mode && !card.classList.contains(mode)) ||
-          !terms.every(term => clean(data.text).includes(term)));
+          !terms.every(term => clean((data.text||'')).includes(term)));
         if (!card.hidden) count++;
       }
       section.hidden = !count;
-      section.querySelector('h2 small').textContent = '(' + count + ')';
+      const small = section.querySelector('h2 small');
+      if (small) small.textContent = '(' + count + ')';
       total += count;
     }
     one('#empty').hidden = total > 0;

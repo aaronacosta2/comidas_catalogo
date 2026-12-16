@@ -41,7 +41,10 @@ small{font:700 12px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;
 article{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;border:1px solid #e8e6dc;transition:.2s}
 article:hover{box-shadow:0 10px 30px #163b3112;transform:translateY(-3px)}
 .photo{position:relative;display:grid;place-items:center;aspect-ratio:1.18;overflow:hidden;background:#f0efe7}
-.photo img{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
+.photo img,.photo video{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
+.photo video{object-fit:cover;background:#000}
+.video-card video{width:100%;display:block;border-radius:18px;background:#000;aspect-ratio:16/9}
+.video-card .body{padding:12px 2px}
 .tags{position:absolute;top:10px;left:10px;display:flex;gap:4px;flex-wrap:wrap}
 b{background:#bc3928;color:white;padding:5px 10px;border-radius:24px;font-size:12px}
 .star{background:#ffe39e;color:#4c3912}
@@ -219,6 +222,26 @@ footer{background:linear-gradient(100deg,#fff6d6,#ffe6f3,#e8eaff,#dffbf5)}
 {% if combos %}<button data-mode="combo">Combos</button>{% endif %}
 </nav>
 <p class="aviso">Personalizá tu pedido a través de WhatsApp. Consultanos por nuestros sabores, variedades y opciones de elaboración integral, sin TACC y sin harinas.</p>
+
+{% if videos_catalogo %}
+<section class="listing videos-catalogo">
+<h2>Nuestras preparaciones en video <small aria-live="polite"></small></h2>
+<div class="grid">
+{% for v in videos_catalogo %}
+<article class="video-card">
+<video controls preload="metadata" playsinline{% if v.poster %} poster="{{ v.poster }}"{% endif %}>
+<source src="{{ v.src }}" type="video/mp4">
+Tu navegador no soporta video MP4.
+</video>
+<div class="body">
+<small>Video</small>
+<h3><a href="{{ v.archivo }}">{{ v.nombre }}</a></h3>
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endif %}
 <p hidden id="empty" role="status">No encontramos resultados. <button>Limpiar filtros</button></p>
 <section class="listing productos">
 <h2>Productos <small aria-live="polite"></small></h2>
@@ -293,16 +316,18 @@ if (one('#search')) {
     const terms = clean(search.value).split(/\s+/).filter(Boolean);
     let total = 0;
     for (const section of all('.listing')) {
+      if (section.classList.contains('videos-catalogo')) { section.hidden = false; continue; }
       let count = 0;
       for (const card of section.querySelectorAll('article')) {
         const data = card.dataset;
         card.hidden = !!((select.value && data.cat !== select.value) ||
           (mode && !card.classList.contains(mode)) ||
-          !terms.every(term => clean(data.text).includes(term)));
+          !terms.every(term => clean((data.text||'')).includes(term)));
         if (!card.hidden) count++;
       }
       section.hidden = !count;
-      section.querySelector('h2 small').textContent = '(' + count + ')';
+      const small = section.querySelector('h2 small');
+      if (small) small.textContent = '(' + count + ')';
       total += count;
     }
     one('#empty').hidden = total > 0;

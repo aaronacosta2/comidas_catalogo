@@ -79,6 +79,16 @@ class Command(BaseCommand):
             + quote_plus("Hola, quiero consultar por el catálogo")
         )
 
+        videos_catalogo = []
+        for producto in productos_ctx:
+            for indice, video in enumerate(producto.get("videos", [])):
+                videos_catalogo.append({
+                    "src": video,
+                    "poster": producto.get("imagen"),
+                    "nombre": producto["nombre"],
+                    "archivo": producto["archivo"],
+                })
+
         hero_imagenes = [p["imagen"] for p in productos_ctx if p["imagen"]][:3]
         hero_imagenes += [
             c["imagen"] for c in combos_ctx if c["imagen"]
@@ -93,6 +103,7 @@ class Command(BaseCommand):
             "combos": combos_ctx,
             "categorias": categorias_ctx,
             "hero_imagenes": hero_imagenes,
+            "videos_catalogo": videos_catalogo,
             "whatsapp_url": wsp_general,
         }
         (self.out / "index.html").write_text(
