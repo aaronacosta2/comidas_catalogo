@@ -80,8 +80,9 @@ class Command(BaseCommand):
         )
 
         videos_catalogo = []
-        # Videos principales (independientes de productos)
-        for vc in VideoCatalogo.objects.filter(activo=True).order_by('-principal', '-id'):
+        # Solo el video marcado como principal se muestra en la portada.
+        # Los videos de productos se muestran únicamente en su detalle.
+        for vc in VideoCatalogo.objects.filter(activo=True, principal=True).order_by('-id')[:1]:
             ruta = self._guardar_video(vc.video, f"catalogo-{vc.id}")
             if ruta:
                 videos_catalogo.append({
@@ -89,17 +90,7 @@ class Command(BaseCommand):
                     "poster": None,
                     "nombre": vc.titulo or "Video del catálogo",
                     "archivo": "",
-                    "principal": vc.principal,
-                })
-        # Videos de productos
-        for producto in productos_ctx:
-            for indice, video in enumerate(producto.get("videos", [])):
-                videos_catalogo.append({
-                    "src": video,
-                    "poster": producto.get("imagen"),
-                    "nombre": producto["nombre"],
-                    "archivo": producto["archivo"],
-                    "principal": False,
+                    "principal": True,
                 })
 
         hero_imagenes = [p["imagen"] for p in productos_ctx if p["imagen"]][:3]
