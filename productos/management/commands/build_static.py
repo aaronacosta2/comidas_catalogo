@@ -8,7 +8,7 @@ from django.core.management.base import BaseCommand
 from django.template.loader import render_to_string
 from django.utils.text import slugify
 
-from productos.models import Categoria, Combo, Producto
+from productos.models import Categoria, Combo, Producto, VideoCatalogo
 
 WHATSAPP = "5493541212281"
 EXTENSIONES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
@@ -80,6 +80,18 @@ class Command(BaseCommand):
         )
 
         videos_catalogo = []
+        # Videos principales (independientes de productos)
+        for vc in VideoCatalogo.objects.filter(activo=True).order_by('-principal', '-id'):
+            ruta = self._guardar_video(vc.video, f"catalogo-{vc.id}")
+            if ruta:
+                videos_catalogo.append({
+                    "src": ruta,
+                    "poster": None,
+                    "nombre": vc.titulo or "Video del catálogo",
+                    "archivo": "",
+                    "principal": vc.principal,
+                })
+        # Videos de productos
         for producto in productos_ctx:
             for indice, video in enumerate(producto.get("videos", [])):
                 videos_catalogo.append({
@@ -87,6 +99,7 @@ class Command(BaseCommand):
                     "poster": producto.get("imagen"),
                     "nombre": producto["nombre"],
                     "archivo": producto["archivo"],
+                    "principal": False,
                 })
 
         hero_imagenes = [p["imagen"] for p in productos_ctx if p["imagen"]][:3]

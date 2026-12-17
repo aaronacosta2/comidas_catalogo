@@ -203,13 +203,13 @@ article{background:white;border:1px solid var(--line);border-radius:var(--radius
 <div class="section-head"><h2>Nuestras preparaciones en video</h2></div>
 <div class="grid">
 {% for v in videos_catalogo %}
-<article class="video-card">
+<article class="video-card{% if v.principal %} principal{% endif %}">
 <video controls preload="metadata" playsinline{% if v.poster %} poster="{{ v.poster }}"{% endif %}>
 <source src="{{ v.src }}" type="video/mp4">
 Tu navegador no soporta video MP4.
 </video>
 <div class="body">
-<h3><a href="{{ v.archivo }}">{{ v.nombre }}</a></h3>
+{% if v.archivo %}<h3><a href="{{ v.archivo }}">{{ v.nombre }}</a></h3>{% else %}<h3>{{ v.nombre }}</h3>{% endif %}
 </div>
 </article>
 {% endfor %}

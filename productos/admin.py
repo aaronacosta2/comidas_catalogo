@@ -11,6 +11,7 @@ from .models import (
     PriceTier,
     Combo,
     ComboProducto,
+    VideoCatalogo,
 )
 
 
@@ -71,6 +72,12 @@ class ComboAdmin(admin.ModelAdmin):
     search_fields = ('nombre',)
 
 
+class VideoCatalogoAdmin(admin.ModelAdmin):
+    list_display = ('titulo', 'principal', 'activo')
+    list_filter = ('principal', 'activo')
+    search_fields = ('titulo',)
+
+
 admin.site.register(Producto, ProductoAdmin)
 admin.site.register(Categoria)
 admin.site.register(SubCategoria)
@@ -80,4 +87,5 @@ admin.site.register(GrupoVariante)
 admin.site.register(OpcionVariante, OpcionVarianteAdmin)
 admin.site.register(VarianteProducto, VarianteProductoAdmin)
 admin.site.register(Combo, ComboAdmin)
-admin.site.register(ComboProducto)    
+admin.site.register(ComboProducto)
+admin.site.register(VideoCatalogo, VideoCatalogoAdmin)

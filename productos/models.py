@@ -138,3 +138,18 @@ class ComboProducto(models.Model):
 
     def __str__(self):
         return f"{self.cantidad}x {self.producto.nombre} ({self.combo.nombre})"
+
+
+class VideoCatalogo(models.Model):
+    titulo = models.CharField('Título', max_length=200, default='Video principal del catálogo')
+    video = models.FileField('Video MP4', upload_to='video/', storage=video_storage)
+    principal = models.BooleanField('Mostrar como principal', default=True)
+    activo = models.BooleanField(default=True)
+
+    class Meta:
+        verbose_name = 'Video del catálogo'
+        verbose_name_plural = 'Videos del catálogo'
+        ordering = ['-principal', '-id']
+
+    def __str__(self):
+        return self.titulo
